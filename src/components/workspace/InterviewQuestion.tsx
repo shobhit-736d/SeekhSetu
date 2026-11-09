@@ -14,19 +14,19 @@ export const InterviewQuestion: React.FC<{ qna: InterviewQnA }> = ({ qna }) => {
         className="w-full flex items-start justify-between p-4 text-left gap-3 group"
       >
         <div className="flex items-start gap-3 flex-1 min-w-0">
-          <div className="p-1.5 rounded-lg bg-[#FA4616]/10 text-[#FA4616] border border-[#FA4616]/20 mt-0.5 flex-shrink-0">
+          <div className="p-1.5 rounded-lg bg-[#FF4D24]/10 text-[#FF4D24] border border-[#FF4D24]/20 mt-0.5 flex-shrink-0">
             <MessageSquareCode className="w-4 h-4" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap mb-1">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FA4616]/10 text-[#FA4616] border border-[#FA4616]/20">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FF4D24]/10 text-[#FF4D24] border border-[#FF4D24]/20">
                 {qna.difficulty}
               </span>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
                 {qna.frequency}
               </span>
             </div>
-            <h5 className="text-xs sm:text-sm font-bold text-aurora-text-primary group-hover:text-[#FA4616] transition-colors leading-snug">
+            <h5 className="text-xs sm:text-sm font-bold text-aurora-text-primary group-hover:text-[#FF4D24] transition-colors leading-snug">
               {qna.question}
             </h5>
           </div>
@@ -35,7 +35,7 @@ export const InterviewQuestion: React.FC<{ qna: InterviewQnA }> = ({ qna }) => {
         <div className="p-1 text-aurora-text-secondary group-hover:text-aurora-text-primary transition-colors">
           <ChevronDown
             className={`w-4 h-4 transition-transform duration-200 ${
-              isExpanded ? 'rotate-180 text-[#FA4616]' : ''
+              isExpanded ? 'rotate-180 text-[#FF4D24]' : ''
             }`}
           />
         </div>
@@ -58,7 +58,7 @@ export const InterviewQuestion: React.FC<{ qna: InterviewQnA }> = ({ qna }) => {
 
               {qna.keyPoints && qna.keyPoints.length > 0 && (
                 <div className="pt-2 border-t border-aurora-border/60">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#FA4616] mb-2">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#FF4D24] mb-2">
                     Key Points to State to the Interviewer
                   </div>
                   <ul className="space-y-1.5">

@@ -168,7 +168,7 @@ export const AptitudeView: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={() => handleLaunchMock('TCS NQT Full Cognitive Mock', 'Company Mock Test')}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white font-semibold text-xs sm:text-sm shadow-md transition-all hover:-translate-y-0.5"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white font-semibold text-xs sm:text-sm shadow-md transition-all hover:-translate-y-0.5"
             >
               <Zap className="w-4 h-4" />
               <span>Start Timed Mock Test</span>
@@ -222,7 +222,7 @@ export const AptitudeView: React.FC = () => {
               <h4 className="font-bold text-sm text-aurora-text-primary tracking-tight">{mock.title}</h4>
               <button
                 onClick={() => handleLaunchMock(mock.title, 'Company Mock Test')}
-                className="w-full py-2.5 rounded-xl bg-aurora-bg-surface hover:bg-[#FA4616] hover:text-white border border-aurora-border text-xs font-semibold text-aurora-text-primary transition-colors text-center"
+                className="w-full py-2.5 rounded-xl bg-aurora-bg-surface hover:bg-[#FF4D24] hover:text-white border border-aurora-border text-xs font-semibold text-aurora-text-primary transition-colors text-center"
               >
                 Launch Simulator
               </button>
@@ -244,7 +244,7 @@ export const AptitudeView: React.FC = () => {
                 onClick={() => setSelectedCategory(c.value)}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                   isSelected
-                    ? 'bg-[#FA4616] text-white shadow-sm'
+                    ? 'bg-[#FF4D24] text-white shadow-sm'
                     : 'bg-aurora-bg-surface text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-surface/80 border border-aurora-border'
                 }`}
               >
@@ -264,7 +264,7 @@ export const AptitudeView: React.FC = () => {
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search by topic, formula, question text, or company..."
-              className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FA4616] transition-colors"
+              className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FF4D24] transition-colors"
             />
           </div>
 
@@ -272,7 +272,7 @@ export const AptitudeView: React.FC = () => {
             <select
               value={selectedDifficulty}
               onChange={e => setSelectedDifficulty(e.target.value)}
-              className="px-3 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary outline-none focus:border-[#FA4616] transition-colors"
+              className="px-3 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary outline-none focus:border-[#FF4D24] transition-colors"
             >
               <option value="All">All Difficulties</option>
               <option value="Easy">Easy</option>
@@ -285,7 +285,7 @@ export const AptitudeView: React.FC = () => {
                 setAiCurrentContext({ page: 'aptitude' });
                 setIsAiDrawerOpen(true);
               }}
-              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#FA4616]/10 border border-[#FA4616]/30 text-[#FA4616] hover:bg-[#FA4616]/20 text-xs font-semibold transition-colors shrink-0"
+              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#FF4D24]/10 border border-[#FF4D24]/30 text-[#FF4D24] hover:bg-[#FF4D24]/20 text-xs font-semibold transition-colors shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Ask AI Formula</span>
@@ -315,7 +315,7 @@ export const AptitudeView: React.FC = () => {
                 {/* Question Header & Metadata Bar */}
                 <div className="flex items-center justify-between gap-3 flex-wrap border-b border-aurora-border/60 pb-3">
                   <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="text-xs font-extrabold text-[#FA4616] uppercase tracking-wider bg-[#FA4616]/10 px-2.5 py-0.5 rounded-lg border border-[#FA4616]/20">
+                    <span className="text-xs font-extrabold text-[#FF4D24] uppercase tracking-wider bg-[#FF4D24]/10 px-2.5 py-0.5 rounded-lg border border-[#FF4D24]/20">
                       Question {idx + 1} of {filteredQuestions.length}
                     </span>
                     <span className="text-xs font-semibold text-aurora-text-secondary">
@@ -373,8 +373,8 @@ export const AptitudeView: React.FC = () => {
                         cardStyle = 'bg-aurora-bg-surface/30 border-aurora-border/40 text-aurora-text-muted opacity-60';
                       }
                     } else if (isSelected) {
-                      cardStyle = 'bg-[#FA4616]/10 border-[#FA4616] text-aurora-text-primary font-semibold shadow-sm ring-1 ring-[#FA4616]/30';
-                      badgeStyle = 'bg-[#FA4616] text-white border-[#FA4616]';
+                      cardStyle = 'bg-[#FF4D24]/10 border-[#FF4D24] text-aurora-text-primary font-semibold shadow-sm ring-1 ring-[#FF4D24]/30';
+                      badgeStyle = 'bg-[#FF4D24] text-white border-[#FF4D24]';
                     }
 
                     return (
@@ -408,7 +408,7 @@ export const AptitudeView: React.FC = () => {
                       <button
                         onClick={() => handleCheckAnswer(q)}
                         disabled={userSelected === undefined}
-                        className="px-5 py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white font-semibold text-xs sm:text-sm shadow-md disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                        className="px-5 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white font-semibold text-xs sm:text-sm shadow-md disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                       >
                         Check Answer
                       </button>
@@ -438,7 +438,7 @@ export const AptitudeView: React.FC = () => {
 
                   <button
                     onClick={() => setExpandedExplanations(prev => ({ ...prev, [q.id]: !prev[q.id] }))}
-                    className="text-xs text-[#FA4616] font-semibold hover:underline flex items-center gap-1.5 self-start sm:self-auto"
+                    className="text-xs text-[#FF4D24] font-semibold hover:underline flex items-center gap-1.5 self-start sm:self-auto"
                   >
                     <Lightbulb className="w-4 h-4" />
                     <span>{isExpanded ? 'Hide Solution' : 'View Solution & Shortcut Trick'}</span>
@@ -464,8 +464,8 @@ export const AptitudeView: React.FC = () => {
                     )}
 
                     {q.shortcutTrick && (
-                      <div className="p-3 rounded-xl bg-[#FA4616]/10 border border-[#FA4616]/20 text-aurora-text-primary text-xs leading-relaxed">
-                        <strong className="text-[#FA4616] mr-1.5">⚡ 5-Second Speed Trick:</strong> {q.shortcutTrick}
+                      <div className="p-3 rounded-xl bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-aurora-text-primary text-xs leading-relaxed">
+                        <strong className="text-[#FF4D24] mr-1.5">⚡ 5-Second Speed Trick:</strong> {q.shortcutTrick}
                       </div>
                     )}
                   </div>

@@ -28,7 +28,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({ question, onAnswerSubmit }) 
       {/* Question Header */}
       <div>
         <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#FA4616] px-2.5 py-1 rounded-full bg-[#FA4616]/10 border border-[#FA4616]/20">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#FF4D24] px-2.5 py-1 rounded-full bg-[#FF4D24]/10 border border-[#FF4D24]/20">
             Check Your Understanding
           </span>
         </div>
@@ -64,8 +64,8 @@ export const QuizCard: React.FC<QuizCardProps> = ({ question, onAnswerSubmit }) 
               optionStyle = 'border-aurora-border/40 opacity-50 text-aurora-text-muted';
             }
           } else if (isThisSelected) {
-            optionStyle = 'border-[#FA4616] bg-[#FA4616]/10 text-aurora-text-primary font-semibold shadow-sm ring-1 ring-[#FA4616]/30';
-            badgeStyle = 'bg-[#FA4616] text-white border-[#FA4616]';
+            optionStyle = 'border-[#FF4D24] bg-[#FF4D24]/10 text-aurora-text-primary font-semibold shadow-sm ring-1 ring-[#FF4D24]/30';
+            badgeStyle = 'bg-[#FF4D24] text-white border-[#FF4D24]';
           }
 
           return (
@@ -113,7 +113,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({ question, onAnswerSubmit }) 
             <button
               onClick={handleSubmit}
               disabled={selectedOption === null}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#FA4616] hover:bg-[#E03D0F] text-white shadow-md transition-all disabled:opacity-40 disabled:pointer-events-none"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#FF4D24] hover:bg-[#E53E17] text-white shadow-md transition-all disabled:opacity-40 disabled:pointer-events-none"
             >
               <span>Verify Answer</span>
               <ArrowRight className="w-4 h-4" />

@@ -25,7 +25,7 @@ export const CookiePolicyView: React.FC = () => {
       {/* 1. HERO HEADER */}
       <section className="text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aurora-bg-elevated border border-aurora-border shadow-sm">
-          <Cookie className="w-3.5 h-3.5 text-[#FA4616]" />
+          <Cookie className="w-3.5 h-3.5 text-[#FF4D24]" />
           <span className="text-xs font-semibold text-aurora-text-primary tracking-wide">
             Browser Storage & Privacy
           </span>
@@ -60,7 +60,7 @@ export const CookiePolicyView: React.FC = () => {
         {/* Section 1 */}
         <section className="space-y-3">
           <h2 className="text-base sm:text-lg font-display font-bold text-aurora-text-primary flex items-center gap-2">
-            <HardDrive className="w-4 h-4 text-[#FA4616]" />
+            <HardDrive className="w-4 h-4 text-[#FF4D24]" />
             1. Client-Side Storage Keys in Use
           </h2>
           <p>
@@ -79,25 +79,25 @@ export const CookiePolicyView: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-aurora-border">
                 <tr>
-                  <td className="p-3 font-mono text-[#FA4616]">seekhsetu_jwt_token</td>
+                  <td className="p-3 font-mono text-[#FF4D24]">seekhsetu_jwt_token</td>
                   <td className="p-3">LocalStorage</td>
                   <td className="p-3">Secures your authenticated user session with our backend API.</td>
                   <td className="p-3">Until sign out</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-mono text-[#FA4616]">seekhsetu_user</td>
+                  <td className="p-3 font-mono text-[#FF4D24]">seekhsetu_user</td>
                   <td className="p-3">LocalStorage</td>
                   <td className="p-3">Caches basic user profile info (name, role, email) to load navigation without network delay.</td>
                   <td className="p-3">Until sign out</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-mono text-[#FA4616]">seekhsetu_theme</td>
+                  <td className="p-3 font-mono text-[#FF4D24]">seekhsetu_theme</td>
                   <td className="p-3">LocalStorage</td>
                   <td className="p-3">Remembers whether you prefer Dark Mode or Light Mode across visits.</td>
                   <td className="p-3">Persistent</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-mono text-[#FA4616]">seekhsetu_storage_*</td>
+                  <td className="p-3 font-mono text-[#FF4D24]">seekhsetu_storage_*</td>
                   <td className="p-3">LocalStorage</td>
                   <td className="p-3">Local offline cache for completed topics, flashcard mastery, and study notes.</td>
                   <td className="p-3">Persistent</td>
@@ -127,7 +127,7 @@ export const CookiePolicyView: React.FC = () => {
           <p>
             You have complete autonomy over your browser storage:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FA4616]">
+          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FF4D24]">
             <li>
               <strong className="text-aurora-text-primary">Sign Out:</strong> Clicking &quot;Sign Out&quot; in the header automatically purges your JWT authentication tokens and session caches.
             </li>
@@ -147,7 +147,7 @@ export const CookiePolicyView: React.FC = () => {
           </h2>
           <p>
             If you have questions about how storage is handled on SeekhSetu, please reach out to us at{' '}
-            <a href="mailto:seekhsetuteam@gmail.com" className="text-[#FA4616] font-mono hover:underline">
+            <a href="mailto:seekhsetuteam@gmail.com" className="text-[#FF4D24] font-mono hover:underline">
               seekhsetuteam@gmail.com
             </a>
             .

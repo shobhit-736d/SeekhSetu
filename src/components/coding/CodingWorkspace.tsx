@@ -196,11 +196,11 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
 
           <button
             onClick={() => toggleBookmarkCodingQuestion(question.id)}
-            className="text-aurora-text-secondary hover:text-[#FA4616] p-1 transition-colors"
+            className="text-aurora-text-secondary hover:text-[#FF4D24] p-1 transition-colors"
             title="Bookmark Problem"
           >
             {isBookmarked ? (
-              <BookmarkCheck className="w-4 h-4 text-[#FA4616]" />
+              <BookmarkCheck className="w-4 h-4 text-[#FF4D24]" />
             ) : (
               <Bookmark className="w-4 h-4 opacity-50 hover:opacity-100" />
             )}
@@ -221,7 +221,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
               });
               setIsAiDrawerOpen(true);
             }}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FA4616]/10 hover:bg-[#FA4616]/20 border border-[#FA4616]/30 text-[#FA4616] text-xs font-bold transition-all shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FF4D24]/10 hover:bg-[#FF4D24]/20 border border-[#FF4D24]/30 text-[#FF4D24] text-xs font-bold transition-all shadow-sm"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Ask AI Coach</span>
@@ -231,7 +231,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
           <select
             value={language}
             onChange={e => setLanguage(e.target.value as SupportedLanguage)}
-            className="px-3 py-1.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-bold text-aurora-text-primary outline-none focus:border-[#FA4616]"
+            className="px-3 py-1.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-bold text-aurora-text-primary outline-none focus:border-[#FF4D24]"
           >
             <option value="javascript">JavaScript (ES6)</option>
             <option value="python">Python 3</option>
@@ -263,7 +263,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
           <button
             onClick={handleSubmit}
             disabled={isRunning || isSubmitting}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold shadow-md shadow-orange-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold shadow-md shadow-orange-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50"
           >
             <Send className={`w-3.5 h-3.5 ${isSubmitting ? 'animate-spin' : ''}`} />
             <span>{isSubmitting ? 'Submitting...' : 'Submit'}</span>
@@ -281,7 +281,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
               onClick={() => setActiveLeftTab('description')}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-t-lg text-xs font-bold transition-colors ${
                 activeLeftTab === 'description'
-                  ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FA4616]'
+                  ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FF4D24]'
                   : 'text-aurora-text-secondary hover:text-aurora-text-primary'
               }`}
             >
@@ -293,7 +293,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
               onClick={() => setActiveLeftTab('hints')}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-t-lg text-xs font-bold transition-colors ${
                 activeLeftTab === 'hints'
-                  ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FA4616]'
+                  ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FF4D24]'
                   : 'text-aurora-text-secondary hover:text-aurora-text-primary'
               }`}
             >
@@ -305,7 +305,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
               onClick={() => setActiveLeftTab('solution')}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-t-lg text-xs font-bold transition-colors ${
                 activeLeftTab === 'solution'
-                  ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FA4616]'
+                  ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FF4D24]'
                 : 'text-aurora-text-secondary hover:text-aurora-text-primary'
               }`}
             >
@@ -317,7 +317,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
               onClick={() => setActiveLeftTab('submissions')}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-t-lg text-xs font-bold transition-colors ${
                 activeLeftTab === 'submissions'
-                  ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FA4616]'
+                  ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FF4D24]'
                   : 'text-aurora-text-secondary hover:text-aurora-text-primary'
               }`}
             >
@@ -398,7 +398,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
                           <Lightbulb className={`w-3.5 h-3.5 ${isRevealed ? 'text-amber-400' : 'text-aurora-text-secondary'}`} />
                           Hint {idx + 1}
                         </span>
-                        <span className="text-[11px] text-[#FA4616]">
+                        <span className="text-[11px] text-[#FF4D24]">
                           {isRevealed ? 'Hide' : 'Reveal'}
                         </span>
                       </button>
@@ -417,7 +417,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
             {activeLeftTab === 'solution' && (
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-aurora-bg-surface border border-aurora-border space-y-2">
-                  <h4 className="font-bold text-sm text-[#FA4616] flex items-center gap-2">
+                  <h4 className="font-bold text-sm text-[#FF4D24] flex items-center gap-2">
                     <Cpu className="w-4 h-4" />
                     Optimal Approach
                   </h4>
@@ -445,7 +445,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
                     </span>
                     <button
                       onClick={handleCopySolution}
-                      className="flex items-center gap-1 text-[11px] text-[#FA4616] hover:underline"
+                      className="flex items-center gap-1 text-[11px] text-[#FF4D24] hover:underline"
                     >
                       {copiedSolution ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                       <span>{copiedSolution ? 'Copied!' : 'Copy Code'}</span>
@@ -530,7 +530,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
                   onClick={() => setActiveConsoleTab('testcases')}
                   className={`px-3 py-1.5 rounded-t-lg text-xs font-bold transition-colors ${
                     activeConsoleTab === 'testcases'
-                      ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FA4616]'
+                      ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FF4D24]'
                       : 'text-aurora-text-secondary hover:text-aurora-text-primary'
                   }`}
                 >
@@ -541,7 +541,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
                   onClick={() => setActiveConsoleTab('runOutput')}
                   className={`px-3 py-1.5 rounded-t-lg text-xs font-bold transition-colors ${
                     activeConsoleTab === 'runOutput'
-                      ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FA4616]'
+                      ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FF4D24]'
                       : 'text-aurora-text-secondary hover:text-aurora-text-primary'
                   }`}
                 >
@@ -552,7 +552,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
                   onClick={() => setActiveConsoleTab('submissionResults')}
                   className={`px-3 py-1.5 rounded-t-lg text-xs font-bold transition-colors ${
                     activeConsoleTab === 'submissionResults'
-                      ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FA4616]'
+                      ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FF4D24]'
                       : 'text-aurora-text-secondary hover:text-aurora-text-primary'
                   }`}
                 >
@@ -580,7 +580,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
                         onClick={() => setActiveTestcaseIdx(idx)}
                         className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                           activeTestcaseIdx === idx
-                            ? 'bg-aurora-bg-surface text-aurora-text-primary border border-[#FA4616] shadow-sm'
+                            ? 'bg-aurora-bg-surface text-aurora-text-primary border border-[#FF4D24] shadow-sm'
                             : 'bg-aurora-bg-primary text-aurora-text-secondary hover:text-aurora-text-primary'
                         }`}
                       >

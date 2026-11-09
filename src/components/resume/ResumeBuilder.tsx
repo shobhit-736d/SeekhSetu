@@ -313,7 +313,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
       <div className="p-4 sm:p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-3">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div className="flex items-center gap-2">
-            <Palette className="w-4 h-4 text-[#FA4616]" />
+            <Palette className="w-4 h-4 text-[#FF4D24]" />
             <h3 className="font-extrabold text-sm text-aurora-text-primary">Choose ATS Resume Template</h3>
             <span className="text-[10px] text-aurora-text-secondary hidden md:inline">
               (Live preview updates instantly on click)
@@ -332,7 +332,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
             <button
               onClick={handleDownloadPdf}
               disabled={isExportingPdf}
-              className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold shadow-md shadow-[#FA4616]/20 transition-all disabled:opacity-50"
+              className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold shadow-md shadow-[#FF4D24]/20 transition-all disabled:opacity-50"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{isExportingPdf ? 'Exporting...' : 'Download PDF'}</span>
@@ -351,16 +351,16 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                 onClick={() => handleSelectTemplate(tpl.id)}
                 className={`p-3 rounded-xl border text-left transition-all relative flex flex-col justify-between ${
                   isSelected
-                    ? 'border-[#FA4616] bg-[#FA4616]/10 shadow-sm ring-1 ring-[#FA4616]'
-                    : 'border-aurora-border bg-aurora-bg-surface hover:border-[#FA4616]/40 hover:bg-aurora-bg-elevated'
+                    ? 'border-[#FF4D24] bg-[#FF4D24]/10 shadow-sm ring-1 ring-[#FF4D24]'
+                    : 'border-aurora-border bg-aurora-bg-surface hover:border-[#FF4D24]/40 hover:bg-aurora-bg-elevated'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-1 mb-1">
                     <span className="font-bold text-xs text-aurora-text-primary truncate">{tpl.label}</span>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-[#FA4616] shrink-0" />}
+                    {isSelected && <Check className="w-3.5 h-3.5 text-[#FF4D24] shrink-0" />}
                   </div>
-                  <span className="text-[10px] font-semibold text-[#FA4616] block leading-tight mb-1">
+                  <span className="text-[10px] font-semibold text-[#FF4D24] block leading-tight mb-1">
                     {tpl.badge}
                   </span>
                   <p className="text-[10px] text-aurora-text-secondary leading-tight line-clamp-2">
@@ -392,7 +392,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                 onClick={() => setActiveEditorTab(tab.id as any)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
                   activeEditorTab === tab.id
-                    ? 'bg-[#FA4616] text-white shadow-sm'
+                    ? 'bg-[#FF4D24] text-white shadow-sm'
                     : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-elevated'
                 }`}
               >
@@ -406,7 +406,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
             <div className="space-y-4">
               <div className="p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-3">
                 <h4 className="font-extrabold text-sm text-aurora-text-primary flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#FA4616]" />
+                  <Mail className="w-4 h-4 text-[#FF4D24]" />
                   <span>1. Contact Information & Professional Links</span>
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -417,7 +417,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       value={profile.personalInfo.fullName}
                       onChange={e => updatePersonalInfo('fullName', e.target.value)}
                       placeholder="e.g. Aarav Sharma"
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
                   <div>
@@ -427,7 +427,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       value={profile.personalInfo.title}
                       onChange={e => updatePersonalInfo('title', e.target.value)}
                       placeholder="e.g. Full Stack Software Engineer"
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
                   <div>
@@ -437,7 +437,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       value={profile.personalInfo.email}
                       onChange={e => updatePersonalInfo('email', e.target.value)}
                       placeholder="e.g. candidate@example.com"
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
                   <div>
@@ -447,7 +447,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       value={profile.personalInfo.phone}
                       onChange={e => updatePersonalInfo('phone', e.target.value)}
                       placeholder="e.g. +91 98765 43210"
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
                   <div>
@@ -457,7 +457,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       value={profile.personalInfo.location}
                       onChange={e => updatePersonalInfo('location', e.target.value)}
                       placeholder="e.g. Bengaluru, India"
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
                   <div>
@@ -467,7 +467,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       value={profile.personalInfo.portfolio}
                       onChange={e => updatePersonalInfo('portfolio', e.target.value)}
                       placeholder="e.g. https://portfolio.dev"
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
                   <div>
@@ -477,7 +477,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       value={profile.personalInfo.linkedin}
                       onChange={e => updatePersonalInfo('linkedin', e.target.value)}
                       placeholder="e.g. linkedin.com/in/username"
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
                   <div>
@@ -487,7 +487,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       value={profile.personalInfo.github}
                       onChange={e => updatePersonalInfo('github', e.target.value)}
                       placeholder="e.g. github.com/username"
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
                   <div className="sm:col-span-2">
@@ -497,7 +497,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       value={profile.personalInfo.leetcode || ''}
                       onChange={e => updatePersonalInfo('leetcode' as any, e.target.value)}
                       placeholder="e.g. leetcode.com/u/knight_coder"
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
                 </div>
@@ -507,12 +507,12 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
               <div className="p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="font-extrabold text-sm text-aurora-text-primary flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-[#FA4616]" />
+                    <FileText className="w-4 h-4 text-[#FF4D24]" />
                     <span>2. Professional Summary & Career Objective</span>
                   </h4>
                   <button
                     onClick={handleAiPolishSummary}
-                    className="flex items-center gap-1 text-[11px] font-bold text-[#FA4616] hover:underline"
+                    className="flex items-center gap-1 text-[11px] font-bold text-[#FF4D24] hover:underline"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>AI Polish</span>
@@ -523,7 +523,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                   onChange={e => updateSummary(e.target.value)}
                   rows={4}
                   placeholder="Summarize your engineering background, core tech stack, and quantifiable achievements..."
-                  className="w-full p-3 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FA4616] leading-relaxed"
+                  className="w-full p-3 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FF4D24] leading-relaxed"
                 />
               </div>
             </div>
@@ -533,7 +533,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
           {activeEditorTab === 'skills' && (
             <div className="p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-3.5">
               <h4 className="font-extrabold text-sm text-aurora-text-primary flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-[#FA4616]" />
+                <Code2 className="w-4 h-4 text-[#FF4D24]" />
                 <span>Technical Skills & Proficiencies</span>
               </h4>
               <p className="text-[11px] text-aurora-text-secondary">Separate technologies with commas. Parsers map skills directly to job descriptions.</p>
@@ -549,7 +549,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       skills: { ...prev.skills, languages: e.target.value.split(',').map(s => s.trim()).filter(Boolean) }
                     }))}
                     placeholder="e.g. C++, Java, Python, JavaScript, TypeScript, SQL"
-                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                   />
                 </div>
                 <div>
@@ -562,7 +562,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       skills: { ...prev.skills, frameworks: e.target.value.split(',').map(s => s.trim()).filter(Boolean) }
                     }))}
                     placeholder="e.g. React.js, Next.js, Node.js, Express, Spring Boot, FastAPI, Tailwind CSS"
-                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                   />
                 </div>
                 <div>
@@ -575,7 +575,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       skills: { ...prev.skills, databasesAndCloud: e.target.value.split(',').map(s => s.trim()).filter(Boolean) }
                     }))}
                     placeholder="e.g. PostgreSQL, MongoDB, Redis, MySQL, AWS (S3, EC2), Firebase, Docker"
-                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                   />
                 </div>
                 <div>
@@ -588,7 +588,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       skills: { ...prev.skills, toolsAndDevops: e.target.value.split(',').map(s => s.trim()).filter(Boolean) }
                     }))}
                     placeholder="e.g. Git, GitHub Actions, Postman, Linux, Docker, Vite, Jest, Kubernetes"
-                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                   />
                 </div>
                 <div>
@@ -601,7 +601,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       skills: { ...prev.skills, coreCs: e.target.value.split(',').map(s => s.trim()).filter(Boolean) }
                     }))}
                     placeholder="e.g. Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks, OOP"
-                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                   />
                 </div>
                 <div>
@@ -614,7 +614,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                       skills: { ...prev.skills, softSkills: e.target.value.split(',').map(s => s.trim()).filter(Boolean) }
                     }))}
                     placeholder="e.g. Agile/Scrum, Problem Solving, Technical Documentation, System Architecture"
-                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                   />
                 </div>
               </div>
@@ -626,12 +626,12 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
             <div className="p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="font-extrabold text-sm text-aurora-text-primary flex items-center gap-2">
-                  <Briefcase className="w-4 h-4 text-[#FA4616]" />
+                  <Briefcase className="w-4 h-4 text-[#FF4D24]" />
                   <span>Work Experience & Internships</span>
                 </h4>
                 <button
                   onClick={handleAddExperience}
-                  className="flex items-center gap-1 text-[11px] font-bold text-[#FA4616] hover:underline"
+                  className="flex items-center gap-1 text-[11px] font-bold text-[#FF4D24] hover:underline"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Experience</span>
@@ -735,12 +735,12 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
             <div className="p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="font-extrabold text-sm text-aurora-text-primary flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-[#FA4616]" />
+                  <Terminal className="w-4 h-4 text-[#FF4D24]" />
                   <span>Technical & Engineering Projects</span>
                 </h4>
                 <button
                   onClick={handleAddProject}
-                  className="flex items-center gap-1 text-[11px] font-bold text-[#FA4616] hover:underline"
+                  className="flex items-center gap-1 text-[11px] font-bold text-[#FF4D24] hover:underline"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Project</span>
@@ -842,12 +842,12 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
             <div className="p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-3">
               <div className="flex items-center justify-between">
                 <h4 className="font-extrabold text-sm text-aurora-text-primary flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-[#FA4616]" />
+                  <GraduationCap className="w-4 h-4 text-[#FF4D24]" />
                   <span>Education & Academics</span>
                 </h4>
                 <button
                   onClick={handleAddEducation}
-                  className="flex items-center gap-1 text-[11px] font-bold text-[#FA4616] hover:underline"
+                  className="flex items-center gap-1 text-[11px] font-bold text-[#FF4D24] hover:underline"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Education</span>
@@ -946,12 +946,12 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
               <div className="p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="font-extrabold text-sm text-aurora-text-primary flex items-center gap-2">
-                    <Bookmark className="w-4 h-4 text-[#FA4616]" />
+                    <Bookmark className="w-4 h-4 text-[#FF4D24]" />
                     <span>Certifications & Verified Credentials</span>
                   </h4>
                   <button
                     onClick={handleAddCertification}
-                    className="flex items-center gap-1 text-[11px] font-bold text-[#FA4616] hover:underline"
+                    className="flex items-center gap-1 text-[11px] font-bold text-[#FF4D24] hover:underline"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Certification</span>
@@ -1007,12 +1007,12 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
               <div className="p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="font-extrabold text-sm text-aurora-text-primary flex items-center gap-2">
-                    <Trophy className="w-4 h-4 text-[#FA4616]" />
+                    <Trophy className="w-4 h-4 text-[#FF4D24]" />
                     <span>Honors & Competitive Achievements</span>
                   </h4>
                   <button
                     onClick={handleAddAchievement}
-                    className="flex items-center gap-1 text-[11px] font-bold text-[#FA4616] hover:underline"
+                    className="flex items-center gap-1 text-[11px] font-bold text-[#FF4D24] hover:underline"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Item</span>
@@ -1049,12 +1049,12 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
               <div className="p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-3">
                 <div className="flex items-center justify-between">
                   <h4 className="font-extrabold text-sm text-aurora-text-primary flex items-center gap-2">
-                    <Award className="w-4 h-4 text-[#FA4616]" />
+                    <Award className="w-4 h-4 text-[#FF4D24]" />
                     <span>Leadership & Extracurricular Activities</span>
                   </h4>
                   <button
                     onClick={handleAddExtracurricular}
-                    className="flex items-center gap-1 text-[11px] font-bold text-[#FA4616] hover:underline"
+                    className="flex items-center gap-1 text-[11px] font-bold text-[#FF4D24] hover:underline"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Item</span>
@@ -1096,7 +1096,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
             <span className="text-xs font-bold uppercase tracking-wider text-aurora-text-secondary flex items-center gap-1.5">
               <Eye className="w-3.5 h-3.5" />
               <span>Preview: </span>
-              <span className="text-[#FA4616] font-bold">
+              <span className="text-[#FF4D24] font-bold">
                 {TEMPLATE_OPTIONS.find(t => t.id === activeTemplate)?.label}
               </span>
             </span>
@@ -1115,12 +1115,12 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
             {activeTemplate === 'modern-tech' && (
               <div className="p-8 sm:p-10 font-sans text-[11px] leading-relaxed">
                 {/* Header */}
-                <div className="border-b-2 border-[#FA4616] pb-3 mb-4">
+                <div className="border-b-2 border-[#FF4D24] pb-3 mb-4">
                   <div className="flex justify-between items-baseline">
                     <h1 className="text-2xl font-black tracking-tight text-gray-950 uppercase">
                       {profile.personalInfo.fullName}
                     </h1>
-                    <span className="text-xs font-bold text-[#FA4616]">
+                    <span className="text-xs font-bold text-[#FF4D24]">
                       {profile.personalInfo.title}
                     </span>
                   </div>
@@ -1128,7 +1128,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                     {profile.personalInfo.email && <span>{profile.personalInfo.email}</span>}
                     {profile.personalInfo.phone && <span>• {profile.personalInfo.phone}</span>}
                     {profile.personalInfo.location && <span>• {profile.personalInfo.location}</span>}
-                    {profile.personalInfo.linkedin && <span className="text-[#FA4616] font-bold">• {profile.personalInfo.linkedin}</span>}
+                    {profile.personalInfo.linkedin && <span className="text-[#FF4D24] font-bold">• {profile.personalInfo.linkedin}</span>}
                     {profile.personalInfo.github && <span className="text-gray-800 font-bold">• {profile.personalInfo.github}</span>}
                     {profile.personalInfo.portfolio && <span className="text-blue-600 font-bold">• {profile.personalInfo.portfolio}</span>}
                     {profile.personalInfo.leetcode && <span className="text-amber-700 font-bold">• {profile.personalInfo.leetcode}</span>}
@@ -1138,7 +1138,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                 {/* Summary */}
                 {profile.summary && (
                   <div className="mb-4">
-                    <h2 className="text-xs font-black uppercase tracking-wider text-gray-950 border-l-4 border-[#FA4616] pl-2 mb-1.5">
+                    <h2 className="text-xs font-black uppercase tracking-wider text-gray-950 border-l-4 border-[#FF4D24] pl-2 mb-1.5">
                       Professional Summary
                     </h2>
                     <p className="text-gray-700 text-justify text-[10.5px]">
@@ -1149,7 +1149,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
 
                 {/* Technical Skills */}
                 <div className="mb-4">
-                  <h2 className="text-xs font-black uppercase tracking-wider text-gray-950 border-l-4 border-[#FA4616] pl-2 mb-1.5">
+                  <h2 className="text-xs font-black uppercase tracking-wider text-gray-950 border-l-4 border-[#FF4D24] pl-2 mb-1.5">
                     Technical Skills
                   </h2>
                   <div className="space-y-1 text-[10.5px]">
@@ -1166,14 +1166,14 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                 {/* Experience */}
                 {profile.experience && profile.experience.length > 0 && (
                   <div className="mb-4">
-                    <h2 className="text-xs font-black uppercase tracking-wider text-gray-950 border-l-4 border-[#FA4616] pl-2 mb-2">
+                    <h2 className="text-xs font-black uppercase tracking-wider text-gray-950 border-l-4 border-[#FF4D24] pl-2 mb-2">
                       Work Experience & Internships
                     </h2>
                     <div className="space-y-3">
                       {profile.experience.map(e => (
                         <div key={e.id}>
                           <div className="flex justify-between items-baseline font-bold text-gray-950">
-                            <span>{e.role} — <span className="text-[#FA4616] font-semibold">{e.company}</span></span>
+                            <span>{e.role} — <span className="text-[#FF4D24] font-semibold">{e.company}</span></span>
                             <span className="text-[10px] text-gray-500 font-normal">{e.startDate} – {e.endDate}</span>
                           </div>
                           <ul className="list-disc list-outside ml-4 mt-1 space-y-0.5 text-gray-700 text-[10.5px]">
@@ -1190,7 +1190,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                 {/* Projects */}
                 {profile.projects && profile.projects.length > 0 && (
                   <div className="mb-4">
-                    <h2 className="text-xs font-black uppercase tracking-wider text-gray-950 border-l-4 border-[#FA4616] pl-2 mb-2">
+                    <h2 className="text-xs font-black uppercase tracking-wider text-gray-950 border-l-4 border-[#FF4D24] pl-2 mb-2">
                       Key Technical Projects
                     </h2>
                     <div className="space-y-3">
@@ -1221,7 +1221,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                 {/* Education */}
                 {profile.education && profile.education.length > 0 && (
                   <div className="mb-4">
-                    <h2 className="text-xs font-black uppercase tracking-wider text-gray-950 border-l-4 border-[#FA4616] pl-2 mb-1.5">
+                    <h2 className="text-xs font-black uppercase tracking-wider text-gray-950 border-l-4 border-[#FF4D24] pl-2 mb-1.5">
                       Education
                     </h2>
                     {profile.education.map(ed => (
@@ -1238,7 +1238,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                 {/* Certifications & Achievements */}
                 {(profile.certifications?.length > 0 || profile.achievements?.length > 0) && (
                   <div>
-                    <h2 className="text-xs font-black uppercase tracking-wider text-gray-950 border-l-4 border-[#FA4616] pl-2 mb-1.5">
+                    <h2 className="text-xs font-black uppercase tracking-wider text-gray-950 border-l-4 border-[#FF4D24] pl-2 mb-1.5">
                       Certifications & Key Achievements
                     </h2>
                     <ul className="list-disc list-outside ml-4 space-y-0.5 text-gray-700 text-[10.5px]">
@@ -1629,7 +1629,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                     <h2 className="font-extrabold text-sm text-slate-900 leading-tight">
                       {profile.personalInfo.fullName}
                     </h2>
-                    <p className="text-[10px] font-bold text-[#FA4616] mt-0.5">
+                    <p className="text-[10px] font-bold text-[#FF4D24] mt-0.5">
                       {profile.personalInfo.title}
                     </p>
                   </div>
@@ -1674,7 +1674,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                         <div key={ed.id}>
                           <div className="font-bold text-slate-900 leading-tight">{ed.degree}</div>
                           <div className="text-slate-600">{ed.institution}</div>
-                          <div className="text-[#FA4616] font-bold text-[9px]">{ed.grade} ({ed.startDate}–{ed.endDate})</div>
+                          <div className="text-[#FF4D24] font-bold text-[9px]">{ed.grade} ({ed.startDate}–{ed.endDate})</div>
                         </div>
                       ))}
                     </div>
@@ -1718,7 +1718,7 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ initialProfile }) 
                         {profile.experience.map(e => (
                           <div key={e.id}>
                             <div className="flex justify-between items-baseline font-bold text-slate-900 text-[10.5px]">
-                              <span>{e.role} — <span className="text-[#FA4616] font-semibold">{e.company}</span></span>
+                              <span>{e.role} — <span className="text-[#FF4D24] font-semibold">{e.company}</span></span>
                               <span className="text-[9.5px] text-slate-500 font-normal">{e.startDate} – {e.endDate}</span>
                             </div>
                             <ul className="list-disc list-outside ml-4 mt-1 space-y-0.5 text-slate-700 text-[10px]">

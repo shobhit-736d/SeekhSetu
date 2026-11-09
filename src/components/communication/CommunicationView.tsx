@@ -405,7 +405,7 @@ export const CommunicationView: React.FC = () => {
       {/* HEADER SECTION */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-aurora-bg-elevated via-aurora-bg-surface to-aurora-bg-secondary border border-aurora-border shadow-sm">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FA4616]/10 border border-[#FA4616]/20 text-xs font-bold text-[#FA4616]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-xs font-bold text-[#FF4D24]">
             <MessageSquare className="w-3.5 h-3.5" />
             <span>Technical Interview & Soft Skills Hub</span>
           </div>
@@ -426,7 +426,7 @@ export const CommunicationView: React.FC = () => {
             <select
               value={selectedInterviewTrackFilter}
               onChange={e => setSelectedInterviewTrackFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary focus:border-[#FA4616] outline-none transition-colors"
+              className="px-3.5 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary focus:border-[#FF4D24] outline-none transition-colors"
             >
               <option value="all">All 18 Tracks</option>
               {careerTracksList.map(t => (
@@ -443,7 +443,7 @@ export const CommunicationView: React.FC = () => {
           onClick={() => { setActiveTab('questions'); setMockSessionActive(false); }}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
             activeTab === 'questions'
-              ? 'bg-[#FA4616] text-white shadow-sm'
+              ? 'bg-[#FF4D24] text-white shadow-sm'
               : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-elevated'
           }`}
         >
@@ -458,7 +458,7 @@ export const CommunicationView: React.FC = () => {
           onClick={() => setActiveTab('mock')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
             activeTab === 'mock'
-              ? 'bg-[#FA4616] text-white shadow-sm'
+              ? 'bg-[#FF4D24] text-white shadow-sm'
               : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-elevated'
           }`}
         >
@@ -473,7 +473,7 @@ export const CommunicationView: React.FC = () => {
           onClick={() => { setActiveTab('star'); setMockSessionActive(false); }}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
             activeTab === 'star'
-              ? 'bg-[#FA4616] text-white shadow-sm'
+              ? 'bg-[#FF4D24] text-white shadow-sm'
               : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-elevated'
           }`}
         >
@@ -485,7 +485,7 @@ export const CommunicationView: React.FC = () => {
           onClick={() => { setActiveTab('hr'); setMockSessionActive(false); }}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
             activeTab === 'hr'
-              ? 'bg-[#FA4616] text-white shadow-sm'
+              ? 'bg-[#FF4D24] text-white shadow-sm'
               : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-elevated'
           }`}
         >
@@ -497,7 +497,7 @@ export const CommunicationView: React.FC = () => {
           onClick={() => { setActiveTab('soft-skills'); setMockSessionActive(false); }}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
             activeTab === 'soft-skills'
-              ? 'bg-[#FA4616] text-white shadow-sm'
+              ? 'bg-[#FF4D24] text-white shadow-sm'
               : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-elevated'
           }`}
         >
@@ -509,7 +509,7 @@ export const CommunicationView: React.FC = () => {
           onClick={() => { setActiveTab('pitch'); setMockSessionActive(false); }}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
             activeTab === 'pitch'
-              ? 'bg-[#FA4616] text-white shadow-sm'
+              ? 'bg-[#FF4D24] text-white shadow-sm'
               : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-elevated'
           }`}
         >
@@ -521,7 +521,7 @@ export const CommunicationView: React.FC = () => {
           onClick={() => { setActiveTab('history'); setMockSessionActive(false); }}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
             activeTab === 'history'
-              ? 'bg-[#FA4616] text-white shadow-sm'
+              ? 'bg-[#FF4D24] text-white shadow-sm'
               : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-elevated'
           }`}
         >
@@ -544,7 +544,7 @@ export const CommunicationView: React.FC = () => {
                 placeholder="Search technical questions, concepts, topics (e.g. Virtual DOM, B+ Tree, GIL, Docker)..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-muted focus:border-[#FA4616] outline-none transition-colors"
+                className="w-full pl-10 pr-4 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-muted focus:border-[#FF4D24] outline-none transition-colors"
               />
               {searchQuery && (
                 <button
@@ -560,7 +560,7 @@ export const CommunicationView: React.FC = () => {
               <select
                 value={selectedCategoryFilter}
                 onChange={e => setSelectedCategoryFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                className="px-3 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary outline-none focus:border-[#FF4D24]"
               >
                 <option value="all">All Question Types</option>
                 <option value="technical-core">Core Technical & Concepts</option>
@@ -573,7 +573,7 @@ export const CommunicationView: React.FC = () => {
               <select
                 value={selectedDifficultyFilter}
                 onChange={e => setSelectedDifficultyFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                className="px-3 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary outline-none focus:border-[#FF4D24]"
               >
                 <option value="all">All Difficulties</option>
                 <option value="Easy">Easy / Foundational</option>
@@ -589,7 +589,7 @@ export const CommunicationView: React.FC = () => {
               onClick={() => setSelectedInterviewTrackFilter('all')}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
                 selectedInterviewTrackFilter === 'all'
-                  ? 'bg-[#FA4616] text-white shadow-sm'
+                  ? 'bg-[#FF4D24] text-white shadow-sm'
                   : 'bg-aurora-bg-secondary hover:bg-aurora-bg-elevated text-aurora-text-secondary border border-aurora-border'
               }`}
             >
@@ -603,7 +603,7 @@ export const CommunicationView: React.FC = () => {
                   onClick={() => setSelectedInterviewTrackFilter(t.slug)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                     selectedInterviewTrackFilter === t.slug
-                      ? 'bg-[#FA4616] text-white shadow-sm'
+                      ? 'bg-[#FF4D24] text-white shadow-sm'
                       : 'bg-aurora-bg-secondary hover:bg-aurora-bg-elevated text-aurora-text-secondary border border-aurora-border'
                   }`}
                 >
@@ -630,7 +630,7 @@ export const CommunicationView: React.FC = () => {
               </p>
               <button
                 onClick={() => { setSelectedInterviewTrackFilter('all'); setSelectedCategoryFilter('all'); setSelectedDifficultyFilter('all'); setSearchQuery(''); }}
-                className="px-4 py-2 rounded-xl bg-[#FA4616] text-white text-xs font-semibold"
+                className="px-4 py-2 rounded-xl bg-[#FF4D24] text-white text-xs font-semibold"
               >
                 Reset All Filters
               </button>
@@ -647,7 +647,7 @@ export const CommunicationView: React.FC = () => {
                     key={q.id}
                     className={`rounded-2xl border transition-all ${
                       isExpanded
-                        ? 'bg-aurora-bg-secondary border-[#FA4616]/40 shadow-sm'
+                        ? 'bg-aurora-bg-secondary border-[#FF4D24]/40 shadow-sm'
                         : 'bg-aurora-bg-secondary hover:bg-aurora-bg-elevated border-aurora-border'
                     }`}
                   >
@@ -655,7 +655,7 @@ export const CommunicationView: React.FC = () => {
                     <div className="p-5 sm:p-6 flex flex-col sm:flex-row items-start justify-between gap-4">
                       <div className="space-y-2 flex-1">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-[#FA4616]/10 text-[#FA4616] border border-[#FA4616]/20 uppercase tracking-wider">
+                          <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-[#FF4D24]/10 text-[#FF4D24] border border-[#FF4D24]/20 uppercase tracking-wider">
                             {q.topic}
                           </span>
                           <span
@@ -695,7 +695,7 @@ export const CommunicationView: React.FC = () => {
                           onClick={() => toggleInterviewQuestionBookmark(q.id)}
                           className={`p-2 rounded-xl border transition-colors ${
                             isBookmarked
-                              ? 'bg-[#FA4616] text-white border-[#FA4616]'
+                              ? 'bg-[#FF4D24] text-white border-[#FF4D24]'
                               : 'bg-aurora-bg-surface text-aurora-text-secondary hover:text-aurora-text-primary border-aurora-border'
                           }`}
                           title={isBookmarked ? 'Remove Bookmark' : 'Bookmark Question'}
@@ -737,7 +737,7 @@ export const CommunicationView: React.FC = () => {
                         >
                           {/* Comprehensive Model Answer */}
                           <div className="space-y-2">
-                            <h4 className="text-xs font-bold uppercase tracking-wider text-[#FA4616] flex items-center gap-1.5">
+                            <h4 className="text-xs font-bold uppercase tracking-wider text-[#FF4D24] flex items-center gap-1.5">
                               <Sparkles className="w-3.5 h-3.5" />
                               <span>Authoritative Model Answer</span>
                             </h4>
@@ -811,9 +811,9 @@ export const CommunicationView: React.FC = () => {
                               <div className="flex items-center gap-2">
                                 <button
                                   onClick={() => navigateToTrackRoadmap(q.trackSlug)}
-                                  className="px-2.5 py-1 rounded-lg bg-aurora-bg-surface hover:bg-aurora-bg-elevated border border-aurora-border text-aurora-text-secondary hover:text-[#FA4616] text-[11px] font-semibold flex items-center gap-1 transition-colors"
+                                  className="px-2.5 py-1 rounded-lg bg-aurora-bg-surface hover:bg-aurora-bg-elevated border border-aurora-border text-aurora-text-secondary hover:text-[#FF4D24] text-[11px] font-semibold flex items-center gap-1 transition-colors"
                                 >
-                                  <Map className="w-3 h-3 text-[#FA4616]" />
+                                  <Map className="w-3 h-3 text-[#FF4D24]" />
                                   <span>Track Roadmap</span>
                                 </button>
                                 <button
@@ -864,12 +864,12 @@ export const CommunicationView: React.FC = () => {
                         onClick={() => setSelectedPreset(p)}
                         className={`p-5 rounded-2xl border cursor-pointer transition-all ${
                           isSelected
-                            ? 'bg-aurora-bg-elevated border-[#FA4616] shadow-md ring-2 ring-[#FA4616]/20'
+                            ? 'bg-aurora-bg-elevated border-[#FF4D24] shadow-md ring-2 ring-[#FF4D24]/20'
                             : 'bg-aurora-bg-surface hover:bg-aurora-bg-elevated/70 border-aurora-border'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FA4616]/10 text-[#FA4616] border border-[#FA4616]/20">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FF4D24]/10 text-[#FF4D24] border border-[#FF4D24]/20">
                             {p.difficulty}
                           </span>
                           <span className="text-xs font-mono text-aurora-text-muted flex items-center gap-1">
@@ -889,7 +889,7 @@ export const CommunicationView: React.FC = () => {
                           <span className="text-[11px] font-semibold text-aurora-text-muted">
                             {p.rounds.length} Interview Rounds
                           </span>
-                          <span className={`text-xs font-bold flex items-center gap-1 ${isSelected ? 'text-[#FA4616]' : 'text-aurora-text-muted'}`}>
+                          <span className={`text-xs font-bold flex items-center gap-1 ${isSelected ? 'text-[#FF4D24]' : 'text-aurora-text-muted'}`}>
                             <span>{isSelected ? 'Selected' : 'Select'}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </span>
@@ -906,7 +906,7 @@ export const CommunicationView: React.FC = () => {
                   </div>
                   <button
                     onClick={() => handleStartMockInterview(selectedPreset)}
-                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold shadow-md transition-colors flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold shadow-md transition-colors flex items-center justify-center gap-2"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     <span>Launch Mock Interview Simulation</span>
@@ -933,7 +933,7 @@ export const CommunicationView: React.FC = () => {
 
                 <div className="flex items-center gap-4">
                   <div className="px-3.5 py-1.5 rounded-xl bg-aurora-bg-surface border border-aurora-border flex items-center gap-2 font-mono text-xs text-aurora-text-primary">
-                    <Clock className="w-3.5 h-3.5 text-[#FA4616]" />
+                    <Clock className="w-3.5 h-3.5 text-[#FF4D24]" />
                     <span>{Math.floor(sessionSeconds / 60)}:{String(sessionSeconds % 60).padStart(2, '0')}</span>
                   </div>
 
@@ -950,7 +950,7 @@ export const CommunicationView: React.FC = () => {
               <div className="p-6 sm:p-8 rounded-3xl bg-aurora-bg-secondary border border-aurora-border space-y-6">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FA4616]/10 text-[#FA4616] uppercase">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FF4D24]/10 text-[#FF4D24] uppercase">
                       Interviewer Prompt
                     </span>
                     <span className="text-xs text-aurora-text-muted">
@@ -981,7 +981,7 @@ export const CommunicationView: React.FC = () => {
                           : 'bg-aurora-bg-surface hover:bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary'
                       }`}
                     >
-                      {isRecordingMock ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5 text-[#FA4616]" />}
+                      {isRecordingMock ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5 text-[#FF4D24]" />}
                       <span>{isRecordingMock ? 'Stop Speaking' : 'Record Voice Answer'}</span>
                     </button>
                   </div>
@@ -991,7 +991,7 @@ export const CommunicationView: React.FC = () => {
                     value={currentAnswerText}
                     onChange={e => setCurrentAnswerText(e.target.value)}
                     placeholder="Articulate your structured response here. Begin with core definitions, explain architectural mechanics, and highlight production tradeoffs..."
-                    className="w-full p-4 rounded-2xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-muted outline-none focus:border-[#FA4616] leading-relaxed transition-colors font-sans"
+                    className="w-full p-4 rounded-2xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-muted outline-none focus:border-[#FF4D24] leading-relaxed transition-colors font-sans"
                   />
 
                   <div className="flex items-center justify-between text-[11px] text-aurora-text-muted">
@@ -1021,7 +1021,7 @@ export const CommunicationView: React.FC = () => {
                   <button
                     onClick={handleNextMockQuestion}
                     disabled={isEvaluating}
-                    className="px-6 py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-colors"
+                    className="px-6 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-colors"
                   >
                     <span>
                       {currentQuestionIndex === mockQuestions.length - 1
@@ -1040,7 +1040,7 @@ export const CommunicationView: React.FC = () => {
                 {/* Header score */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-6 border-b border-aurora-border">
                   <div className="space-y-1 text-center sm:text-left">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FA4616]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF4D24]">
                       Mock Interview Complete
                     </span>
                     <h2 className="text-xl sm:text-2xl font-bold font-display text-aurora-text-primary">
@@ -1052,8 +1052,8 @@ export const CommunicationView: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <div className="w-20 h-20 rounded-2xl bg-aurora-bg-surface border-2 border-[#FA4616] flex flex-col items-center justify-center shadow-md">
-                      <span className="text-2xl font-extrabold text-[#FA4616] font-display">
+                    <div className="w-20 h-20 rounded-2xl bg-aurora-bg-surface border-2 border-[#FF4D24] flex flex-col items-center justify-center shadow-md">
+                      <span className="text-2xl font-extrabold text-[#FF4D24] font-display">
                         {evaluationResult.overallScore}%
                       </span>
                       <span className="text-[9px] uppercase font-bold text-aurora-text-secondary">
@@ -1136,7 +1136,7 @@ export const CommunicationView: React.FC = () => {
                           <span className="text-xs font-bold text-aurora-text-primary">
                             Q{qIdx + 1}: {qe.questionText}
                           </span>
-                          <span className="text-xs font-bold text-[#FA4616] px-2 py-0.5 rounded bg-aurora-bg-elevated border border-aurora-border">
+                          <span className="text-xs font-bold text-[#FF4D24] px-2 py-0.5 rounded bg-aurora-bg-elevated border border-aurora-border">
                             {qe.score}%
                           </span>
                         </div>
@@ -1171,7 +1171,7 @@ export const CommunicationView: React.FC = () => {
                 <div className="pt-2 flex items-center justify-end gap-3">
                   <button
                     onClick={() => setMockSessionActive(false)}
-                    className="px-5 py-2.5 rounded-xl bg-[#FA4616] text-white text-xs font-bold shadow-sm"
+                    className="px-5 py-2.5 rounded-xl bg-[#FF4D24] text-white text-xs font-bold shadow-sm"
                   >
                     Done & Return to Presets
                   </button>
@@ -1189,7 +1189,7 @@ export const CommunicationView: React.FC = () => {
         <div className="space-y-6">
           <div className="p-6 sm:p-8 rounded-3xl bg-aurora-bg-secondary border border-aurora-border space-y-4">
             <div className="space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#FA4616]">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF4D24]">
                 Structured Behavioral Storytelling
               </span>
               <h2 className="text-xl font-bold font-display text-aurora-text-primary">
@@ -1211,7 +1211,7 @@ export const CommunicationView: React.FC = () => {
                   }}
                   className={`px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
                     selectedStarId === s.id
-                      ? 'bg-[#FA4616] text-white shadow-sm'
+                      ? 'bg-[#FF4D24] text-white shadow-sm'
                       : 'bg-aurora-bg-surface hover:bg-aurora-bg-elevated text-aurora-text-secondary border border-aurora-border'
                   }`}
                 >
@@ -1232,7 +1232,7 @@ export const CommunicationView: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl bg-aurora-bg-surface border border-aurora-border space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#FA4616]">1. Situation (Context)</span>
+                  <span className="text-xs font-bold text-[#FF4D24]">1. Situation (Context)</span>
                   <span className="text-[10px] text-aurora-text-muted">~20-30 seconds</span>
                 </div>
                 <textarea
@@ -1240,13 +1240,13 @@ export const CommunicationView: React.FC = () => {
                   value={starSituation}
                   onChange={e => setStarSituation(e.target.value)}
                   placeholder={activeStar.guide.situation}
-                  className="w-full p-3 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                  className="w-full p-3 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                 />
               </div>
 
               <div className="p-4 rounded-2xl bg-aurora-bg-surface border border-aurora-border space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#FA4616]">2. Task (Responsibility)</span>
+                  <span className="text-xs font-bold text-[#FF4D24]">2. Task (Responsibility)</span>
                   <span className="text-[10px] text-aurora-text-muted">~15-20 seconds</span>
                 </div>
                 <textarea
@@ -1254,13 +1254,13 @@ export const CommunicationView: React.FC = () => {
                   value={starTask}
                   onChange={e => setStarTask(e.target.value)}
                   placeholder={activeStar.guide.task}
-                  className="w-full p-3 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                  className="w-full p-3 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                 />
               </div>
 
               <div className="p-4 rounded-2xl bg-aurora-bg-surface border border-aurora-border space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#FA4616]">3. Action (Your Concrete Steps)</span>
+                  <span className="text-xs font-bold text-[#FF4D24]">3. Action (Your Concrete Steps)</span>
                   <span className="text-[10px] text-aurora-text-muted">~45-60 seconds (Heavyweight)</span>
                 </div>
                 <textarea
@@ -1268,13 +1268,13 @@ export const CommunicationView: React.FC = () => {
                   value={starAction}
                   onChange={e => setStarAction(e.target.value)}
                   placeholder={activeStar.guide.action}
-                  className="w-full p-3 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                  className="w-full p-3 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                 />
               </div>
 
               <div className="p-4 rounded-2xl bg-aurora-bg-surface border border-aurora-border space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#FA4616]">4. Result (Quantified Outcome)</span>
+                  <span className="text-xs font-bold text-[#FF4D24]">4. Result (Quantified Outcome)</span>
                   <span className="text-[10px] text-aurora-text-muted">~20-30 seconds</span>
                 </div>
                 <textarea
@@ -1282,7 +1282,7 @@ export const CommunicationView: React.FC = () => {
                   value={starResult}
                   onChange={e => setStarResult(e.target.value)}
                   placeholder={activeStar.guide.result}
-                  className="w-full p-3 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                  className="w-full p-3 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                 />
               </div>
             </div>
@@ -1291,14 +1291,14 @@ export const CommunicationView: React.FC = () => {
             <div className="flex items-center justify-between pt-2">
               <button
                 onClick={() => setShowStarSample(!showStarSample)}
-                className="text-xs font-bold text-[#FA4616] hover:underline"
+                className="text-xs font-bold text-[#FF4D24] hover:underline"
               >
                 {showStarSample ? 'Hide Proven Model Response' : 'View Proven Model Response (FAANG Benchmark)'}
               </button>
 
               <button
                 onClick={() => showToast('STAR draft saved! Practice speaking it aloud under 2 minutes.', 'success')}
-                className="px-5 py-2.5 rounded-xl bg-[#FA4616] text-white text-xs font-bold shadow-sm"
+                className="px-5 py-2.5 rounded-xl bg-[#FF4D24] text-white text-xs font-bold shadow-sm"
               >
                 Validate My Story
               </button>
@@ -1342,7 +1342,7 @@ export const CommunicationView: React.FC = () => {
                 {topHrQuestionsBank.map(hr => (
                   <div key={hr.id} className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3">
                     <div className="space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#FA4616]">HR Round</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF4D24]">HR Round</span>
                       <h4 className="text-sm font-bold text-aurora-text-primary">{hr.question}</h4>
                       <p className="text-xs text-aurora-text-secondary">
                         <strong>Intent: </strong>{hr.intent}
@@ -1350,7 +1350,7 @@ export const CommunicationView: React.FC = () => {
                     </div>
 
                     <div className="p-3.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary leading-relaxed">
-                      <strong className="text-[#FA4616] block mb-1">Model Script:</strong>
+                      <strong className="text-[#FF4D24] block mb-1">Model Script:</strong>
                       "{hr.modelAnswer}"
                     </div>
 
@@ -1406,7 +1406,7 @@ export const CommunicationView: React.FC = () => {
               <div key={guide.id} className="p-6 rounded-3xl bg-aurora-bg-secondary border border-aurora-border space-y-4 flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FA4616]/10 text-[#FA4616] uppercase">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FF4D24]/10 text-[#FF4D24] uppercase">
                       {guide.category}
                     </span>
                   </div>
@@ -1476,7 +1476,7 @@ export const CommunicationView: React.FC = () => {
                       onClick={() => setSelectedPitchId(f.id)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
                         selectedPitchId === f.id
-                          ? 'bg-[#FA4616] text-white border-[#FA4616]'
+                          ? 'bg-[#FF4D24] text-white border-[#FF4D24]'
                           : 'bg-aurora-bg-surface text-aurora-text-secondary border-aurora-border'
                       }`}
                     >
@@ -1494,7 +1494,7 @@ export const CommunicationView: React.FC = () => {
                   className={`w-16 h-16 rounded-full flex items-center justify-center transition-transform ${
                     isRecording
                       ? 'bg-rose-500 text-white animate-pulse scale-110 shadow-lg ring-4 ring-rose-500/30'
-                      : 'bg-[#FA4616] hover:bg-[#E03D0F] text-white shadow-md hover:scale-105'
+                      : 'bg-[#FF4D24] hover:bg-[#E53E17] text-white shadow-md hover:scale-105'
                   }`}
                 >
                   {isRecording ? <MicOff className="w-8 h-8" /> : <Mic className="w-8 h-8" />}
@@ -1520,7 +1520,7 @@ export const CommunicationView: React.FC = () => {
                   value={pitchTranscript}
                   onChange={e => setPitchTranscript(e.target.value)}
                   placeholder="Your transcribed pitch will appear here in real time as you speak..."
-                  className="w-full p-4 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-muted outline-none focus:border-[#FA4616] leading-relaxed font-sans"
+                  className="w-full p-4 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-muted outline-none focus:border-[#FF4D24] leading-relaxed font-sans"
                 />
               </div>
 
@@ -1553,7 +1553,7 @@ export const CommunicationView: React.FC = () => {
               <div className="space-y-3">
                 {activePitch.structure.map((item, idx) => (
                   <div key={idx} className="p-3 rounded-xl bg-aurora-bg-surface border border-aurora-border space-y-1">
-                    <strong className="text-xs font-bold text-[#FA4616] block">{item.section}</strong>
+                    <strong className="text-xs font-bold text-[#FF4D24] block">{item.section}</strong>
                     <p className="text-[11px] text-aurora-text-secondary italic leading-relaxed">
                       {item.content}
                     </p>
@@ -1591,7 +1591,7 @@ export const CommunicationView: React.FC = () => {
 
               <div className="p-4 rounded-xl bg-aurora-bg-surface border border-aurora-border space-y-1">
                 <span className="text-[10px] font-bold uppercase text-aurora-text-muted">Bookmarked Questions</span>
-                <div className="text-xl font-bold text-[#FA4616] font-display">
+                <div className="text-xl font-bold text-[#FF4D24] font-display">
                   {bookmarkedInterviewQuestionIds.length}
                 </div>
               </div>
@@ -1621,7 +1621,7 @@ export const CommunicationView: React.FC = () => {
                 </p>
                 <button
                   onClick={() => { setAuthModalTab('login'); setIsAuthModalOpen(true); }}
-                  className="px-4 py-2 rounded-xl bg-[#FA4616] text-white text-xs font-semibold shadow-sm"
+                  className="px-4 py-2 rounded-xl bg-[#FF4D24] text-white text-xs font-semibold shadow-sm"
                 >
                   Sign In to View History
                 </button>

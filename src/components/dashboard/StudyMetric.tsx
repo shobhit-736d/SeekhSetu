@@ -28,8 +28,8 @@ export const StudyMetric: React.FC = () => {
       value: `${todayHours}h`,
       subtext: `${todayStudyMinutes} focused mins (${weekHours}h this wk)`,
       icon: Clock,
-      color: 'text-[#FA4616]',
-      bgColor: 'bg-[#FA4616]/10 border-[#FA4616]/20'
+      color: 'text-[#FF4D24]',
+      bgColor: 'bg-[#FF4D24]/10 border-[#FF4D24]/20'
     },
     {
       title: "Coding Problems Solved",
@@ -64,7 +64,7 @@ export const StudyMetric: React.FC = () => {
         return (
           <div
             key={idx}
-            className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-elevated border border-aurora-border hover:border-[#FA4616]/40 transition-all shadow-sm bubble-card"
+            className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-elevated border border-aurora-border hover:border-[#FF4D24]/40 transition-all shadow-sm bubble-card"
           >
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs sm:text-sm font-bold text-aurora-text-secondary uppercase tracking-wider">{m.title}</span>
@@ -76,7 +76,7 @@ export const StudyMetric: React.FC = () => {
               {m.value}
             </div>
             <div className="text-xs sm:text-sm text-aurora-text-secondary mt-1.5 flex items-center gap-1.5">
-              <TrendingUp className="w-3.5 h-3.5 text-[#FA4616]" />
+              <TrendingUp className="w-3.5 h-3.5 text-[#FF4D24]" />
               <span>{m.subtext}</span>
             </div>
           </div>

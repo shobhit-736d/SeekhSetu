@@ -171,8 +171,8 @@ export const RoadmapView: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FA4616]/15 text-[#FA4616] text-xs font-bold border border-[#FA4616]/30">
-              <Compass className="w-3.5 h-3.5 text-[#FA4616]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF4D24]/15 text-[#FF4D24] text-xs font-bold border border-[#FF4D24]/30">
+              <Compass className="w-3.5 h-3.5 text-[#FF4D24]" />
               <span>Multi-Track Interactive Curriculum Architect</span>
             </div>
 
@@ -198,7 +198,7 @@ export const RoadmapView: React.FC = () => {
                   setSelectedTrackSlug(e.target.value);
                   setSearchQuery('');
                 }}
-                className="w-full sm:w-72 appearance-none pl-4 pr-10 py-3 rounded-2xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm font-bold text-aurora-text-primary focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 focus:border-[#FA4616] shadow-sm cursor-pointer"
+                className="w-full sm:w-72 appearance-none pl-4 pr-10 py-3 rounded-2xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm font-bold text-aurora-text-primary focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 focus:border-[#FF4D24] shadow-sm cursor-pointer"
               >
                 {careerTracksList.map(track => (
                   <option key={track.slug} value={track.slug}>
@@ -217,7 +217,7 @@ export const RoadmapView: React.FC = () => {
               className={`px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold border transition-all flex items-center justify-center gap-2 ${
                 isEnrolledInCurrent
                   ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
-                  : 'bg-[#FA4616] hover:bg-[#E03D0F] text-white shadow-sm'
+                  : 'bg-[#FF4D24] hover:bg-[#E53E17] text-white shadow-sm'
               }`}
             >
               {isEnrolledInCurrent ? (
@@ -239,7 +239,7 @@ export const RoadmapView: React.FC = () => {
         <div className="pt-4 border-t border-aurora-border/70 flex flex-wrap items-center justify-between gap-4 text-xs">
           <div className="flex flex-wrap items-center gap-4 text-aurora-text-secondary">
             <span className="flex items-center gap-1.5 font-semibold text-aurora-text-primary">
-              <Clock className="w-4 h-4 text-[#FA4616]" />
+              <Clock className="w-4 h-4 text-[#FF4D24]" />
               <span>~{currentTrack.totalEstimatedHours} Study Hours</span>
             </span>
             <span className="text-aurora-border">•</span>
@@ -291,9 +291,9 @@ export const RoadmapView: React.FC = () => {
 
             <button
               onClick={() => setActiveTab('careers')}
-              className="px-3 py-1.5 rounded-xl bg-aurora-bg-surface hover:bg-aurora-bg-elevated border border-aurora-border text-aurora-text-secondary hover:text-[#FA4616] text-xs font-semibold flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 rounded-xl bg-aurora-bg-surface hover:bg-aurora-bg-elevated border border-aurora-border text-aurora-text-secondary hover:text-[#FF4D24] text-xs font-semibold flex items-center gap-1.5 transition-colors"
             >
-              <Compass className="w-3.5 h-3.5 text-[#FA4616]" />
+              <Compass className="w-3.5 h-3.5 text-[#FF4D24]" />
               <span>18 Career Tracks</span>
             </button>
           </div>
@@ -304,13 +304,13 @@ export const RoadmapView: React.FC = () => {
           <div className="space-y-1.5 pt-2">
             <div className="flex justify-between text-xs font-bold">
               <span className="text-aurora-text-secondary">Track Milestone Progress</span>
-              <span className="text-[#FA4616]">
+              <span className="text-[#FF4D24]">
                 {trackMilestoneStats.completed} / {trackMilestoneStats.total} Milestones ({trackMilestoneStats.percent}%)
               </span>
             </div>
             <div className="w-full h-2 rounded-full bg-aurora-bg-surface overflow-hidden border border-aurora-border">
               <div
-                className="h-full bg-gradient-to-r from-[#FA4616] to-amber-500 rounded-full transition-all duration-300"
+                className="h-full bg-gradient-to-r from-[#FF4D24] to-amber-500 rounded-full transition-all duration-300"
                 style={{ width: `${trackMilestoneStats.percent}%` }}
               />
             </div>
@@ -333,7 +333,7 @@ export const RoadmapView: React.FC = () => {
                   onClick={() => setActive30DayMode('30-day')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     active30DayMode === '30-day'
-                      ? 'bg-[#FA4616] text-white shadow-sm'
+                      ? 'bg-[#FF4D24] text-white shadow-sm'
                       : 'text-aurora-text-secondary hover:text-aurora-text-primary'
                   }`}
                 >
@@ -369,7 +369,7 @@ export const RoadmapView: React.FC = () => {
                   onClick={() => setStatusFilter(f.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
                     statusFilter === f.id
-                      ? 'bg-[#FA4616]/15 text-[#FA4616] border border-[#FA4616]/40 font-bold'
+                      ? 'bg-[#FF4D24]/15 text-[#FF4D24] border border-[#FF4D24]/40 font-bold'
                       : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-surface'
                   }`}
                 >
@@ -386,7 +386,7 @@ export const RoadmapView: React.FC = () => {
               <select
                 value={selectedModule}
                 onChange={e => setSelectedModule(e.target.value as any)}
-                className="bg-aurora-bg-surface border border-aurora-border text-aurora-text-primary text-xs font-medium rounded-lg px-3 py-2 outline-none focus:border-[#FA4616]"
+                className="bg-aurora-bg-surface border border-aurora-border text-aurora-text-primary text-xs font-medium rounded-lg px-3 py-2 outline-none focus:border-[#FF4D24]"
               >
                 <option value="all">All Modules (Days 1–30)</option>
                 {modulesMetadata.map(m => (
@@ -404,7 +404,7 @@ export const RoadmapView: React.FC = () => {
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search day by title or objective..."
-                className="w-full bg-aurora-bg-surface border border-aurora-border rounded-lg pl-9 pr-3.5 py-2 text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FA4616]"
+                className="w-full bg-aurora-bg-surface border border-aurora-border rounded-lg pl-9 pr-3.5 py-2 text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FF4D24]"
               />
             </div>
           </div>
@@ -423,7 +423,7 @@ export const RoadmapView: React.FC = () => {
                   setSelectedModule('all');
                   setSearchQuery('');
                 }}
-                className="mt-4 px-4 py-2 rounded-xl text-xs font-bold bg-[#FA4616] text-white"
+                className="mt-4 px-4 py-2 rounded-xl text-xs font-bold bg-[#FF4D24] text-white"
               >
                 Reset Filters
               </button>
@@ -464,7 +464,7 @@ export const RoadmapView: React.FC = () => {
           <div className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-aurora-bg-secondary border border-aurora-border flex-wrap">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-aurora-text-secondary">Roadmap View:</span>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[#FA4616]/10 text-[#FA4616] border border-[#FA4616]/20">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[#FF4D24]/10 text-[#FF4D24] border border-[#FF4D24]/20">
                 {currentTrack.roadmapStages?.length || 4} Sequential Mastery Phases
               </span>
             </div>
@@ -476,7 +476,7 @@ export const RoadmapView: React.FC = () => {
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search milestones & skills..."
-                className="w-full bg-aurora-bg-surface border border-aurora-border rounded-xl pl-9 pr-3.5 py-2 text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FA4616]"
+                className="w-full bg-aurora-bg-surface border border-aurora-border rounded-xl pl-9 pr-3.5 py-2 text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FF4D24]"
               />
             </div>
           </div>
@@ -488,7 +488,7 @@ export const RoadmapView: React.FC = () => {
               <h3 className="text-sm font-bold text-aurora-text-primary">No milestones match your search</h3>
               <button
                 onClick={() => setSearchQuery('')}
-                className="mt-3 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#FA4616] text-white"
+                className="mt-3 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#FF4D24] text-white"
               >
                 Clear Search
               </button>
@@ -504,7 +504,7 @@ export const RoadmapView: React.FC = () => {
                   <div className="p-5 sm:p-6 bg-gradient-to-r from-aurora-bg-elevated via-aurora-bg-surface to-aurora-bg-secondary border-b border-aurora-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FA4616] text-white uppercase tracking-wider">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FF4D24] text-white uppercase tracking-wider">
                           Phase {stage.stageNumber}
                         </span>
                         <span className="text-xs font-semibold text-aurora-text-muted">
@@ -554,7 +554,7 @@ export const RoadmapView: React.FC = () => {
                                 className={`mt-0.5 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-all ${
                                   isDone
                                     ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm'
-                                    : 'bg-aurora-bg-surface hover:border-[#FA4616] border-aurora-border text-transparent'
+                                    : 'bg-aurora-bg-surface hover:border-[#FF4D24] border-aurora-border text-transparent'
                                 }`}
                                 aria-label={isDone ? 'Mark milestone incomplete' : 'Mark milestone complete'}
                               >
@@ -672,7 +672,7 @@ export const RoadmapView: React.FC = () => {
                 onClick={() => setActiveTab('coding')}
                 className="px-3.5 py-2 rounded-xl bg-aurora-bg-surface hover:bg-aurora-bg-elevated border border-aurora-border text-xs font-semibold text-aurora-text-primary transition-colors flex items-center gap-1.5"
               >
-                <FileCode className="w-3.5 h-3.5 text-[#FA4616]" />
+                <FileCode className="w-3.5 h-3.5 text-[#FF4D24]" />
                 <span>Coding Arena</span>
               </button>
             </div>

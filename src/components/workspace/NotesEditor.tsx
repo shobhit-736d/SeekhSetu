@@ -52,7 +52,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ dayNumber, topic }) =>
     <div className="rounded-2xl border border-aurora-border bg-aurora-bg-elevated p-5 space-y-3">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <FileText className="w-4 h-4 text-[#FA4616]" />
+          <FileText className="w-4 h-4 text-[#FF4D24]" />
           <h4 className="text-xs font-bold text-aurora-text-primary uppercase tracking-wider">
             Personal Notes & Bookmarks
           </h4>
@@ -76,7 +76,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ dayNumber, topic }) =>
         onChange={e => setContent(e.target.value)}
         placeholder="Record key interview takeaways, self-explanations, or quick syntax mnemonics for this topic..."
         rows={4}
-        className="w-full bg-aurora-bg-surface border border-aurora-border rounded-xl p-3 text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FA4616] leading-relaxed resize-y"
+        className="w-full bg-aurora-bg-surface border border-aurora-border rounded-xl p-3 text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FF4D24] leading-relaxed resize-y"
       />
 
       <div className="flex items-center justify-between pt-1">
@@ -85,7 +85,7 @@ export const NotesEditor: React.FC<NotesEditorProps> = ({ dayNumber, topic }) =>
         </span>
         <button
           onClick={handleSave}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#FA4616] hover:bg-[#E03D0F] text-white shadow-sm shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#FF4D24] hover:bg-[#E53E17] text-white shadow-sm shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
         >
           {savedStatus ? (
             <>

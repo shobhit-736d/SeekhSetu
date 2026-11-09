@@ -341,7 +341,7 @@ export const AssessmentsView: React.FC = () => {
       {/* ============================================================== */}
       <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-aurora-bg-secondary via-aurora-bg-surface to-aurora-bg-secondary border border-aurora-border shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FA4616]/10 border border-[#FA4616]/20 text-xs font-bold text-[#FA4616]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-xs font-bold text-[#FF4D24]">
             <Award className="w-3.5 h-3.5" />
             <span>Practice Quizzes & Assessments Engine</span>
           </div>
@@ -359,7 +359,7 @@ export const AssessmentsView: React.FC = () => {
             onClick={() => { setViewMode('presets'); }}
             className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition-all flex items-center gap-2 ${
               viewMode === 'presets' || viewMode === 'test'
-                ? 'bg-[#FA4616] text-white border-transparent shadow-sm'
+                ? 'bg-[#FF4D24] text-white border-transparent shadow-sm'
                 : 'bg-aurora-bg-surface hover:bg-aurora-bg-elevated text-aurora-text-secondary border-aurora-border'
             }`}
           >
@@ -371,7 +371,7 @@ export const AssessmentsView: React.FC = () => {
             onClick={() => { setViewMode('practice'); handleStartPracticeMode(); }}
             className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition-all flex items-center gap-2 ${
               viewMode === 'practice'
-                ? 'bg-[#FA4616] text-white border-transparent shadow-sm'
+                ? 'bg-[#FF4D24] text-white border-transparent shadow-sm'
                 : 'bg-aurora-bg-surface hover:bg-aurora-bg-elevated text-aurora-text-secondary border-aurora-border'
             }`}
           >
@@ -383,7 +383,7 @@ export const AssessmentsView: React.FC = () => {
             onClick={() => { setViewMode('history'); loadHistory(); }}
             className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition-all flex items-center gap-2 ${
               viewMode === 'history'
-                ? 'bg-[#FA4616] text-white border-transparent shadow-sm'
+                ? 'bg-[#FF4D24] text-white border-transparent shadow-sm'
                 : 'bg-aurora-bg-surface hover:bg-aurora-bg-elevated text-aurora-text-secondary border-aurora-border'
             }`}
           >
@@ -409,7 +409,7 @@ export const AssessmentsView: React.FC = () => {
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   placeholder="Search exams, topics, tags (e.g. React, Kubernetes, Security)..."
-                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary focus:outline-none focus:border-[#FA4616]"
+                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary focus:outline-none focus:border-[#FF4D24]"
                 />
               </div>
 
@@ -421,7 +421,7 @@ export const AssessmentsView: React.FC = () => {
                     setSelectedTrack(e.target.value);
                     setSelectedAssessmentTrackFilter(e.target.value);
                   }}
-                  className="w-full px-3 py-2 pr-8 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary focus:outline-none focus:border-[#FA4616] appearance-none"
+                  className="w-full px-3 py-2 pr-8 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary focus:outline-none focus:border-[#FF4D24] appearance-none"
                 >
                   <option value="all">All 18 Career Tracks</option>
                   {careerTracksList.map(t => (
@@ -436,7 +436,7 @@ export const AssessmentsView: React.FC = () => {
                 <select
                   value={selectedDifficulty}
                   onChange={e => setSelectedDifficulty(e.target.value)}
-                  className="w-full px-3 py-2 pr-8 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary focus:outline-none focus:border-[#FA4616] appearance-none"
+                  className="w-full px-3 py-2 pr-8 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary focus:outline-none focus:border-[#FF4D24] appearance-none"
                 >
                   <option value="all">All Difficulty Levels</option>
                   <option value="Beginner">Beginner</option>
@@ -453,7 +453,7 @@ export const AssessmentsView: React.FC = () => {
                 onClick={() => { setSelectedTrack('all'); setSelectedAssessmentTrackFilter('all'); }}
                 className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                   selectedTrack === 'all'
-                    ? 'bg-[#FA4616] text-white shadow-sm'
+                    ? 'bg-[#FF4D24] text-white shadow-sm'
                     : 'bg-aurora-bg-surface hover:bg-aurora-bg-elevated text-aurora-text-secondary border border-aurora-border'
                 }`}
               >
@@ -468,7 +468,7 @@ export const AssessmentsView: React.FC = () => {
                   }}
                   className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
                     selectedTrack === t.slug
-                      ? 'bg-[#FA4616] text-white shadow-sm'
+                      ? 'bg-[#FF4D24] text-white shadow-sm'
                       : 'bg-aurora-bg-surface hover:bg-aurora-bg-elevated text-aurora-text-secondary border border-aurora-border'
                   }`}
                 >
@@ -495,7 +495,7 @@ export const AssessmentsView: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-aurora-text-primary group-hover:text-[#FA4616] transition-colors leading-snug">
+                  <h3 className="text-base font-bold text-aurora-text-primary group-hover:text-[#FF4D24] transition-colors leading-snug">
                     {preset.title}
                   </h3>
 
@@ -515,7 +515,7 @@ export const AssessmentsView: React.FC = () => {
                 <div className="pt-4 mt-4 border-t border-aurora-border/70 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-3 text-aurora-text-secondary">
                     <span className="flex items-center gap-1 font-semibold">
-                      <Clock className="w-3.5 h-3.5 text-[#FA4616]" />
+                      <Clock className="w-3.5 h-3.5 text-[#FF4D24]" />
                       <span>{preset.durationMinutes}m</span>
                     </span>
                     <span>•</span>
@@ -524,7 +524,7 @@ export const AssessmentsView: React.FC = () => {
 
                   <button
                     onClick={() => handleStartPresetTest(preset)}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold flex items-center gap-1 shadow-sm transition-colors"
+                    className="px-3.5 py-1.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold flex items-center gap-1 shadow-sm transition-colors"
                   >
                     <span>Start Test</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -543,7 +543,7 @@ export const AssessmentsView: React.FC = () => {
               </p>
               <button
                 onClick={() => { setSelectedTrack('all'); setSelectedDifficulty('all'); setSearchQuery(''); }}
-                className="px-4 py-2 rounded-xl bg-[#FA4616] text-white text-xs font-semibold"
+                className="px-4 py-2 rounded-xl bg-[#FF4D24] text-white text-xs font-semibold"
               >
                 Reset Filters
               </button>
@@ -590,7 +590,7 @@ export const AssessmentsView: React.FC = () => {
                     ? 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/30 animate-pulse'
                     : 'bg-aurora-bg-surface text-aurora-text-primary border-aurora-border'
                 }`}>
-                  <Clock className="w-4 h-4 text-[#FA4616]" />
+                  <Clock className="w-4 h-4 text-[#FF4D24]" />
                   <span>{formatTime(timeRemainingSeconds)}</span>
                 </div>
               )}
@@ -599,7 +599,7 @@ export const AssessmentsView: React.FC = () => {
             {/* Progress Bar */}
             <div className="w-full h-1.5 rounded-full bg-aurora-bg-surface overflow-hidden border border-aurora-border">
               <div
-                className="h-full bg-gradient-to-r from-[#FA4616] to-amber-500 transition-all duration-300"
+                className="h-full bg-gradient-to-r from-[#FF4D24] to-amber-500 transition-all duration-300"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -690,7 +690,7 @@ export const AssessmentsView: React.FC = () => {
 
                   let borderClass = 'border-aurora-border hover:border-aurora-border-focus bg-aurora-bg-surface';
                   if (isSelected) {
-                    borderClass = 'border-[#FA4616] bg-[#FA4616]/10 text-[#FA4616] font-semibold';
+                    borderClass = 'border-[#FF4D24] bg-[#FF4D24]/10 text-[#FF4D24] font-semibold';
                   }
 
                   if (isPracticeRevealed) {
@@ -710,14 +710,14 @@ export const AssessmentsView: React.FC = () => {
                       <div className="mt-0.5 shrink-0">
                         {activeQ.questionType === 'multiple-select' ? (
                           isSelected ? (
-                            <CheckSquare className="w-4 h-4 text-[#FA4616]" />
+                            <CheckSquare className="w-4 h-4 text-[#FF4D24]" />
                           ) : (
                             <Square className="w-4 h-4 text-aurora-text-muted" />
                           )
                         ) : (
                           <div className={`w-4 h-4 rounded-full border flex items-center justify-center text-[10px] font-bold ${
                             isSelected
-                              ? 'border-[#FA4616] bg-[#FA4616] text-white'
+                              ? 'border-[#FF4D24] bg-[#FF4D24] text-white'
                               : 'border-aurora-border text-aurora-text-secondary'
                           }`}>
                             {String.fromCharCode(65 + idx)}
@@ -799,7 +799,7 @@ export const AssessmentsView: React.FC = () => {
                 {activeQuestionIdx < currentQuestions.length - 1 ? (
                   <button
                     onClick={() => setActiveQuestionIdx(prev => prev + 1)}
-                    className="px-5 py-2 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"
+                    className="px-5 py-2 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"
                   >
                     <span>Next</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -825,7 +825,7 @@ export const AssessmentsView: React.FC = () => {
                 <h3 className="text-xs font-bold uppercase tracking-wider text-aurora-text-primary">
                   Question Palette
                 </h3>
-                <span className="text-xs font-bold text-[#FA4616]">
+                <span className="text-xs font-bold text-[#FF4D24]">
                   {answeredCount} / {currentQuestions.length} Done
                 </span>
               </div>
@@ -845,7 +845,7 @@ export const AssessmentsView: React.FC = () => {
                   <span>Unanswered</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded border-2 border-[#FA4616]" />
+                  <span className="w-3 h-3 rounded border-2 border-[#FF4D24]" />
                   <span>Current</span>
                 </span>
               </div>
@@ -865,7 +865,7 @@ export const AssessmentsView: React.FC = () => {
                     badgeClass = 'bg-amber-500/20 text-amber-600 dark:text-amber-400 border-amber-500/40 font-bold';
                   }
                   if (isCurrent) {
-                    badgeClass += ' ring-2 ring-[#FA4616] text-[#FA4616] font-extrabold';
+                    badgeClass += ' ring-2 ring-[#FF4D24] text-[#FF4D24] font-extrabold';
                   }
 
                   return (
@@ -885,7 +885,7 @@ export const AssessmentsView: React.FC = () => {
                 <button
                   disabled={isSubmitting}
                   onClick={handleFinalSubmit}
-                  className="w-full py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] disabled:opacity-50 text-white text-xs font-bold transition-colors shadow-sm"
+                  className="w-full py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] disabled:opacity-50 text-white text-xs font-bold transition-colors shadow-sm"
                 >
                   {isSubmitting ? 'Evaluating Submission...' : 'Submit Assessment'}
                 </button>
@@ -920,7 +920,7 @@ export const AssessmentsView: React.FC = () => {
             {/* Score Ring / Pill */}
             <div className="flex items-center gap-6">
               <div className="text-center p-6 rounded-3xl bg-aurora-bg-surface border border-aurora-border min-w-[140px]">
-                <div className={`text-4xl font-extrabold ${lastResult.passed ? 'text-emerald-500' : 'text-[#FA4616]'}`}>
+                <div className={`text-4xl font-extrabold ${lastResult.passed ? 'text-emerald-500' : 'text-[#FF4D24]'}`}>
                   {lastResult.percentage}%
                 </div>
                 <div className="text-xs font-bold text-aurora-text-secondary mt-1">
@@ -952,7 +952,7 @@ export const AssessmentsView: React.FC = () => {
             {/* Topic Breakdown Progress Bars */}
             <div className="lg:col-span-6 p-6 rounded-3xl bg-aurora-bg-secondary border border-aurora-border space-y-4">
               <h3 className="text-sm font-bold text-aurora-text-primary flex items-center gap-2">
-                <Layers className="w-4 h-4 text-[#FA4616]" />
+                <Layers className="w-4 h-4 text-[#FF4D24]" />
                 <span>Topic Competency Breakdown</span>
               </h3>
 
@@ -986,7 +986,7 @@ export const AssessmentsView: React.FC = () => {
               <div className="space-y-2.5">
                 {lastResult.recommendations.map((rec, idx) => (
                   <div key={idx} className="p-3 rounded-2xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-secondary flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#FA4616] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#FF4D24] shrink-0 mt-0.5" />
                     <span>{rec}</span>
                   </div>
                 ))}
@@ -1016,7 +1016,7 @@ export const AssessmentsView: React.FC = () => {
           <div className="p-6 rounded-3xl bg-aurora-bg-secondary border border-aurora-border space-y-5">
             <div className="flex items-center justify-between gap-3 flex-wrap">
               <h3 className="text-sm font-bold text-aurora-text-primary flex items-center gap-2">
-                <CheckSquare className="w-4 h-4 text-[#FA4616]" />
+                <CheckSquare className="w-4 h-4 text-[#FF4D24]" />
                 <span>Detailed Question Review ({lastResult.evaluatedAnswers.length})</span>
               </h3>
 
@@ -1024,7 +1024,7 @@ export const AssessmentsView: React.FC = () => {
                 <button
                   onClick={() => setReviewFilter('all')}
                   className={`px-3 py-1 rounded-lg font-semibold transition-colors ${
-                    reviewFilter === 'all' ? 'bg-[#FA4616] text-white' : 'text-aurora-text-secondary hover:text-aurora-text-primary'
+                    reviewFilter === 'all' ? 'bg-[#FF4D24] text-white' : 'text-aurora-text-secondary hover:text-aurora-text-primary'
                   }`}
                 >
                   All
@@ -1118,7 +1118,7 @@ export const AssessmentsView: React.FC = () => {
             <div className="pt-4 flex items-center justify-between gap-3">
               <button
                 onClick={() => setViewMode('presets')}
-                className="px-5 py-2.5 rounded-xl bg-[#FA4616] text-white text-xs font-bold transition-colors shadow-sm"
+                className="px-5 py-2.5 rounded-xl bg-[#FF4D24] text-white text-xs font-bold transition-colors shadow-sm"
               >
                 Back to Assessment Hub
               </button>
@@ -1134,7 +1134,7 @@ export const AssessmentsView: React.FC = () => {
         <div className="space-y-5">
           <div className="p-6 rounded-3xl bg-aurora-bg-secondary border border-aurora-border space-y-4">
             <h3 className="text-base font-bold text-aurora-text-primary flex items-center gap-2">
-              <History className="w-5 h-5 text-[#FA4616]" />
+              <History className="w-5 h-5 text-[#FF4D24]" />
               <span>Assessment & Quiz History</span>
             </h3>
 
@@ -1151,7 +1151,7 @@ export const AssessmentsView: React.FC = () => {
                 </p>
                 <button
                   onClick={() => setViewMode('presets')}
-                  className="px-4 py-2 rounded-xl bg-[#FA4616] text-white text-xs font-bold"
+                  className="px-4 py-2 rounded-xl bg-[#FF4D24] text-white text-xs font-bold"
                 >
                   Browse Benchmark Exams
                 </button>
@@ -1172,7 +1172,7 @@ export const AssessmentsView: React.FC = () => {
 
                     <div className="flex items-center gap-4">
                       <div className="text-right">
-                        <div className={`text-base font-extrabold ${item.passed ? 'text-emerald-500' : 'text-[#FA4616]'}`}>
+                        <div className={`text-base font-extrabold ${item.passed ? 'text-emerald-500' : 'text-[#FF4D24]'}`}>
                           {item.percentage}%
                         </div>
                         <div className="text-[11px] text-aurora-text-secondary">

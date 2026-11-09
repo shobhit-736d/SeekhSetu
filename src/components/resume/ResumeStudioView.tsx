@@ -31,7 +31,7 @@ export const ResumeStudioView: React.FC = () => {
             onClick={() => setActiveTab('ats')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
               activeTab === 'ats'
-                ? 'bg-[#FA4616] text-white shadow-sm'
+                ? 'bg-[#FF4D24] text-white shadow-sm'
                 : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-surface'
             }`}
           >
@@ -43,7 +43,7 @@ export const ResumeStudioView: React.FC = () => {
             onClick={() => setActiveTab('builder')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
               activeTab === 'builder'
-                ? 'bg-[#FA4616] text-white shadow-sm'
+                ? 'bg-[#FF4D24] text-white shadow-sm'
                 : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-surface'
             }`}
           >
@@ -55,7 +55,7 @@ export const ResumeStudioView: React.FC = () => {
             onClick={() => setActiveTab('portfolio')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
               activeTab === 'portfolio'
-                ? 'bg-[#FA4616] text-white shadow-sm'
+                ? 'bg-[#FF4D24] text-white shadow-sm'
                 : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-surface'
             }`}
           >
@@ -67,7 +67,7 @@ export const ResumeStudioView: React.FC = () => {
             onClick={() => setActiveTab('linkedin')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
               activeTab === 'linkedin'
-                ? 'bg-[#FA4616] text-white shadow-sm'
+                ? 'bg-[#FF4D24] text-white shadow-sm'
                 : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-surface'
             }`}
           >
@@ -77,7 +77,7 @@ export const ResumeStudioView: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2 text-xs text-aurora-text-secondary">
-          <Sparkles className="w-4 h-4 text-[#FA4616]" />
+          <Sparkles className="w-4 h-4 text-[#FF4D24]" />
           <span className="hidden sm:inline">Multi-track job readiness & recruiter optimization engine.</span>
         </div>
       </div>

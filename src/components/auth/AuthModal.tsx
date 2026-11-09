@@ -220,7 +220,7 @@ export const AuthModal: React.FC = () => {
         className="relative w-full max-w-md overflow-hidden rounded-2xl bg-aurora-bg-surface border border-aurora-border shadow-2xl"
       >
         {/* Header gradient banner */}
-        <div className="relative p-6 pb-4 bg-gradient-to-r from-[#FA4616]/15 via-indigo-600/10 to-transparent border-b border-aurora-border">
+        <div className="relative p-6 pb-4 bg-gradient-to-r from-[#FF4D24]/15 via-indigo-600/10 to-transparent border-b border-aurora-border">
           <button
             onClick={handleClose}
             className="absolute top-4 right-4 p-2 rounded-xl text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-elevated transition-colors"
@@ -230,10 +230,10 @@ export const AuthModal: React.FC = () => {
           </button>
 
           <div className="flex items-center gap-2 mb-1.5">
-            <div className="w-8 h-8 rounded-lg bg-[#FA4616]/20 border border-[#FA4616]/40 flex items-center justify-center">
-              <Shield className="w-4 h-4 text-[#FA4616]" />
+            <div className="w-8 h-8 rounded-lg bg-[#FF4D24]/20 border border-[#FF4D24]/40 flex items-center justify-center">
+              <Shield className="w-4 h-4 text-[#FF4D24]" />
             </div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#FA4616]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#FF4D24]">
               SeekhSetu Identity & Access
             </span>
           </div>
@@ -264,7 +264,7 @@ export const AuthModal: React.FC = () => {
                 }}
                 className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all ${
                   authModalTab === 'login'
-                    ? 'bg-[#FA4616] text-white shadow-sm'
+                    ? 'bg-[#FF4D24] text-white shadow-sm'
                     : 'text-aurora-text-secondary hover:text-aurora-text-primary'
                 }`}
               >
@@ -278,7 +278,7 @@ export const AuthModal: React.FC = () => {
                 }}
                 className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all ${
                   authModalTab === 'register'
-                    ? 'bg-[#FA4616] text-white shadow-sm'
+                    ? 'bg-[#FF4D24] text-white shadow-sm'
                     : 'text-aurora-text-secondary hover:text-aurora-text-primary'
                 }`}
               >
@@ -337,7 +337,7 @@ export const AuthModal: React.FC = () => {
                   type="button"
                   onClick={() => handleGoogleTokenSubmit(linkingState.idToken, true)}
                   disabled={submitting}
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-[#FA4616] hover:bg-[#e03d12] text-white text-xs font-semibold shadow-lg shadow-[#FA4616]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 px-3 rounded-xl bg-[#FF4D24] hover:bg-[#e03d12] text-white text-xs font-semibold shadow-lg shadow-[#FF4D24]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-1.5"
                 >
                   {submitting ? 'Linking Account...' : 'Confirm & Link'}
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -351,8 +351,8 @@ export const AuthModal: React.FC = () => {
             <div className="space-y-5">
               {/* Context Callout */}
               <div className="p-3.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border/80 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#FA4616]/10 border border-[#FA4616]/20 flex items-center justify-center shrink-0">
-                  <Sparkles className="w-4 h-4 text-[#FA4616]" />
+                <div className="w-9 h-9 rounded-xl bg-[#FF4D24]/10 border border-[#FF4D24]/20 flex items-center justify-center shrink-0">
+                  <Sparkles className="w-4 h-4 text-[#FF4D24]" />
                 </div>
                 <div className="text-xs text-aurora-text-secondary leading-relaxed">
                   {authModalTab === 'register' ? (
@@ -373,7 +373,7 @@ export const AuthModal: React.FC = () => {
                   type="button"
                   onClick={triggerGoogleSignIn}
                   disabled={submitting}
-                  className="w-full py-3 px-4 rounded-xl bg-aurora-bg-elevated hover:bg-aurora-bg-surface border-2 border-aurora-border hover:border-[#FA4616]/50 text-aurora-text-primary text-sm font-semibold flex items-center justify-center gap-3 shadow-lg shadow-black/20 hover:shadow-xl transition-all cursor-pointer group disabled:opacity-50"
+                  className="w-full py-3 px-4 rounded-xl bg-aurora-bg-elevated hover:bg-aurora-bg-surface border-2 border-aurora-border hover:border-[#FF4D24]/50 text-aurora-text-primary text-sm font-semibold flex items-center justify-center gap-3 shadow-lg shadow-black/20 hover:shadow-xl transition-all cursor-pointer group disabled:opacity-50"
                 >
                   <svg className="w-5 h-5 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 24 24">
                     <path

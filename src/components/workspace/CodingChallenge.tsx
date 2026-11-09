@@ -11,7 +11,7 @@ export const CodingChallenge: React.FC<{ challenge: CodingChallengeItem }> = ({ 
       {/* Header */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-[#FA4616]/10 border border-[#FA4616]/20 text-[#FA4616]">
+          <div className="p-2 rounded-xl bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-[#FF4D24]">
             <Code className="w-4 h-4" />
           </div>
           <div>
@@ -49,7 +49,7 @@ export const CodingChallenge: React.FC<{ challenge: CodingChallengeItem }> = ({ 
       {/* Test Cases */}
       {challenge.testCases && challenge.testCases.length > 0 && (
         <div className="p-3.5 rounded-xl bg-aurora-bg-surface border border-aurora-border/60">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#FA4616] mb-2">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-[#FF4D24] mb-2">
             Target Test Cases
           </div>
           <div className="space-y-1.5">
@@ -103,7 +103,7 @@ export const CodingChallenge: React.FC<{ challenge: CodingChallengeItem }> = ({ 
       <div className="pt-2 border-t border-aurora-border/60">
         <button
           onClick={() => setShowSolution(!showSolution)}
-          className="flex items-center gap-2 text-xs font-bold text-[#FA4616] hover:text-primary-hover transition-colors"
+          className="flex items-center gap-2 text-xs font-bold text-[#FF4D24] hover:text-primary-hover transition-colors"
         >
           {showSolution ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           <span>{showSolution ? 'Hide Verified Solution' : 'View Verified Solution & Architecture'}</span>

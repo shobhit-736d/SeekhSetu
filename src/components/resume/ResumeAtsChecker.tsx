@@ -158,19 +158,19 @@ export const ResumeAtsChecker: React.FC<ResumeAtsCheckerProps> = ({ onLoadIntoBu
         <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-extrabold text-sm text-aurora-text-primary flex items-center gap-2">
-              <Upload className="w-4 h-4 text-[#FA4616]" />
+              <Upload className="w-4 h-4 text-[#FF4D24]" />
               Upload Existing Resume (PDF / DOCX / TXT)
             </h3>
             <span className="text-[10px] text-aurora-text-secondary">Max 5MB</span>
           </div>
 
-          <label className="border-2 border-dashed border-aurora-border hover:border-[#FA4616] rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center gap-3 cursor-pointer bg-aurora-bg-surface/50 hover:bg-aurora-bg-surface transition-all group">
-            <div className="w-12 h-12 rounded-2xl bg-[#FA4616]/10 border border-[#FA4616]/20 flex items-center justify-center text-[#FA4616] group-hover:scale-110 transition-transform">
+          <label className="border-2 border-dashed border-aurora-border hover:border-[#FF4D24] rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center gap-3 cursor-pointer bg-aurora-bg-surface/50 hover:bg-aurora-bg-surface transition-all group">
+            <div className="w-12 h-12 rounded-2xl bg-[#FF4D24]/10 border border-[#FF4D24]/20 flex items-center justify-center text-[#FF4D24] group-hover:scale-110 transition-transform">
               <FileText className="w-6 h-6" />
             </div>
             <div className="text-center space-y-1">
               <p className="text-xs sm:text-sm font-bold text-aurora-text-primary">
-                Drag & Drop or <span className="text-[#FA4616] underline">Browse File</span>
+                Drag & Drop or <span className="text-[#FF4D24] underline">Browse File</span>
               </p>
               <p className="text-[11px] text-aurora-text-secondary">
                 Currently loaded: <span className="text-aurora-text-primary font-mono font-semibold">{fileName}</span>
@@ -190,7 +190,7 @@ export const ResumeAtsChecker: React.FC<ResumeAtsCheckerProps> = ({ onLoadIntoBu
               <span className="font-bold text-aurora-text-secondary">Parsed Resume Text:</span>
               <button
                 onClick={handleRunAnalysis}
-                className="text-[#FA4616] font-bold text-[11px] hover:underline flex items-center gap-1"
+                className="text-[#FF4D24] font-bold text-[11px] hover:underline flex items-center gap-1"
               >
                 <RefreshCw className="w-3 h-3" /> Re-analyze
               </button>
@@ -199,7 +199,7 @@ export const ResumeAtsChecker: React.FC<ResumeAtsCheckerProps> = ({ onLoadIntoBu
               value={resumeText}
               onChange={e => setResumeText(e.target.value)}
               rows={4}
-              className="w-full p-3 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FA4616] leading-relaxed font-mono"
+              className="w-full p-3 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FF4D24] leading-relaxed font-mono"
             />
           </div>
         </div>
@@ -208,7 +208,7 @@ export const ResumeAtsChecker: React.FC<ResumeAtsCheckerProps> = ({ onLoadIntoBu
         <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-extrabold text-sm text-aurora-text-primary flex items-center gap-2">
-              <Target className="w-4 h-4 text-[#FA4616]" />
+              <Target className="w-4 h-4 text-[#FF4D24]" />
               Target Career Track & Job Description
             </h3>
             <span className="text-[10px] font-bold text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">
@@ -229,7 +229,7 @@ export const ResumeAtsChecker: React.FC<ResumeAtsCheckerProps> = ({ onLoadIntoBu
                 setAnalysisResult(res);
                 setLatestAtsScore(res.overallScore);
               }}
-              className="w-full px-3 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-bold text-aurora-text-primary outline-none focus:border-[#FA4616]"
+              className="w-full px-3 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-bold text-aurora-text-primary outline-none focus:border-[#FF4D24]"
             >
               {careerTracksList.map(t => (
                 <option key={t.slug} value={t.slug}>
@@ -248,12 +248,12 @@ export const ResumeAtsChecker: React.FC<ResumeAtsCheckerProps> = ({ onLoadIntoBu
             onChange={e => setJobDescription(e.target.value)}
             placeholder="Paste target job description from LinkedIn, Indeed, or campus portal..."
             rows={5}
-            className="w-full p-3.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FA4616] leading-relaxed font-mono"
+            className="w-full p-3.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FF4D24] leading-relaxed font-mono"
           />
 
           <button
             onClick={handleRunAnalysis}
-            className="w-full py-2.5 rounded-xl bg-aurora-bg-surface hover:bg-[#FA4616] hover:text-white border border-aurora-border text-xs font-bold text-aurora-text-primary transition-all text-center shadow-sm"
+            className="w-full py-2.5 rounded-xl bg-aurora-bg-surface hover:bg-[#FF4D24] hover:text-white border border-aurora-border text-xs font-bold text-aurora-text-primary transition-all text-center shadow-sm"
           >
             Calculate Compatibility Against Job Description & Track
           </button>
@@ -328,7 +328,7 @@ export const ResumeAtsChecker: React.FC<ResumeAtsCheckerProps> = ({ onLoadIntoBu
               <button
                 onClick={handleImproveResume}
                 disabled={isOptimizing}
-                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white font-bold text-xs sm:text-sm shadow-md shadow-orange-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50"
+                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white font-bold text-xs sm:text-sm shadow-md shadow-orange-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50"
               >
                 <Sparkles className={`w-4 h-4 ${isOptimizing ? 'animate-spin' : ''}`} />
                 <span>{isOptimizing ? 'Rewriting with AI...' : 'Improve Resume to Target 80+'}</span>
@@ -401,7 +401,7 @@ export const ResumeAtsChecker: React.FC<ResumeAtsCheckerProps> = ({ onLoadIntoBu
               </div>
               <div className="w-full bg-aurora-bg-surface h-1.5 rounded-full overflow-hidden">
                 <div
-                  className="bg-[#FA4616] h-full rounded-full"
+                  className="bg-[#FF4D24] h-full rounded-full"
                   style={{ width: `${(analysisResult.actionVerbsAndImpact.score / 25) * 100}%` }}
                 />
               </div>

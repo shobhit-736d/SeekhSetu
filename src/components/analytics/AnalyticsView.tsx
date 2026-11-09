@@ -57,7 +57,7 @@ export const AnalyticsView: React.FC = () => {
 
   // 2. Subject / Module Time & Completion Distribution
   const moduleDistributionData = useMemo(() => {
-    const colors = ['#FA4616', '#1754D8', '#22C55E', '#F59E0B', '#ED7649', '#EC4899', '#38BDF8', '#8B5CF6'];
+    const colors = ['#FF4D24', '#1754D8', '#22C55E', '#F59E0B', '#ED7649', '#EC4899', '#38BDF8', '#8B5CF6'];
 
     return modulesMetadata.map((m, idx) => {
       const mDays = getDaysByModule(m.id);
@@ -121,8 +121,8 @@ export const AnalyticsView: React.FC = () => {
       {/* Top Banner */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 sm:p-7 rounded-2xl bg-aurora-bg-elevated border border-aurora-border shadow-aurora-card bubble-card">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FA4616]/15 text-[#FA4616] text-xs font-bold border border-[#FA4616]/30 mb-2">
-            <BarChart3 className="w-4 h-4 text-[#FA4616]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF4D24]/15 text-[#FF4D24] text-xs font-bold border border-[#FF4D24]/30 mb-2">
+            <BarChart3 className="w-4 h-4 text-[#FF4D24]" />
             Empirical Performance Analytics
           </div>
           <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-aurora-text-primary tracking-tight">
@@ -148,7 +148,7 @@ export const AnalyticsView: React.FC = () => {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-5 rounded-xl bg-aurora-bg-elevated border border-aurora-border bubble-card">
           <div className="text-xs sm:text-sm font-semibold text-aurora-text-secondary mb-1">Today's Study Time</div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-[#FA4616] font-mono">{todayStudyMinutes}m</div>
+          <div className="text-2xl sm:text-3xl font-extrabold text-[#FF4D24] font-mono">{todayStudyMinutes}m</div>
           <div className="text-xs text-aurora-text-secondary mt-1">Across active sessions</div>
         </div>
         <div className="p-5 rounded-xl bg-aurora-bg-elevated border border-aurora-border bubble-card">
@@ -183,7 +183,7 @@ export const AnalyticsView: React.FC = () => {
                 Focus sessions recorded over the last 7 days
               </p>
             </div>
-            <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-[#FA4616]" />
+            <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-[#FF4D24]" />
           </div>
 
           <div className="h-64 w-full pt-2">
@@ -191,8 +191,8 @@ export const AnalyticsView: React.FC = () => {
               <AreaChart data={dailyStudyData}>
                 <defs>
                   <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#FA4616" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#FA4616" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#FF4D24" stopOpacity={0.4} />
+                    <stop offset="95%" stopColor="#FF4D24" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
                 <XAxis
@@ -221,7 +221,7 @@ export const AnalyticsView: React.FC = () => {
                 <Area
                   type="monotone"
                   dataKey="minutes"
-                  stroke="#FA4616"
+                  stroke="#FF4D24"
                   strokeWidth={2.5}
                   fillOpacity={1}
                   fill="url(#area-grad)"
@@ -321,7 +321,7 @@ export const AnalyticsView: React.FC = () => {
                     color: 'var(--text-primary)'
                   }}
                 />
-                <Bar dataKey="topicsDone" name="Completed" fill="#FA4616" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="topicsDone" name="Completed" fill="#FF4D24" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="topicsTotal" name="Total Scope" fill="rgba(150, 150, 150, 0.2)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>

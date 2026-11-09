@@ -212,7 +212,7 @@ export const AuthGate: React.FC = () => {
         <div className="flex flex-col items-center text-center space-y-6 sm:space-y-8">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aurora-bg-elevated border border-aurora-border shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#FA4616]" />
+            <span className="w-2 h-2 rounded-full bg-[#FF4D24]" />
             <span className="text-xs font-semibold text-aurora-text-primary tracking-wide">
               Campus & Off-Campus Placement Preparation System
             </span>
@@ -222,7 +222,7 @@ export const AuthGate: React.FC = () => {
           <div className="space-y-4 max-w-4xl">
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-aurora-text-primary leading-[1.15]">
               Master Tech Placements with <br />
-              <span className="text-[#FA4616]">SeekhSetu Placement OS</span>
+              <span className="text-[#FF4D24]">SeekhSetu Placement OS</span>
             </h1>
 
             <p className="max-w-2xl mx-auto text-sm sm:text-base text-aurora-text-secondary leading-relaxed">
@@ -234,7 +234,7 @@ export const AuthGate: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto pt-2">
             <button
               onClick={() => openAuth('login')}
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors"
+              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors"
             >
               <span>Sign In to Dashboard</span>
               <ArrowRight className="w-4 h-4" />
@@ -300,31 +300,31 @@ export const AuthGate: React.FC = () => {
               <div className="p-4 sm:p-5 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto text-aurora-text-primary bg-aurora-bg-secondary">
                 <p className="text-aurora-text-muted">{'// Optimal O(n) Hash Map approach for campus assessments'}</p>
                 <p>
-                  <span className="text-[#FA4616] font-semibold">function</span>{' '}
+                  <span className="text-[#FF4D24] font-semibold">function</span>{' '}
                   <span className="text-blue-500">twoSum</span>(nums, target) {'{'}
                 </p>
                 <p className="pl-4">
-                  <span className="text-[#FA4616] font-semibold">const</span> seen ={' '}
+                  <span className="text-[#FF4D24] font-semibold">const</span> seen ={' '}
                   <span className="text-blue-500">new</span> Map();
                 </p>
                 <p className="pl-4">
-                  <span className="text-[#FA4616] font-semibold">for</span> (
-                  <span className="text-[#FA4616] font-semibold">let</span> i = 0; i &lt; nums.length; i++) {'{'}
+                  <span className="text-[#FF4D24] font-semibold">for</span> (
+                  <span className="text-[#FF4D24] font-semibold">let</span> i = 0; i &lt; nums.length; i++) {'{'}
                 </p>
                 <p className="pl-8">
-                  <span className="text-[#FA4616] font-semibold">const</span> complement = target - nums[i];
+                  <span className="text-[#FF4D24] font-semibold">const</span> complement = target - nums[i];
                 </p>
                 <p className="pl-8">
-                  <span className="text-[#FA4616] font-semibold">if</span> (seen.has(complement)) {'{'}
+                  <span className="text-[#FF4D24] font-semibold">if</span> (seen.has(complement)) {'{'}
                 </p>
                 <p className="pl-12">
-                  <span className="text-[#FA4616] font-semibold">return</span> [seen.get(complement), i];
+                  <span className="text-[#FF4D24] font-semibold">return</span> [seen.get(complement), i];
                 </p>
                 <p className="pl-8">{'}'}</p>
                 <p className="pl-8">seen.set(nums[i], i);</p>
                 <p className="pl-4">{'}'}</p>
                 <p className="pl-4">
-                  <span className="text-[#FA4616] font-semibold">return</span> [];
+                  <span className="text-[#FF4D24] font-semibold">return</span> [];
                 </p>
                 <p>{'}'}</p>
               </div>
@@ -350,7 +350,7 @@ export const AuthGate: React.FC = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           <div className="p-4 sm:p-5 rounded-2xl bg-aurora-bg-secondary border border-aurora-border text-center space-y-1 shadow-sm">
             <div className="text-2xl sm:text-3xl font-extrabold font-display text-aurora-text-primary">
-              2,450<span className="text-[#FA4616]">+</span>
+              2,450<span className="text-[#FF4D24]">+</span>
             </div>
             <div className="text-xs font-medium text-aurora-text-secondary">
               Active Aspirants Preparing
@@ -359,7 +359,7 @@ export const AuthGate: React.FC = () => {
 
           <div className="p-4 sm:p-5 rounded-2xl bg-aurora-bg-secondary border border-aurora-border text-center space-y-1 shadow-sm">
             <div className="text-2xl sm:text-3xl font-extrabold font-display text-aurora-text-primary">
-              30 <span className="text-[#FA4616]">Days</span>
+              30 <span className="text-[#FF4D24]">Days</span>
             </div>
             <div className="text-xs font-medium text-aurora-text-secondary">
               Structured Tech Curriculum
@@ -368,7 +368,7 @@ export const AuthGate: React.FC = () => {
 
           <div className="p-4 sm:p-5 rounded-2xl bg-aurora-bg-secondary border border-aurora-border text-center space-y-1 shadow-sm">
             <div className="text-2xl sm:text-3xl font-extrabold font-display text-aurora-text-primary">
-              150<span className="text-[#FA4616]">+</span>
+              150<span className="text-[#FF4D24]">+</span>
             </div>
             <div className="text-xs font-medium text-aurora-text-secondary">
               Curated Interview Challenges
@@ -377,7 +377,7 @@ export const AuthGate: React.FC = () => {
 
           <div className="p-4 sm:p-5 rounded-2xl bg-aurora-bg-secondary border border-aurora-border text-center space-y-1 shadow-sm">
             <div className="text-2xl sm:text-3xl font-extrabold font-display text-aurora-text-primary">
-              94.2<span className="text-[#FA4616]">%</span>
+              94.2<span className="text-[#FF4D24]">%</span>
             </div>
             <div className="text-xs font-medium text-aurora-text-secondary">
               Placement Conversion Rate
@@ -399,7 +399,7 @@ export const AuthGate: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {/* Card 1 */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FA4616]/40 transition-colors">
+          <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FF4D24]/40 transition-colors">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
               <Code2 className="w-5 h-5" />
             </div>
@@ -420,7 +420,7 @@ export const AuthGate: React.FC = () => {
           </div>
 
           {/* Card 2 */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FA4616]/40 transition-colors">
+          <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FF4D24]/40 transition-colors">
             <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500">
               <Brain className="w-5 h-5" />
             </div>
@@ -441,8 +441,8 @@ export const AuthGate: React.FC = () => {
           </div>
 
           {/* Card 3 */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FA4616]/40 transition-colors">
-            <div className="w-10 h-10 rounded-xl bg-[#FA4616]/10 border border-[#FA4616]/20 flex items-center justify-center text-[#FA4616]">
+          <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FF4D24]/40 transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-[#FF4D24]/10 border border-[#FF4D24]/20 flex items-center justify-center text-[#FF4D24]">
               <FileText className="w-5 h-5" />
             </div>
             <h3 className="text-base font-bold text-aurora-text-primary">AI Resume Studio & ATS Analyzer</h3>
@@ -451,18 +451,18 @@ export const AuthGate: React.FC = () => {
             </p>
             <ul className="text-[11px] text-aurora-text-secondary space-y-1.5 pt-1">
               <li className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#FA4616]" />
+                <Check className="w-3.5 h-3.5 text-[#FF4D24]" />
                 <span>Instant ATS score & missing skill alerts</span>
               </li>
               <li className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-[#FA4616]" />
+                <Check className="w-3.5 h-3.5 text-[#FF4D24]" />
                 <span>Export clean, recruiter-approved PDF resume</span>
               </li>
             </ul>
           </div>
 
           {/* Card 4 */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FA4616]/40 transition-colors">
+          <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FF4D24]/40 transition-colors">
             <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-500">
               <MessageSquare className="w-5 h-5" />
             </div>
@@ -483,7 +483,7 @@ export const AuthGate: React.FC = () => {
           </div>
 
           {/* Card 5 */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FA4616]/40 transition-colors">
+          <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FF4D24]/40 transition-colors">
             <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
               <Bot className="w-5 h-5" />
             </div>
@@ -504,7 +504,7 @@ export const AuthGate: React.FC = () => {
           </div>
 
           {/* Card 6 */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FA4616]/40 transition-colors">
+          <div className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FF4D24]/40 transition-colors">
             <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-500">
               <Flame className="w-5 h-5" />
             </div>
@@ -544,7 +544,7 @@ export const AuthGate: React.FC = () => {
               className="p-5 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-[#FA4616] px-2.5 py-1 rounded-md bg-[#FA4616]/10 border border-[#FA4616]/20">
+                <span className="text-xs font-mono font-bold text-[#FF4D24] px-2.5 py-1 rounded-md bg-[#FF4D24]/10 border border-[#FF4D24]/20">
                   {stage.duration}
                 </span>
                 <span className="text-[11px] font-semibold text-aurora-text-muted">
@@ -608,7 +608,7 @@ export const AuthGate: React.FC = () => {
                   </span>
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-semibold text-aurora-text-primary hover:text-[#FA4616] cursor-pointer transition-colors" onClick={() => openAuth('login')}>
+                      <span className="text-sm font-semibold text-aurora-text-primary hover:text-[#FF4D24] cursor-pointer transition-colors" onClick={() => openAuth('login')}>
                         {prob.title}
                       </span>
                     </div>
@@ -646,7 +646,7 @@ export const AuthGate: React.FC = () => {
 
                   <button
                     onClick={() => openAuth('login')}
-                    className="px-3 py-1.5 rounded-lg bg-aurora-bg-elevated hover:bg-[#FA4616] hover:text-white border border-aurora-border text-xs font-semibold text-aurora-text-primary transition-colors"
+                    className="px-3 py-1.5 rounded-lg bg-aurora-bg-elevated hover:bg-[#FF4D24] hover:text-white border border-aurora-border text-xs font-semibold text-aurora-text-primary transition-colors"
                   >
                     Solve Challenge
                   </button>
@@ -676,7 +676,7 @@ export const AuthGate: React.FC = () => {
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#FA4616]/10 border border-[#FA4616]/20 flex items-center justify-center font-bold text-sm text-[#FA4616]">
+                  <div className="w-10 h-10 rounded-full bg-[#FF4D24]/10 border border-[#FF4D24]/20 flex items-center justify-center font-bold text-sm text-[#FF4D24]">
                     {t.avatar}
                   </div>
                   <div>
@@ -727,7 +727,7 @@ export const AuthGate: React.FC = () => {
                   </span>
                   <ChevronDown
                     className={`w-4 h-4 text-aurora-text-secondary shrink-0 transition-transform ${
-                      isOpen ? 'rotate-180 text-[#FA4616]' : ''
+                      isOpen ? 'rotate-180 text-[#FF4D24]' : ''
                     }`}
                   />
                 </button>
@@ -757,7 +757,7 @@ export const AuthGate: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <button
               onClick={() => openAuth('register')}
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors"
             >
               <span>Get Started Free</span>
               <ArrowRight className="w-4 h-4" />

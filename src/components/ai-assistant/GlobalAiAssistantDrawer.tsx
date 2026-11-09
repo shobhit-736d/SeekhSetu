@@ -141,12 +141,12 @@ export const GlobalAiAssistantDrawer: React.FC = () => {
       <div className="fixed bottom-20 lg:bottom-6 right-5 z-40">
         <button
           onClick={() => setIsAiDrawerOpen(!isAiDrawerOpen)}
-          className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#FA4616] hover:bg-[#E03D0F] text-white font-bold text-xs shadow-2xl shadow-[#FA4616]/30 border border-white/20 transition-all hover:scale-105 active:scale-95"
+          className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#FF4D24] hover:bg-[#E53E17] text-white font-bold text-xs shadow-2xl shadow-[#FF4D24]/30 border border-white/20 transition-all hover:scale-105 active:scale-95"
           aria-label="Open AI Doubt Assistant"
         >
           <div className="relative">
             <Bot className="w-5 h-5 text-white animate-bounce-subtle" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#FA4616]" />
+            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#FF4D24]" />
           </div>
           <span className="hidden sm:inline tracking-tight font-extrabold">Ask AI Assistant</span>
           <span className="sm:hidden text-[11px] font-bold">AI</span>
@@ -177,7 +177,7 @@ export const GlobalAiAssistantDrawer: React.FC = () => {
               {/* Header */}
               <div className="p-4 sm:p-4.5 bg-aurora-bg-surface/90 border-b border-aurora-border flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#FA4616] flex items-center justify-center text-white shadow-sm">
+                  <div className="w-9 h-9 rounded-xl bg-[#FF4D24] flex items-center justify-center text-white shadow-sm">
                     <Bot className="w-5 h-5" />
                   </div>
                   <div>
@@ -222,15 +222,15 @@ export const GlobalAiAssistantDrawer: React.FC = () => {
                   >
                     <div className={`w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0 text-xs font-bold ${
                       msg.sender === 'user'
-                        ? 'bg-[#FA4616] text-white'
-                        : 'bg-aurora-bg-surface border border-aurora-border text-[#FA4616]'
+                        ? 'bg-[#FF4D24] text-white'
+                        : 'bg-aurora-bg-surface border border-aurora-border text-[#FF4D24]'
                     }`}>
                       {msg.sender === 'user' ? 'You' : <Bot className="w-4 h-4" />}
                     </div>
 
                     <div className={`max-w-[85%] rounded-2xl p-4 leading-relaxed space-y-2 ${
                       msg.sender === 'user'
-                        ? 'bg-[#FA4616] text-white rounded-tr-none'
+                        ? 'bg-[#FF4D24] text-white rounded-tr-none'
                         : 'bg-aurora-bg-surface border border-aurora-border text-aurora-text-primary rounded-tl-none'
                     }`}>
                       <div className="whitespace-pre-line leading-relaxed">
@@ -242,7 +242,7 @@ export const GlobalAiAssistantDrawer: React.FC = () => {
                           <span>{msg.timestamp}</span>
                           <button
                             onClick={() => handleCopyMessage(msg.id, msg.content)}
-                            className="flex items-center gap-1 text-[#FA4616] hover:underline"
+                            className="flex items-center gap-1 text-[#FF4D24] hover:underline"
                           >
                             {copiedId === msg.id ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                             <span>{copiedId === msg.id ? 'Copied' : 'Copy'}</span>
@@ -255,7 +255,7 @@ export const GlobalAiAssistantDrawer: React.FC = () => {
 
                 {isThinking && (
                   <div className="flex items-center gap-2.5 text-xs text-aurora-text-secondary p-2">
-                    <Bot className="w-4 h-4 text-[#FA4616] animate-spin" />
+                    <Bot className="w-4 h-4 text-[#FF4D24] animate-spin" />
                     <span>Analyzing placement intelligence...</span>
                   </div>
                 )}
@@ -265,12 +265,12 @@ export const GlobalAiAssistantDrawer: React.FC = () => {
 
               {/* Suggested Quick Prompt Chips */}
               <div className="px-4 py-2.5 bg-aurora-bg-surface/50 border-t border-aurora-border/60 overflow-x-auto no-scrollbar flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#FA4616] flex-shrink-0" />
+                <Sparkles className="w-3.5 h-3.5 text-[#FF4D24] flex-shrink-0" />
                 {getContextualPrompts().map((p, idx) => (
                   <button
                     key={idx}
                     onClick={() => handleSend(p)}
-                    className="px-2.5 py-1 rounded-lg bg-aurora-bg-elevated border border-aurora-border text-[11px] text-aurora-text-secondary hover:text-aurora-text-primary hover:border-[#FA4616] transition-colors whitespace-nowrap"
+                    className="px-2.5 py-1 rounded-lg bg-aurora-bg-elevated border border-aurora-border text-[11px] text-aurora-text-secondary hover:text-aurora-text-primary hover:border-[#FF4D24] transition-colors whitespace-nowrap"
                   >
                     {p}
                   </button>
@@ -291,12 +291,12 @@ export const GlobalAiAssistantDrawer: React.FC = () => {
                     value={inputMessage}
                     onChange={e => setInputMessage(e.target.value)}
                     placeholder="Ask about coding bugs, formulas, HR rounds, resume..."
-                    className="flex-1 bg-aurora-bg-elevated border border-aurora-border rounded-xl px-4 py-2.5 text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FA4616]"
+                    className="flex-1 bg-aurora-bg-elevated border border-aurora-border rounded-xl px-4 py-2.5 text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FF4D24]"
                   />
                   <button
                     type="submit"
                     disabled={!inputMessage.trim() || isThinking}
-                    className="p-3 rounded-xl bg-[#FA4616] text-white shadow-md transition-all disabled:opacity-40 disabled:pointer-events-none hover:bg-[#E03D0F]"
+                    className="p-3 rounded-xl bg-[#FF4D24] text-white shadow-md transition-all disabled:opacity-40 disabled:pointer-events-none hover:bg-[#E53E17]"
                     aria-label="Send query"
                   >
                     <Send className="w-4 h-4" />

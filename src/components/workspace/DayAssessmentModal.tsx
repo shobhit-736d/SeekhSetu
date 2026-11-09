@@ -105,7 +105,7 @@ export const DayAssessmentModal: React.FC<DayAssessmentModalProps> = ({ day, isO
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-aurora-border">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-[#FA4616]/15 border border-[#FA4616]/30 text-[#FA4616]">
+            <div className="p-2.5 rounded-xl bg-[#FF4D24]/15 border border-[#FF4D24]/30 text-[#FF4D24]">
               <Award className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div>
@@ -150,12 +150,12 @@ export const DayAssessmentModal: React.FC<DayAssessmentModalProps> = ({ day, isO
                     onClick={() => handleSelect(idx)}
                     className={`w-full flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border text-left text-xs sm:text-sm font-medium transition-all ${
                       isSelected
-                        ? 'border-[#FA4616] bg-[#FA4616]/10 text-aurora-text-primary font-semibold shadow-sm ring-1 ring-[#FA4616]/30'
+                        ? 'border-[#FF4D24] bg-[#FF4D24]/10 text-aurora-text-primary font-semibold shadow-sm ring-1 ring-[#FF4D24]/30'
                         : 'border-aurora-border bg-aurora-bg-surface/50 text-aurora-text-primary hover:border-aurora-borderStrong hover:bg-aurora-bg-surface'
                     }`}
                   >
                     <span className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg border flex items-center justify-center text-xs font-bold flex-shrink-0 transition-colors ${
-                      isSelected ? 'bg-[#FA4616] text-white border-[#FA4616]' : 'bg-aurora-bg-primary text-aurora-text-secondary border-aurora-border'
+                      isSelected ? 'bg-[#FF4D24] text-white border-[#FF4D24]' : 'bg-aurora-bg-primary text-aurora-text-secondary border-aurora-border'
                     }`}>
                       {String.fromCharCode(65 + idx)}
                     </span>
@@ -178,7 +178,7 @@ export const DayAssessmentModal: React.FC<DayAssessmentModalProps> = ({ day, isO
               <button
                 onClick={handleNext}
                 disabled={selectedAnswers[currentIdx] === undefined}
-                className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#FA4616] hover:bg-[#E03D0F] text-white shadow-md transition-all disabled:opacity-40 disabled:pointer-events-none"
+                className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#FF4D24] hover:bg-[#E53E17] text-white shadow-md transition-all disabled:opacity-40 disabled:pointer-events-none"
               >
                 {currentIdx < questions.length - 1 ? 'Next Question' : 'Submit Assessment'}
               </button>
@@ -186,8 +186,8 @@ export const DayAssessmentModal: React.FC<DayAssessmentModalProps> = ({ day, isO
           </div>
         ) : (
           <div className="py-6 text-center space-y-5">
-            <div className="w-16 h-16 rounded-full bg-[#FA4616]/15 border border-[#FA4616]/30 flex items-center justify-center mx-auto text-[#FA4616] shadow-sm">
-              <Trophy className="w-8 h-8 text-[#FA4616]" />
+            <div className="w-16 h-16 rounded-full bg-[#FF4D24]/15 border border-[#FF4D24]/30 flex items-center justify-center mx-auto text-[#FF4D24] shadow-sm">
+              <Trophy className="w-8 h-8 text-[#FF4D24]" />
             </div>
 
             <div>
@@ -195,7 +195,7 @@ export const DayAssessmentModal: React.FC<DayAssessmentModalProps> = ({ day, isO
                 Assessment Completed!
               </h4>
               <p className="text-sm sm:text-base text-aurora-text-secondary mt-1">
-                You scored <strong className="text-[#FA4616]">{score}</strong> out of {questions.length} (
+                You scored <strong className="text-[#FF4D24]">{score}</strong> out of {questions.length} (
                 {Math.round((score / questions.length) * 100)}% accuracy)
               </p>
             </div>

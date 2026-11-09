@@ -205,7 +205,7 @@ export const FaqView: React.FC = () => {
       {/* 1. HERO SECTION */}
       <section className="text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aurora-bg-elevated border border-aurora-border shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-[#FA4616]" />
+          <span className="w-2 h-2 rounded-full bg-[#FF4D24]" />
           <span className="text-xs font-semibold text-aurora-text-primary tracking-wide">
             Knowledge Base
           </span>
@@ -227,7 +227,7 @@ export const FaqView: React.FC = () => {
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search questions (e.g., Coding Arena, AI, account deletion)..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 shadow-sm"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 shadow-sm"
           />
         </div>
       </section>
@@ -243,7 +243,7 @@ export const FaqView: React.FC = () => {
               onClick={() => setSelectedCategory(cat.id)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all border ${
                 isSelected
-                  ? 'bg-[#FA4616] text-white border-[#FA4616] shadow-sm'
+                  ? 'bg-[#FF4D24] text-white border-[#FF4D24] shadow-sm'
                   : 'bg-aurora-bg-elevated border-aurora-border text-aurora-text-secondary hover:text-aurora-text-primary hover:border-aurora-border/80'
               }`}
             >
@@ -271,7 +271,7 @@ export const FaqView: React.FC = () => {
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#FA4616] text-white hover:bg-[#e03d12] transition-colors"
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#FF4D24] text-white hover:bg-[#e03d12] transition-colors"
             >
               Reset Filters
             </button>
@@ -295,7 +295,7 @@ export const FaqView: React.FC = () => {
                   </span>
                   <ChevronDown
                     className={`w-4 h-4 text-aurora-text-secondary shrink-0 transition-transform duration-200 ${
-                      isExpanded ? 'rotate-180 text-[#FA4616]' : ''
+                      isExpanded ? 'rotate-180 text-[#FF4D24]' : ''
                     }`}
                   />
                 </button>
@@ -343,7 +343,7 @@ export const FaqView: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('contact')}
-            className="px-4 py-2.5 rounded-xl bg-[#FA4616] text-white text-xs font-semibold hover:bg-[#e03d12] transition-colors flex items-center gap-1.5 shadow-sm"
+            className="px-4 py-2.5 rounded-xl bg-[#FF4D24] text-white text-xs font-semibold hover:bg-[#e03d12] transition-colors flex items-center gap-1.5 shadow-sm"
           >
             <span>Contact Us</span>
             <ArrowRight className="w-3.5 h-3.5" />

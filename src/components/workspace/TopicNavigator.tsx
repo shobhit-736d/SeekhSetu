@@ -34,7 +34,7 @@ export const TopicNavigator: React.FC<TopicNavigatorProps> = ({
       {/* Day Overview Box */}
       <div className="p-4 sm:p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border bubble-card">
         <div className="flex items-center justify-between mb-2.5">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#FA4616]">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#FF4D24]">
             Day {day.dayNumber} Progress
           </span>
           <span className="text-xs sm:text-sm font-bold text-aurora-text-primary">
@@ -45,7 +45,7 @@ export const TopicNavigator: React.FC<TopicNavigatorProps> = ({
         {/* Progress bar */}
         <div className="w-full bg-aurora-bg-surface rounded-full h-2 overflow-hidden mb-3.5">
           <div
-            className="h-full bg-gradient-to-r from-[#FA4616] to-[#ED7649] transition-all duration-300"
+            className="h-full bg-gradient-to-r from-[#FF4D24] to-[#ED7649] transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -79,7 +79,7 @@ export const TopicNavigator: React.FC<TopicNavigatorProps> = ({
               key={topic.id}
               className={`group flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-aurora-bg-elevated border-[#FA4616] text-aurora-text-primary shadow-sm ring-1 ring-[#FA4616]/30'
+                  ? 'bg-aurora-bg-elevated border-[#FF4D24] text-aurora-text-primary shadow-sm ring-1 ring-[#FF4D24]/30'
                   : 'bg-aurora-bg-surface/70 border-aurora-border text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-surface'
               }`}
             >
@@ -132,7 +132,7 @@ export const TopicNavigator: React.FC<TopicNavigatorProps> = ({
       {day.finalAssessmentQuestions && day.finalAssessmentQuestions.length > 0 && (
         <button
           onClick={onOpenAssessment}
-          className="w-full flex items-center justify-center gap-2 p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-[#FA4616] hover:bg-[#E03D0F] text-white shadow-md shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+          className="w-full flex items-center justify-center gap-2 p-3.5 rounded-xl text-xs sm:text-sm font-bold bg-[#FF4D24] hover:bg-[#E53E17] text-white shadow-md shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
         >
           <Award className="w-4 h-4 text-white" />
           <span>Day {day.dayNumber} Final Assessment Quiz</span>

@@ -34,7 +34,7 @@ export const GettingStartedView: React.FC = () => {
       tab: 'roadmap' as const,
       btnText: 'Explore Roadmap',
       icon: BookOpen,
-      color: 'text-[#FA4616] bg-[#FA4616]/10 border-[#FA4616]/20'
+      color: 'text-[#FF4D24] bg-[#FF4D24]/10 border-[#FF4D24]/20'
     },
     {
       number: '02',
@@ -88,7 +88,7 @@ export const GettingStartedView: React.FC = () => {
       {/* 1. HERO HEADER */}
       <section className="text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aurora-bg-elevated border border-aurora-border shadow-sm">
-          <Rocket className="w-3.5 h-3.5 text-[#FA4616]" />
+          <Rocket className="w-3.5 h-3.5 text-[#FF4D24]" />
           <span className="text-xs font-semibold text-aurora-text-primary tracking-wide">
             Onboarding & Quick Start
           </span>
@@ -104,9 +104,9 @@ export const GettingStartedView: React.FC = () => {
       </section>
 
       {/* 2. CORE PHILOSOPHY CALLOUT */}
-      <div className="p-6 rounded-2xl bg-gradient-to-r from-[#FA4616]/10 via-aurora-bg-elevated to-blue-500/10 border border-aurora-border flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="p-6 rounded-2xl bg-gradient-to-r from-[#FF4D24]/10 via-aurora-bg-elevated to-blue-500/10 border border-aurora-border flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="space-y-1 text-center sm:text-left">
-          <span className="text-xs font-bold text-[#FA4616] uppercase tracking-wider">
+          <span className="text-xs font-bold text-[#FF4D24] uppercase tracking-wider">
             Daily Study Principle
           </span>
           <h2 className="text-base sm:text-lg font-display font-bold text-aurora-text-primary">
@@ -122,7 +122,7 @@ export const GettingStartedView: React.FC = () => {
           onClick={() => setActiveTab('timer')}
           className="shrink-0 px-4 py-2.5 rounded-xl bg-aurora-bg-elevated hover:bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary transition-colors flex items-center gap-2"
         >
-          <Clock className="w-4 h-4 text-[#FA4616]" />
+          <Clock className="w-4 h-4 text-[#FF4D24]" />
           <span>Launch Focus Timer</span>
         </button>
       </div>
@@ -131,7 +131,7 @@ export const GettingStartedView: React.FC = () => {
       <section className="space-y-4">
         <div className="border-b border-aurora-border pb-3">
           <h2 className="text-lg font-bold font-display text-aurora-text-primary flex items-center gap-2">
-            <Target className="w-5 h-5 text-[#FA4616]" />
+            <Target className="w-5 h-5 text-[#FF4D24]" />
             Your Placement Preparation Playbook
           </h2>
           <p className="text-xs text-aurora-text-secondary mt-0.5">
@@ -153,7 +153,7 @@ export const GettingStartedView: React.FC = () => {
                   </div>
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-mono font-bold text-[#FA4616] px-1.5 py-0.5 rounded bg-[#FA4616]/10">
+                      <span className="text-[11px] font-mono font-bold text-[#FF4D24] px-1.5 py-0.5 rounded bg-[#FF4D24]/10">
                         STEP {step.number}
                       </span>
                       <h3 className="text-sm sm:text-base font-bold text-aurora-text-primary">
@@ -169,7 +169,7 @@ export const GettingStartedView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab(step.tab)}
-                  className="w-full sm:w-auto shrink-0 px-4 py-2 rounded-xl bg-aurora-bg-surface hover:bg-aurora-bg-surface/80 border border-aurora-border text-xs font-semibold text-aurora-text-primary hover:text-[#FA4616] transition-colors flex items-center justify-center gap-1.5 self-end sm:self-center"
+                  className="w-full sm:w-auto shrink-0 px-4 py-2 rounded-xl bg-aurora-bg-surface hover:bg-aurora-bg-surface/80 border border-aurora-border text-xs font-semibold text-aurora-text-primary hover:text-[#FF4D24] transition-colors flex items-center justify-center gap-1.5 self-end sm:self-center"
                 >
                   <span>{step.btnText}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -182,7 +182,7 @@ export const GettingStartedView: React.FC = () => {
 
       {/* 4. FOUNDER NOTE & READY CALL TO ACTION */}
       <div className="p-6 sm:p-8 rounded-2xl bg-aurora-bg-elevated border border-aurora-border text-center space-y-4 shadow-sm">
-        <Award className="w-10 h-10 text-[#FA4616] mx-auto" />
+        <Award className="w-10 h-10 text-[#FF4D24] mx-auto" />
         <div className="space-y-1 max-w-xl mx-auto">
           <h2 className="text-lg sm:text-xl font-display font-bold text-aurora-text-primary">
             Ready to Begin Your Placement Journey?
@@ -196,7 +196,7 @@ export const GettingStartedView: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('dashboard')}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#e03d12] text-white text-xs font-semibold transition-colors shadow-sm flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#e03d12] text-white text-xs font-semibold transition-colors shadow-sm flex items-center justify-center gap-2"
           >
             <span>Go to Learning Dashboard</span>
             <ArrowRight className="w-3.5 h-3.5" />

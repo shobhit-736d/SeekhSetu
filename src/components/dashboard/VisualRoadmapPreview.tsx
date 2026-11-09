@@ -19,7 +19,7 @@ export const VisualRoadmapPreview: React.FC = () => {
         </div>
         <button
           onClick={() => setActiveTab('roadmap')}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FA4616] hover:text-primary-hover transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FF4D24] hover:text-primary-hover transition-colors"
         >
           <span>View All 30 Days</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -40,10 +40,10 @@ export const VisualRoadmapPreview: React.FC = () => {
                 const firstDay = moduleDays[0]?.dayNumber || 1;
                 navigateToDay(firstDay);
               }}
-              className="p-4 rounded-xl bg-aurora-bg-surface/80 border border-aurora-border hover:border-[#FA4616]/40 cursor-pointer transition-all hover:bg-aurora-bg-surface group bubble-card shadow-sm"
+              className="p-4 rounded-xl bg-aurora-bg-surface/80 border border-aurora-border hover:border-[#FF4D24]/40 cursor-pointer transition-all hover:bg-aurora-bg-surface group bubble-card shadow-sm"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-aurora-bg-elevated border border-aurora-border text-[#FA4616]">
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-aurora-bg-elevated border border-aurora-border text-[#FF4D24]">
                   {module.badge}
                 </span>
                 {isComplete ? (
@@ -55,7 +55,7 @@ export const VisualRoadmapPreview: React.FC = () => {
                 )}
               </div>
 
-              <h4 className="text-sm sm:text-base font-bold text-aurora-text-primary truncate group-hover:text-[#FA4616] transition-colors">
+              <h4 className="text-sm sm:text-base font-bold text-aurora-text-primary truncate group-hover:text-[#FF4D24] transition-colors">
                 {module.name}
               </h4>
               <p className="text-xs text-aurora-text-secondary line-clamp-1 mt-1 font-normal">
@@ -65,7 +65,7 @@ export const VisualRoadmapPreview: React.FC = () => {
               {/* Progress bar */}
               <div className="w-full bg-aurora-bg-primary rounded-full h-1.5 mt-3 overflow-hidden border border-aurora-border/30">
                 <div
-                  className="h-full bg-gradient-to-r from-[#FA4616] to-[#ED7649] transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-[#FF4D24] to-[#ED7649] transition-all duration-300"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>

@@ -116,12 +116,12 @@ export const CertificationsView: React.FC = () => {
       {/* Header Banner */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-aurora-bg-elevated via-aurora-bg-surface to-aurora-bg-secondary border border-aurora-border p-6 sm:p-10 shadow-sm">
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FA4616]/10 border border-[#FA4616]/20 text-[#FA4616] text-xs font-bold">
-            <Award className="w-3.5 h-3.5 text-[#FA4616]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-[#FF4D24] text-xs font-bold">
+            <Award className="w-3.5 h-3.5 text-[#FF4D24]" />
             <span>Verified Industry Certifications Guide</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-aurora-text-primary tracking-tight leading-tight">
-            Global Vendor Credentials &amp; <span className="text-[#FA4616]">Exam Blueprints</span>
+            Global Vendor Credentials &amp; <span className="text-[#FF4D24]">Exam Blueprints</span>
           </h1>
           <p className="text-sm sm:text-base text-aurora-text-secondary leading-relaxed">
             Curated, high-ROI certifications recognized by global tech enterprises. Inspect exam domains, question breakdowns, pricing, and official study guides across all 18 technology career tracks.
@@ -132,9 +132,9 @@ export const CertificationsView: React.FC = () => {
               <span className="text-aurora-text-secondary">Your Enrolled Track:</span>
               <button
                 onClick={() => setSelectedCertTrackFilter(activeTrackObj.slug)}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FA4616]/10 border border-[#FA4616]/20 text-[#FA4616] hover:bg-[#FA4616]/20 font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-[#FF4D24] hover:bg-[#FF4D24]/20 font-bold transition-colors"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#FA4616]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#FF4D24]" />
                 {activeTrackObj.title}
               </button>
               {selectedTrack !== 'all' && (
@@ -161,7 +161,7 @@ export const CertificationsView: React.FC = () => {
               placeholder="Search certification name, code (e.g. SAA-C03, CCNA), or vendor..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary placeholder:text-aurora-text-muted text-sm focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 focus:border-[#FA4616] transition-all"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary placeholder:text-aurora-text-muted text-sm focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 focus:border-[#FF4D24] transition-all"
             />
           </div>
 
@@ -170,7 +170,7 @@ export const CertificationsView: React.FC = () => {
             <select
               value={selectedTrack}
               onChange={e => setSelectedCertTrackFilter(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FA4616]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FF4D24]"
             >
               <option value="all">All Career Tracks (18 Tracks)</option>
               {careerTracksList.map(t => (
@@ -186,7 +186,7 @@ export const CertificationsView: React.FC = () => {
             <select
               value={selectedLevel}
               onChange={e => setSelectedLevel(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FA4616]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FF4D24]"
             >
               <option value="all">All Levels</option>
               <option value="Foundational">Foundational</option>
@@ -201,7 +201,7 @@ export const CertificationsView: React.FC = () => {
             <select
               value={selectedIssuer}
               onChange={e => setSelectedIssuer(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FA4616]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FF4D24]"
             >
               <option value="all">All Issuers</option>
               {uniqueIssuers.map(issuer => (
@@ -220,11 +220,11 @@ export const CertificationsView: React.FC = () => {
               onClick={() => setFresherOnly(!fresherOnly)}
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
                 fresherOnly
-                  ? 'bg-[#FA4616]/10 border-[#FA4616]/30 text-[#FA4616]'
+                  ? 'bg-[#FF4D24]/10 border-[#FF4D24]/30 text-[#FF4D24]'
                   : 'bg-aurora-bg-elevated border-aurora-border text-aurora-text-secondary hover:text-aurora-text-primary'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#FA4616]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#FF4D24]" />
               High-Value For Freshers &amp; Campus Drives
             </button>
           </div>
@@ -238,7 +238,7 @@ export const CertificationsView: React.FC = () => {
       {/* Certifications Cards Grid */}
       {loading ? (
         <div className="py-20 text-center space-y-4">
-          <div className="w-10 h-10 border-4 border-[#FA4616] border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-10 h-10 border-4 border-[#FF4D24] border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-aurora-text-secondary text-sm">Loading verified industry certifications...</p>
         </div>
       ) : filteredCertifications.length === 0 ? (
@@ -256,7 +256,7 @@ export const CertificationsView: React.FC = () => {
               setSelectedIssuer('all');
               setFresherOnly(false);
             }}
-            className="px-5 py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold transition-colors shadow-sm"
+            className="px-5 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold transition-colors shadow-sm"
           >
             Reset All Filters
           </button>
@@ -270,7 +270,7 @@ export const CertificationsView: React.FC = () => {
             return (
               <div
                 key={cert.id || cert.code}
-                className="bg-aurora-bg-surface border border-aurora-border hover:border-[#FA4616]/40 rounded-2xl p-6 transition-all duration-200 shadow-sm flex flex-col justify-between space-y-6"
+                className="bg-aurora-bg-surface border border-aurora-border hover:border-[#FF4D24]/40 rounded-2xl p-6 transition-all duration-200 shadow-sm flex flex-col justify-between space-y-6"
               >
                 <div className="space-y-4">
                   {/* Header Row: Issuer, Level, Code & Bookmark */}
@@ -286,7 +286,7 @@ export const CertificationsView: React.FC = () => {
                       >
                         {cert.level}
                       </span>
-                      <span className="px-2.5 py-1 rounded-lg bg-[#FA4616]/10 border border-[#FA4616]/20 text-[#FA4616] text-xs font-mono font-bold">
+                      <span className="px-2.5 py-1 rounded-lg bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-[#FF4D24] text-xs font-mono font-bold">
                         {cert.code}
                       </span>
                       {cert.isHighValueForFreshers && (
@@ -350,7 +350,7 @@ export const CertificationsView: React.FC = () => {
                     </div>
                     <div className="space-y-0.5">
                       <span className="text-aurora-text-muted block font-medium">Recommended Prep</span>
-                      <span className="font-bold text-[#FA4616]">
+                      <span className="font-bold text-[#FF4D24]">
                         ~{cert.recommendedPrepWeeks} Weeks
                       </span>
                     </div>
@@ -383,7 +383,7 @@ export const CertificationsView: React.FC = () => {
                     <div className="pt-2">
                       <button
                         onClick={() => toggleExpand(cert.id || cert.code)}
-                        className="w-full flex items-center justify-between text-xs font-semibold text-[#FA4616] hover:text-[#E03D0F] py-1.5 transition-colors"
+                        className="w-full flex items-center justify-between text-xs font-semibold text-[#FF4D24] hover:text-[#E53E17] py-1.5 transition-colors"
                       >
                         <span className="flex items-center gap-1.5">
                           <Layers className="w-3.5 h-3.5" />
@@ -402,11 +402,11 @@ export const CertificationsView: React.FC = () => {
                               <div key={dIdx} className="space-y-1">
                                 <div className="flex justify-between text-xs">
                                   <span className="text-aurora-text-primary font-medium">{dom.name}</span>
-                                  <span className="font-bold text-[#FA4616]">{dom.weightPercentage}%</span>
+                                  <span className="font-bold text-[#FF4D24]">{dom.weightPercentage}%</span>
                                 </div>
                                 <div className="w-full bg-aurora-bg-surface border border-aurora-border rounded-full h-1.5 overflow-hidden">
                                   <div
-                                    className="bg-[#FA4616] h-1.5 rounded-full"
+                                    className="bg-[#FF4D24] h-1.5 rounded-full"
                                     style={{ width: `${dom.weightPercentage}%` }}
                                   />
                                 </div>
@@ -432,9 +432,9 @@ export const CertificationsView: React.FC = () => {
                 <div className="pt-4 border-t border-aurora-border/60 flex flex-wrap items-center justify-between gap-3">
                   <button
                     onClick={() => navigateToTrackRoadmap(cert.trackSlug)}
-                    className="text-xs text-aurora-text-secondary hover:text-[#FA4616] font-semibold flex items-center gap-1.5 transition-colors"
+                    className="text-xs text-aurora-text-secondary hover:text-[#FF4D24] font-semibold flex items-center gap-1.5 transition-colors"
                   >
-                    <GraduationCap className="w-3.5 h-3.5 text-[#FA4616]" />
+                    <GraduationCap className="w-3.5 h-3.5 text-[#FF4D24]" />
                     View Learning Roadmap
                   </button>
 
@@ -456,7 +456,7 @@ export const CertificationsView: React.FC = () => {
                       href={cert.officialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold shadow-sm transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold shadow-sm transition-colors"
                     >
                       Official Portal
                       <ExternalLink className="w-3.5 h-3.5" />

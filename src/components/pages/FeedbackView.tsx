@@ -148,7 +148,7 @@ export const FeedbackView: React.FC = () => {
       {/* 1. HERO HEADER */}
       <section className="text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aurora-bg-elevated border border-aurora-border shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-[#FA4616]" />
+          <span className="w-2 h-2 rounded-full bg-[#FF4D24]" />
           <span className="text-xs font-semibold text-aurora-text-primary tracking-wide">
             Platform Improvement
           </span>
@@ -195,7 +195,7 @@ export const FeedbackView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('coding')}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#FA4616] text-white text-xs font-semibold hover:bg-[#e03d12] transition-colors shadow-sm"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#FF4D24] text-white text-xs font-semibold hover:bg-[#e03d12] transition-colors shadow-sm"
               >
                 Continue Practice
               </button>
@@ -213,7 +213,7 @@ export const FeedbackView: React.FC = () => {
             {/* Category Selector Grid */}
             <div className="space-y-2.5">
               <label className="block text-xs font-semibold text-aurora-text-primary">
-                Select Feedback Category <span className="text-[#FA4616]">*</span>
+                Select Feedback Category <span className="text-[#FF4D24]">*</span>
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                 {categories.map(cat => {
@@ -226,7 +226,7 @@ export const FeedbackView: React.FC = () => {
                       onClick={() => setCategory(cat.id as any)}
                       className={`p-3 rounded-xl border text-left flex items-start gap-3 transition-all ${
                         isSelected
-                          ? 'border-[#FA4616] bg-[#FA4616]/5 ring-1 ring-[#FA4616]/30 shadow-xs'
+                          ? 'border-[#FF4D24] bg-[#FF4D24]/5 ring-1 ring-[#FF4D24]/30 shadow-xs'
                           : 'border-aurora-border bg-aurora-bg-surface hover:border-aurora-border/80'
                       }`}
                     >
@@ -251,7 +251,7 @@ export const FeedbackView: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="space-y-1.5">
                 <label htmlFor="fb-name" className="block text-xs font-semibold text-aurora-text-primary">
-                  Your Name <span className="text-[#FA4616]">*</span>
+                  Your Name <span className="text-[#FF4D24]">*</span>
                 </label>
                 <input
                   id="fb-name"
@@ -260,7 +260,7 @@ export const FeedbackView: React.FC = () => {
                   onChange={e => setName(e.target.value)}
                   placeholder="e.g. Shobhit"
                   disabled={isSubmitting}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 ${
                     errors.name ? 'border-red-500' : 'border-aurora-border'
                   }`}
                 />
@@ -271,7 +271,7 @@ export const FeedbackView: React.FC = () => {
 
               <div className="space-y-1.5">
                 <label htmlFor="fb-email" className="block text-xs font-semibold text-aurora-text-primary">
-                  Your Email <span className="text-[#FA4616]">*</span>
+                  Your Email <span className="text-[#FF4D24]">*</span>
                 </label>
                 <input
                   id="fb-email"
@@ -280,7 +280,7 @@ export const FeedbackView: React.FC = () => {
                   onChange={e => setEmail(e.target.value)}
                   placeholder="your.email@example.com"
                   disabled={isSubmitting}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 ${
                     errors.email ? 'border-red-500' : 'border-aurora-border'
                   }`}
                 />
@@ -293,7 +293,7 @@ export const FeedbackView: React.FC = () => {
             {/* Subject */}
             <div className="space-y-1.5">
               <label htmlFor="fb-subject" className="block text-xs font-semibold text-aurora-text-primary">
-                Subject Summary <span className="text-[#FA4616]">*</span>
+                Subject Summary <span className="text-[#FF4D24]">*</span>
               </label>
               <input
                 id="fb-subject"
@@ -302,7 +302,7 @@ export const FeedbackView: React.FC = () => {
                 onChange={e => setSubject(e.target.value)}
                 placeholder="e.g., Two Sum testcase 3 output mismatch, or Add Python 3.12 syntax highlighting"
                 disabled={isSubmitting}
-                className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 ${
+                className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 ${
                   errors.subject ? 'border-red-500' : 'border-aurora-border'
                 }`}
               />
@@ -324,7 +324,7 @@ export const FeedbackView: React.FC = () => {
                 onChange={e => setPageUrl(e.target.value)}
                 placeholder="https://seekhsetu-h7j4.onrender.com/coding"
                 disabled={isSubmitting}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40"
               />
             </div>
 
@@ -332,7 +332,7 @@ export const FeedbackView: React.FC = () => {
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <label htmlFor="fb-desc" className="block text-xs font-semibold text-aurora-text-primary">
-                  Detailed Explanation <span className="text-[#FA4616]">*</span>
+                  Detailed Explanation <span className="text-[#FF4D24]">*</span>
                 </label>
                 <span className={`text-[11px] ${description.length > 2900 ? 'text-amber-500' : 'text-aurora-text-secondary'}`}>
                   {description.length} / 3000
@@ -345,7 +345,7 @@ export const FeedbackView: React.FC = () => {
                 onChange={e => setDescription(e.target.value)}
                 placeholder="Steps to reproduce the issue, expected behavior vs actual outcome, browser version, or suggestions for enhancement..."
                 disabled={isSubmitting}
-                className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 resize-y ${
+                className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 resize-y ${
                   errors.description ? 'border-red-500' : 'border-aurora-border'
                 }`}
               />
@@ -358,7 +358,7 @@ export const FeedbackView: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 px-6 rounded-xl bg-[#FA4616] hover:bg-[#e03d12] text-white font-semibold text-sm transition-all duration-150 flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed group"
+              className="w-full py-3 px-6 rounded-xl bg-[#FF4D24] hover:bg-[#e03d12] text-white font-semibold text-sm transition-all duration-150 flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed group"
             >
               {isSubmitting ? (
                 <>
@@ -378,10 +378,10 @@ export const FeedbackView: React.FC = () => {
 
       {/* Info Notice */}
       <div className="p-4 rounded-xl bg-aurora-bg-surface border border-aurora-border flex items-start gap-3 text-xs text-aurora-text-secondary">
-        <HelpCircle className="w-4 h-4 shrink-0 text-[#FA4616] mt-0.5" />
+        <HelpCircle className="w-4 h-4 shrink-0 text-[#FF4D24] mt-0.5" />
         <p>
           Need urgent account assistance or immediate troubleshooting? You can also email us directly at{' '}
-          <a href="mailto:seekhsetuteam@gmail.com" className="font-semibold text-[#FA4616] hover:underline">
+          <a href="mailto:seekhsetuteam@gmail.com" className="font-semibold text-[#FF4D24] hover:underline">
             seekhsetuteam@gmail.com
           </a>{' '}
           or visit our{' '}

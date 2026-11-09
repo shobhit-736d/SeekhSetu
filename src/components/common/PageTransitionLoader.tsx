@@ -170,7 +170,7 @@ export const PageTransitionLoader: React.FC<PageTransitionLoaderProps> = ({ targ
         }}
         className="relative"
       >
-        <div className="w-16 h-16 rounded-2xl bg-[#FA4616] flex items-center justify-center text-white shadow-lg border-2 border-white/20">
+        <div className="w-16 h-16 rounded-2xl bg-[#FF4D24] flex items-center justify-center text-white shadow-lg border-2 border-white/20">
           <Icon className="w-8 h-8" />
         </div>
 
@@ -201,7 +201,7 @@ export const PageTransitionLoader: React.FC<PageTransitionLoaderProps> = ({ targ
         <motion.span
           animate={{ y: [0, -6, 0] }}
           transition={{ repeat: Infinity, duration: 0.6, delay: 0 }}
-          className="w-2 h-2 rounded-full bg-[#FA4616]"
+          className="w-2 h-2 rounded-full bg-[#FF4D24]"
         />
         <motion.span
           animate={{ y: [0, -6, 0] }}

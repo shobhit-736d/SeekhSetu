@@ -76,7 +76,7 @@ export const TrackJobReadinessWidget: React.FC = () => {
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Job Readiness & Placement Hub</span>
             </span>
-            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FA4616]/10 text-[#FA4616] border border-[#FA4616]/20">
+            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FF4D24]/10 text-[#FF4D24] border border-[#FF4D24]/20">
               Active Track: {currentTrack.title}
             </span>
           </div>
@@ -90,7 +90,7 @@ export const TrackJobReadinessWidget: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('careers')}
-          className="flex items-center gap-1.5 text-xs font-bold text-aurora-text-secondary hover:text-[#FA4616] transition-colors self-start sm:self-center"
+          className="flex items-center gap-1.5 text-xs font-bold text-aurora-text-secondary hover:text-[#FF4D24] transition-colors self-start sm:self-center"
         >
           <Compass className="w-3.5 h-3.5" />
           <span>Switch Track</span>

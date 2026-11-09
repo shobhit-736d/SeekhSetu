@@ -197,7 +197,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
           >
             {/* Input Header */}
             <div className="flex items-center px-4 py-3.5 border-b border-aurora-border gap-3">
-              <Search className="w-5 h-5 text-[#FA4616] flex-shrink-0" />
+              <Search className="w-5 h-5 text-[#FF4D24] flex-shrink-0" />
               <input
                 autoFocus
                 type="text"
@@ -229,10 +229,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                         <button
                           key={idx}
                           onClick={qa.action}
-                          className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-aurora-text-primary hover:bg-[#FA4616]/15 hover:text-[#FA4616] transition-colors group"
+                          className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-aurora-text-primary hover:bg-[#FF4D24]/15 hover:text-[#FF4D24] transition-colors group"
                         >
                           <div className="flex items-center gap-2.5">
-                            <Icon className="w-4 h-4 text-[#FA4616] group-hover:text-[#FA4616] transition-colors" />
+                            <Icon className="w-4 h-4 text-[#FF4D24] group-hover:text-[#FF4D24] transition-colors" />
                             <span>{qa.label}</span>
                           </div>
                           <ArrowRight className="w-4 h-4 text-aurora-text-secondary group-hover:translate-x-0.5 transition-transform" />
@@ -254,10 +254,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                       <button
                         key={track.slug}
                         onClick={() => executeAction(() => navigateToTrackRoadmap(track.slug))}
-                        className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-aurora-text-primary hover:bg-[#FA4616]/15 hover:text-[#FA4616] transition-colors group"
+                        className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-aurora-text-primary hover:bg-[#FF4D24]/15 hover:text-[#FF4D24] transition-colors group"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <Compass className="w-4 h-4 text-[#FA4616] flex-shrink-0" />
+                          <Compass className="w-4 h-4 text-[#FF4D24] flex-shrink-0" />
                           <span className="truncate">{track.title}</span>
                           <span className="px-1.5 py-0.5 text-[10px] font-bold rounded bg-aurora-bg-surface border border-aurora-border text-aurora-text-secondary">
                             {track.category}
@@ -281,7 +281,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                       <button
                         key={res.id}
                         onClick={() => executeAction(() => navigateToTrackResources(res.trackSlug))}
-                        className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-aurora-text-primary hover:bg-[#FA4616]/15 hover:text-[#FA4616] transition-colors group"
+                        className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-aurora-text-primary hover:bg-[#FF4D24]/15 hover:text-[#FF4D24] transition-colors group"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <Library className="w-4 h-4 text-indigo-500 flex-shrink-0" />
@@ -308,7 +308,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                       <button
                         key={proj.id}
                         onClick={() => executeAction(() => navigateToTrackProjects(proj.trackSlug))}
-                        className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-aurora-text-primary hover:bg-[#FA4616]/15 hover:text-[#FA4616] transition-colors group"
+                        className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-aurora-text-primary hover:bg-[#FF4D24]/15 hover:text-[#FF4D24] transition-colors group"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
                           <FolderGit2 className="w-4 h-4 text-purple-500 flex-shrink-0" />
@@ -443,10 +443,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                       <button
                         key={day.dayNumber}
                         onClick={() => executeAction(() => navigateToDay(day.dayNumber))}
-                        className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-aurora-text-primary hover:bg-[#FA4616]/15 hover:text-[#FA4616] transition-colors group"
+                        className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-aurora-text-primary hover:bg-[#FF4D24]/15 hover:text-[#FF4D24] transition-colors group"
                       >
                         <div className="flex items-center gap-2.5">
-                          <span className="px-2 py-0.5 text-xs font-bold rounded bg-aurora-bg-surface border border-aurora-border text-[#FA4616]">
+                          <span className="px-2 py-0.5 text-xs font-bold rounded bg-aurora-bg-surface border border-aurora-border text-[#FF4D24]">
                             Day {day.dayNumber}
                           </span>
                           <span className="truncate">{day.title}</span>
@@ -471,10 +471,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                       <button
                         key={idx}
                         onClick={() => executeAction(() => navigateToDay(t.dayNumber, t.topicId))}
-                        className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-aurora-text-primary hover:bg-[#FA4616]/15 hover:text-[#FA4616] transition-colors group"
+                        className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold text-aurora-text-primary hover:bg-[#FF4D24]/15 hover:text-[#FF4D24] transition-colors group"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <BookOpen className="w-4 h-4 text-[#FA4616] flex-shrink-0" />
+                          <BookOpen className="w-4 h-4 text-[#FF4D24] flex-shrink-0" />
                           <span className="truncate">{t.topicTitle}</span>
                         </div>
                         <span className="text-xs text-aurora-text-secondary whitespace-nowrap ml-2">

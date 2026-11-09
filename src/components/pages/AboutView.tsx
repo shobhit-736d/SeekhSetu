@@ -37,7 +37,7 @@ export const AboutView: React.FC = () => {
       title: 'Practical Skill Development',
       description: 'Theory without practice leads to interview anxiety. Our in-browser Coding Arena and company aptitude mocks simulate real online assessments from day one.',
       icon: Code2,
-      accent: 'text-[#FA4616] bg-[#FA4616]/10 border-[#FA4616]/20'
+      accent: 'text-[#FF4D24] bg-[#FF4D24]/10 border-[#FF4D24]/20'
     },
     {
       title: 'Accessibility',
@@ -91,7 +91,7 @@ export const AboutView: React.FC = () => {
       {/* 1. HERO SECTION */}
       <section className="text-center space-y-4 sm:space-y-6">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aurora-bg-elevated border border-aurora-border shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-[#FA4616]" />
+          <span className="w-2 h-2 rounded-full bg-[#FF4D24]" />
           <span className="text-xs font-semibold text-aurora-text-primary tracking-wide">
             Our Story & Vision
           </span>
@@ -99,7 +99,7 @@ export const AboutView: React.FC = () => {
 
         <h1 className="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-aurora-text-primary leading-[1.15]">
           Your Journey to Becoming Better <br />
-          <span className="text-[#FA4616]">Starts Here.</span>
+          <span className="text-[#FF4D24]">Starts Here.</span>
         </h1>
 
         <p className="max-w-2xl mx-auto text-sm sm:text-base text-aurora-text-secondary leading-relaxed">
@@ -130,7 +130,7 @@ export const AboutView: React.FC = () => {
                 key={idx}
                 className="p-4 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-2"
               >
-                <div className="w-8 h-8 rounded-xl bg-[#FA4616]/10 border border-[#FA4616]/20 flex items-center justify-center text-[#FA4616]">
+                <div className="w-8 h-8 rounded-xl bg-[#FF4D24]/10 border border-[#FF4D24]/20 flex items-center justify-center text-[#FF4D24]">
                   <Icon className="w-4 h-4" />
                 </div>
                 <h3 className="text-xs sm:text-sm font-bold text-aurora-text-primary">
@@ -148,13 +148,13 @@ export const AboutView: React.FC = () => {
       {/* 3. MISSION & VISION */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="p-6 sm:p-8 rounded-3xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#FA4616]/10 border border-[#FA4616]/20 text-[#FA4616] text-xs font-bold font-mono uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-[#FF4D24] text-xs font-bold font-mono uppercase">
             Our Mission
           </div>
           <h3 className="text-lg sm:text-xl font-bold font-display text-aurora-text-primary">
             Accessible, Structured & Practical Learning
           </h3>
-          <blockquote className="text-xs sm:text-sm text-aurora-text-secondary leading-relaxed italic border-l-2 border-[#FA4616] pl-3">
+          <blockquote className="text-xs sm:text-sm text-aurora-text-secondary leading-relaxed italic border-l-2 border-[#FF4D24] pl-3">
             "Our mission is to make skill development more accessible, structured, and practical, helping learners turn their ambitions into real progress."
           </blockquote>
         </div>
@@ -176,8 +176,8 @@ export const AboutView: React.FC = () => {
       <section id="founder" className="p-6 sm:p-10 rounded-3xl bg-gradient-to-b from-aurora-bg-elevated to-aurora-bg-secondary border border-aurora-border space-y-6 shadow-sm">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
           {/* Founder Avatar Emblem */}
-          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#FA4616]/10 border-2 border-[#FA4616] flex flex-col items-center justify-center shrink-0 shadow-md">
-            <span className="font-display font-extrabold text-2xl sm:text-3xl text-[#FA4616] tracking-wider">
+          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#FF4D24]/10 border-2 border-[#FF4D24] flex flex-col items-center justify-center shrink-0 shadow-md">
+            <span className="font-display font-extrabold text-2xl sm:text-3xl text-[#FF4D24] tracking-wider">
               SY
             </span>
             <span className="text-[10px] font-mono font-bold text-aurora-text-muted uppercase tracking-widest mt-0.5">
@@ -187,7 +187,7 @@ export const AboutView: React.FC = () => {
 
           <div className="space-y-3 text-center sm:text-left flex-1">
             <div className="space-y-0.5">
-              <span className="text-xs font-mono font-bold text-[#FA4616] uppercase tracking-wider">
+              <span className="text-xs font-mono font-bold text-[#FF4D24] uppercase tracking-wider">
                 Leadership
               </span>
               <h2 className="text-xl sm:text-2xl font-extrabold font-display text-aurora-text-primary">
@@ -210,11 +210,11 @@ export const AboutView: React.FC = () => {
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-aurora-bg-surface hover:bg-aurora-bg-elevated border border-aurora-border text-xs font-semibold text-aurora-text-primary transition-colors"
               >
                 <span>GitHub Repository</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#FA4616]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#FF4D24]" />
               </a>
               <button
                 onClick={() => setActiveTab('contact')}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-semibold transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-semibold transition-colors shadow-sm"
               >
                 <span>Contact Team</span>
               </button>
@@ -240,7 +240,7 @@ export const AboutView: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FA4616]/40 transition-colors"
+                className="p-5 sm:p-6 rounded-2xl bg-aurora-bg-secondary border border-aurora-border space-y-3 shadow-sm hover:border-[#FF4D24]/40 transition-colors"
               >
                 <div className={`w-9 h-9 rounded-xl border flex items-center justify-center ${val.accent}`}>
                   <Icon className="w-4 h-4" />
@@ -268,7 +268,7 @@ export const AboutView: React.FC = () => {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <button
             onClick={() => setActiveTab('getting-started')}
-            className="px-5 py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-sm"
+            className="px-5 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-semibold flex items-center gap-2 transition-colors shadow-sm"
           >
             <span>Getting Started Guide</span>
             <ArrowRight className="w-3.5 h-3.5" />

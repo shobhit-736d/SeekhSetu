@@ -147,7 +147,7 @@ export const AdminPortalModal: React.FC = () => {
           <div className="p-3 rounded-xl bg-aurora-bg-surface border border-aurora-border">
             <div className="flex items-center justify-between text-xs text-aurora-text-secondary mb-1">
               <span>Resumes Analyzed</span>
-              <FileText className="w-4 h-4 text-[#FA4616]" />
+              <FileText className="w-4 h-4 text-[#FF4D24]" />
             </div>
             <div className="text-xl font-bold text-aurora-text-primary">{stats?.totalResumes ?? '—'}</div>
           </div>

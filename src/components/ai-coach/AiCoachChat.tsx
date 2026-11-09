@@ -93,7 +93,7 @@ calculate(); // ReferenceError: Cannot access 'y' before initialization!
       {/* Header */}
       <div className="px-5 py-3.5 bg-aurora-bg-surface/80 border-b border-aurora-border flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#FA4616] p-0.5 shadow-sm flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl bg-[#FF4D24] p-0.5 shadow-sm flex items-center justify-center">
             <Bot className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -129,15 +129,15 @@ calculate(); // ReferenceError: Cannot access 'y' before initialization!
           >
             <div className={`w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0 text-xs font-bold ${
               msg.sender === 'user'
-                ? 'bg-[#FA4616] text-[#FCF6F5]'
-                : 'bg-aurora-bg-surface border border-aurora-border text-[#FA4616]'
+                ? 'bg-[#FF4D24] text-[#FCF6F5]'
+                : 'bg-aurora-bg-surface border border-aurora-border text-[#FF4D24]'
             }`}>
               {msg.sender === 'user' ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
             </div>
 
             <div className={`max-w-[85%] rounded-2xl p-4 leading-relaxed space-y-2 ${
               msg.sender === 'user'
-                ? 'bg-[#FA4616] text-[#FCF6F5] rounded-tr-none'
+                ? 'bg-[#FF4D24] text-[#FCF6F5] rounded-tr-none'
                 : 'bg-aurora-bg-surface border border-aurora-border text-aurora-text-primary rounded-tl-none'
             }`}>
               <div className="whitespace-pre-line">
@@ -145,7 +145,7 @@ calculate(); // ReferenceError: Cannot access 'y' before initialization!
               </div>
 
               {msg.code && (
-                <pre className="p-3 rounded-xl bg-aurora-bg-primary border border-aurora-border font-mono text-[11px] text-[#FA4616] overflow-x-auto">
+                <pre className="p-3 rounded-xl bg-aurora-bg-primary border border-aurora-border font-mono text-[11px] text-[#FF4D24] overflow-x-auto">
                   <code>{msg.code}</code>
                 </pre>
               )}
@@ -159,7 +159,7 @@ calculate(); // ReferenceError: Cannot access 'y' before initialization!
 
         {isTyping && (
           <div className="flex items-center gap-2 text-xs text-aurora-text-secondary">
-            <Bot className="w-4 h-4 text-[#FA4616] animate-spin" />
+            <Bot className="w-4 h-4 text-[#FF4D24] animate-spin" />
             <span>Analyzing engineering response...</span>
           </div>
         )}
@@ -167,12 +167,12 @@ calculate(); // ReferenceError: Cannot access 'y' before initialization!
 
       {/* Suggested Quick Prompt Chips */}
       <div className="px-4 py-2 bg-aurora-bg-surface/50 border-t border-aurora-border/60 overflow-x-auto no-scrollbar flex items-center gap-1.5">
-        <Sparkles className="w-3.5 h-3.5 text-[#FA4616] flex-shrink-0" />
+        <Sparkles className="w-3.5 h-3.5 text-[#FF4D24] flex-shrink-0" />
         {samplePrompts.map((p, idx) => (
           <button
             key={idx}
             onClick={() => handleSend(p)}
-            className="px-2.5 py-1 rounded-lg bg-aurora-bg-elevated border border-aurora-border text-[11px] text-aurora-text-secondary hover:text-aurora-text-primary hover:border-[#FA4616] transition-colors whitespace-nowrap"
+            className="px-2.5 py-1 rounded-lg bg-aurora-bg-elevated border border-aurora-border text-[11px] text-aurora-text-secondary hover:text-aurora-text-primary hover:border-[#FF4D24] transition-colors whitespace-nowrap"
           >
             {p}
           </button>
@@ -193,12 +193,12 @@ calculate(); // ReferenceError: Cannot access 'y' before initialization!
             value={inputText}
             onChange={e => setInputText(e.target.value)}
             placeholder={`Ask AI Interview Coach about ${topicTitle || day.title}...`}
-            className="flex-1 bg-aurora-bg-elevated border border-aurora-border rounded-xl px-3.5 py-2 text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FA4616]"
+            className="flex-1 bg-aurora-bg-elevated border border-aurora-border rounded-xl px-3.5 py-2 text-xs text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FF4D24]"
           />
           <button
             type="submit"
             disabled={!inputText.trim()}
-            className="p-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white shadow-sm shadow-orange-500/20 transition-all disabled:opacity-40 disabled:pointer-events-none hover:-translate-y-0.5 active:translate-y-0"
+            className="p-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white shadow-sm shadow-orange-500/20 transition-all disabled:opacity-40 disabled:pointer-events-none hover:-translate-y-0.5 active:translate-y-0"
             aria-label="Send message"
           >
             <Send className="w-3.5 h-3.5" />

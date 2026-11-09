@@ -27,7 +27,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
       <svg width={size} height={size} className="transform -rotate-90">
         <defs>
           <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FA4616" />
+            <stop offset="0%" stopColor="#FF4D24" />
             <stop offset="100%" stopColor="#ED7649" />
           </linearGradient>
         </defs>

@@ -182,7 +182,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
         <div className="space-y-2 pt-1">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm font-semibold">
             <span className="text-aurora-text-primary">
-              Recall Mastery: <strong className="text-[#FA4616]">{masteryPercent}%</strong>
+              Recall Mastery: <strong className="text-[#FF4D24]">{masteryPercent}%</strong>
             </span>
             <div className="flex items-center gap-3 text-xs text-aurora-text-secondary flex-wrap">
               <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-emerald-400" /> {deckMastery.mastered} Mastered</span>
@@ -237,7 +237,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#FA4616] flex items-center gap-1.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#FF4D24] flex items-center gap-1.5">
                       <HelpCircle className="w-4 h-4" />
                       <span>Interview Prompt</span>
                     </span>
@@ -253,7 +253,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
 
                 <div className="pt-6 border-t border-aurora-border/60 flex items-center justify-between text-xs sm:text-sm text-aurora-text-secondary">
                   <span>Current Mastery: <strong className="text-aurora-text-primary capitalize">{flashcardMastery[currentCard.id] || 'Unfamiliar'}</strong></span>
-                  <span className="text-[#FA4616] font-semibold group-hover:text-[#E03D0F] transition-colors flex items-center gap-1">
+                  <span className="text-[#FF4D24] font-semibold group-hover:text-[#E53E17] transition-colors flex items-center gap-1">
                     <span>Flip card</span>
                     <RotateCcw className="w-4 h-4" />
                   </span>
@@ -262,7 +262,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
 
               {/* BACK OF CARD (Rotated 180deg) */}
               <div
-                className="absolute inset-0 p-6 sm:p-8 rounded-3xl bg-aurora-bg-surface/95 border border-[#FA4616]/40 flex flex-col justify-between"
+                className="absolute inset-0 p-6 sm:p-8 rounded-3xl bg-aurora-bg-surface/95 border border-[#FF4D24]/40 flex flex-col justify-between"
                 style={{
                   backfaceVisibility: 'hidden',
                   transform: 'rotateY(180deg)'
@@ -284,13 +284,13 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                   </p>
 
                   {currentCard.codeSnippet && (
-                    <pre className="p-3.5 rounded-xl bg-aurora-bg-primary border border-aurora-border font-mono text-xs sm:text-sm text-[#FA4616] overflow-x-auto leading-relaxed">
+                    <pre className="p-3.5 rounded-xl bg-aurora-bg-primary border border-aurora-border font-mono text-xs sm:text-sm text-[#FF4D24] overflow-x-auto leading-relaxed">
                       <code>{currentCard.codeSnippet}</code>
                     </pre>
                   )}
 
-                  <div className="p-3 rounded-xl bg-[#FA4616]/10 border border-[#FA4616]/20 text-xs sm:text-sm text-aurora-text-primary">
-                    <strong className="text-[#FA4616]">Associate Key Takeaway: </strong>
+                  <div className="p-3 rounded-xl bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-xs sm:text-sm text-aurora-text-primary">
+                    <strong className="text-[#FF4D24]">Associate Key Takeaway: </strong>
                     {currentCard.keyTakeaway}
                   </div>
                 </div>
@@ -351,7 +351,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
 
             <button
               onClick={handleFlip}
-              className="px-5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#FA4616] hover:bg-[#E03D0F] text-white shadow-md shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+              className="px-5 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#FF4D24] hover:bg-[#E53E17] text-white shadow-md shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
             >
               {isFlipped ? 'Show Question' : 'Flip to Answer'}
             </button>
@@ -368,7 +368,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
       ) : (
         /* Deck Completed View */
         <div className="p-8 text-center rounded-3xl bg-aurora-bg-elevated border border-aurora-border shadow-2xl space-y-5 bubble-card">
-          <div className="w-16 h-16 rounded-full bg-[#FA4616]/20 border border-[#FA4616] flex items-center justify-center mx-auto text-[#FA4616] shadow-sm">
+          <div className="w-16 h-16 rounded-full bg-[#FF4D24]/20 border border-[#FF4D24] flex items-center justify-center mx-auto text-[#FF4D24] shadow-sm">
             <Trophy className="w-8 h-8" />
           </div>
 
@@ -407,7 +407,7 @@ export const FlashcardDeck: React.FC<FlashcardDeckProps> = ({
                 setIsFlipped(false);
                 setIsCompleted(false);
               }}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-[#FA4616] hover:bg-[#E03D0F] text-white shadow-md shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+              className="flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold bg-[#FF4D24] hover:bg-[#E53E17] text-white shadow-md shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Review Deck Again</span>

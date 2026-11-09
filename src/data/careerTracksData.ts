@@ -7,7 +7,7 @@ export const careerTracksList: CareerTrack[] = [
     title: 'Full Stack Web Development',
     category: 'Software Engineering',
     icon: 'Layers',
-    accentColor: '#FA4616',
+    accentColor: '#FF4D24',
     shortDescription: 'Modern web engineering across modern React 19 frontends, Node.js/Express APIs, relational & document databases, and cloud deployments.',
     overview: 'Full Stack Developers architect end-to-end applications from dynamic reactive user interfaces down to high-throughput backend APIs, caching layers, database schemas, and continuous delivery pipelines.',
     marketDemand: 'Extremely High',

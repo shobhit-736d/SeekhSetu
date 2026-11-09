@@ -1,30 +1,4 @@
 import React from 'react';
-import {
-  Code2,
-  Brain,
-  MessageSquare,
-  FileCheck,
-  Map,
-  LayoutDashboard,
-  BookOpen,
-  HelpCircle,
-  LifeBuoy,
-  MessageSquarePlus,
-  Info,
-  Mail,
-  ShieldCheck,
-  FileText,
-  Cookie,
-  Bot,
-  Trash2,
-  ExternalLink,
-  Heart,
-  Sparkles,
-  Library,
-  FolderGit2,
-  Award,
-  Briefcase
-} from 'lucide-react';
 import { useStudy, ActiveTab } from '../../context/StudyContext';
 import { useAuth } from '../../context/AuthContext';
 
@@ -40,28 +14,25 @@ const LinkedinIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' 
   </svg>
 );
 
+const YoutubeIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+  </svg>
+);
+
+const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+  </svg>
+);
+
 export const Footer: React.FC = () => {
   const { setActiveTab } = useStudy();
-  const { isAuthenticated, setIsProfileModalOpen, setIsAuthModalOpen, setAuthModalTab } = useAuth();
+  const { isAuthenticated, setIsAuthModalOpen, setAuthModalTab } = useAuth();
   const currentYear = new Date().getFullYear();
 
-  const isSupporting = (tab: string): boolean => {
-    return [
-      'about',
-      'contact',
-      'faq',
-      'help',
-      'feedback',
-      'privacy-policy',
-      'terms',
-      'cookie-policy',
-      'ai-disclaimer',
-      'getting-started'
-    ].includes(tab);
-  };
-
   const handleNavClick = (tab: ActiveTab) => {
-    if (!isAuthenticated && !isSupporting(tab)) {
+    if (!isAuthenticated && !['about', 'contact', 'faq', 'help', 'feedback', 'privacy-policy', 'terms'].includes(tab)) {
       setAuthModalTab('login');
       setIsAuthModalOpen(true);
       return;
@@ -70,122 +41,73 @@ export const Footer: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleAccountDeletionClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (isAuthenticated) {
-      handleNavClick('profile');
-    } else {
-      handleNavClick('privacy-policy');
-    }
-  };
-
   return (
-    <footer className="w-full border-t border-aurora-border bg-aurora-bg-elevated/70 backdrop-blur-md text-aurora-text-primary z-10 relative mt-auto transition-colors">
-      {/* TOP COMPREHENSIVE MULTI-COLUMN SECTION */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-          {/* BRAND COLUMN (Col 1-4 on desktop) */}
-          <div className="lg:col-span-4 space-y-4">
-            {/* Logo and Name */}
+    <footer className="w-full bg-white dark:bg-[#131B36] border-t border-[#E5EBF3] dark:border-[#232C4F] text-[#64748B] dark:text-slate-400 z-10 transition-colors mt-auto">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
+          {/* Brand Column (Col 1-2) */}
+          <div className="lg:col-span-2 space-y-3">
             <button
               type="button"
               onClick={() => handleNavClick('dashboard')}
-              className="flex items-center gap-3 text-left group"
+              className="flex items-center gap-2.5 text-left group"
             >
-              <div className="w-10 h-10 rounded-xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform flex items-center justify-center bg-black/40 border border-white/10">
+              <div className="w-9 h-9 rounded-xl overflow-hidden shadow-sm flex items-center justify-center shrink-0">
                 <img
-                  src="/brand/favicon_dark.png"
+                  src="/brand/icon_emblem_dark_trans.png"
                   alt="SeekhSetu Logo"
-                  className="w-full h-full object-cover hidden dark:block"
+                  className="w-full h-full object-contain hidden dark:block"
                 />
                 <img
-                  src="/brand/favicon_light.png"
+                  src="/brand/icon_emblem_light_trans.png"
                   alt="SeekhSetu Logo"
-                  className="w-full h-full object-cover block dark:hidden"
+                  className="w-full h-full object-contain block dark:hidden"
                 />
               </div>
               <div>
-                <span className="font-display font-extrabold text-xl tracking-tight text-aurora-text-primary">
-                  Seekh<span className="text-[#FA4616]">Setu</span>
+                <span className="font-display font-black text-xl tracking-tight text-[#101B4B] dark:text-white">
+                  Seekh<span className="text-[#FF4D24]">Setu</span>
                 </span>
-                <span className="block text-xs font-semibold text-[#FA4616] tracking-wide">
-                  Learn Today. Lead Tomorrow.
-                </span>
+                <p className="text-[10px] text-[#FF4D24] font-semibold leading-none tracking-tight mt-0.5">
+                  Learn Today, Lead Tomorrow.
+                </p>
               </div>
             </button>
-
-            {/* Tagline & Purpose Description */}
-            <p className="text-xs sm:text-sm text-aurora-text-secondary leading-relaxed max-w-sm">
-              Your personal companion for learning, coding, and career preparation. Built to empower students across every college tier with world-class placement engineering tools.
+            <p className="text-xs text-[#64748B] dark:text-slate-400 leading-relaxed max-w-xs">
+              AI-powered personal learning platform for Full Stack interview preparation, roadmaps, coding practice, and career readiness.
             </p>
-
-            {/* Social Channels */}
-            <div className="pt-2 flex items-center gap-2.5">
-              <a
-                href="https://github.com/shobhit-736d/SeekhSetu"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-aurora-bg-surface hover:bg-aurora-bg-surface/80 border border-aurora-border flex items-center justify-center text-aurora-text-secondary hover:text-aurora-text-primary transition-colors"
-                aria-label="SeekhSetu GitHub Repository"
-              >
-                <GithubIcon className="w-4 h-4" />
-              </a>
-              <a
-                href="https://github.com/shobhit-736d"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-aurora-bg-surface hover:bg-aurora-bg-surface/80 border border-aurora-border flex items-center justify-center text-aurora-text-secondary hover:text-aurora-text-primary transition-colors"
-                aria-label="Founder GitHub Profile"
-              >
-                <Code2 className="w-4 h-4" />
-              </a>
-              <a
-                href="mailto:seekhsetuteam@gmail.com"
-                className="w-9 h-9 rounded-xl bg-aurora-bg-surface hover:bg-aurora-bg-surface/80 border border-aurora-border flex items-center justify-center text-aurora-text-secondary hover:text-[#FA4616] transition-colors"
-                aria-label="Contact via Email"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
-            </div>
-
-            <div className="pt-2 text-[11px] text-aurora-text-secondary/80">
-              Conceived & Built by <span className="font-semibold text-aurora-text-primary">Shobhit Yadav</span>
-            </div>
           </div>
 
-          {/* PLATFORM LINKS (Col 5-6 on desktop) */}
-          <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-aurora-text-primary">
+          {/* Platform Column */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#101B4B] dark:text-white">
               Platform
-            </h3>
+            </h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNavClick('careers')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
+                  onClick={() => handleNavClick('roadmap')}
+                  className="hover:text-[#FF4D24] transition-colors"
                 >
-                  <Map className="w-3.5 h-3.5 text-[#FA4616]" />
+                  Learning Roadmaps
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNavClick('careers')}
+                  className="hover:text-[#FF4D24] transition-colors"
+                >
                   Career Explorer
                 </button>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNavClick('projects')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
-                >
-                  <FolderGit2 className="w-3.5 h-3.5 text-purple-500" />
-                  Guided Projects
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
                   onClick={() => handleNavClick('coding')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-[#FF4D24] transition-colors"
                 >
-                  <Code2 className="w-3.5 h-3.5 text-emerald-500" />
                   Coding Practice
                 </button>
               </li>
@@ -193,87 +115,71 @@ export const Footer: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleNavClick('practice')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-[#FF4D24] transition-colors"
                 >
-                  <Award className="w-3.5 h-3.5 text-blue-500" />
                   Skill Assessments
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('resume')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
-                >
-                  <FileCheck className="w-3.5 h-3.5 text-[#FA4616]" />
-                  ATS Resume Studio
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* RESOURCES (Col 7-8 on desktop) */}
-          <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-aurora-text-primary">
+          {/* Resources Column */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#101B4B] dark:text-white">
               Resources
-            </h3>
+            </h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNavClick('getting-started')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
+                  onClick={() => handleNavClick('resources')}
+                  className="hover:text-[#FF4D24] transition-colors"
                 >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  Getting Started
+                  Study Notes
                 </button>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNavClick('faq')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
+                  onClick={() => handleNavClick('coding')}
+                  className="hover:text-[#FF4D24] transition-colors"
                 >
-                  <HelpCircle className="w-3.5 h-3.5" />
-                  FAQs
+                  Practice Questions
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNavClick('aptitude')}
+                  className="hover:text-[#FF4D24] transition-colors"
+                >
+                  Mock Tests
                 </button>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={() => handleNavClick('help')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-[#FF4D24] transition-colors"
                 >
-                  <LifeBuoy className="w-3.5 h-3.5" />
                   Help & Support
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('feedback')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
-                >
-                  <MessageSquarePlus className="w-3.5 h-3.5" />
-                  Feedback & Issues
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* COMPANY (Col 9-10 on desktop) */}
-          <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-aurora-text-primary">
+          {/* Company Column */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#101B4B] dark:text-white">
               Company
-            </h3>
+            </h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <button
                   type="button"
                   onClick={() => handleNavClick('about')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-[#FF4D24] transition-colors"
                 >
-                  <Info className="w-3.5 h-3.5" />
                   About Us
                 </button>
               </li>
@@ -281,127 +187,94 @@ export const Footer: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleNavClick('contact')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
+                  className="hover:text-[#FF4D24] transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5" />
                   Contact Us
                 </button>
               </li>
               <li>
+                <button
+                  type="button"
+                  onClick={() => handleNavClick('feedback')}
+                  className="hover:text-[#FF4D24] transition-colors"
+                >
+                  Feedback
+                </button>
+              </li>
+              <li>
                 <a
-                  href="https://github.com/shobhit-736d/SeekhSetu"
+                  href="https://github.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors flex items-center gap-1.5"
+                  className="hover:text-[#FF4D24] transition-colors"
                 >
-                  <GithubIcon className="w-3.5 h-3.5" />
-                  <span>GitHub</span>
-                  <ExternalLink className="w-3 h-3 text-aurora-text-secondary/70" />
+                  GitHub
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* LEGAL & PRIVACY (Col 11-12 on desktop) */}
-          <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-aurora-text-primary">
-              Legal
-            </h3>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('privacy-policy')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  Privacy Policy
+          {/* Follow Us Column */}
+          <div className="space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#101B4B] dark:text-white">
+              Follow Us
+            </h4>
+            <div className="flex items-center gap-2.5">
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full border border-[#E5EBF3] dark:border-[#232C4F] flex items-center justify-center text-[#64748B] hover:text-[#101B4B] dark:hover:text-white hover:border-[#FF4D24]/40 hover:bg-[#F5F8FC] dark:hover:bg-white/5 transition-all"
+                aria-label="GitHub"
+              >
+                <GithubIcon className="w-4 h-4" />
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full border border-[#E5EBF3] dark:border-[#232C4F] flex items-center justify-center text-[#64748B] hover:text-[#101B4B] dark:hover:text-white hover:border-[#FF4D24]/40 hover:bg-[#F5F8FC] dark:hover:bg-white/5 transition-all"
+                aria-label="LinkedIn"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+              <a
+                href="https://youtube.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full border border-[#E5EBF3] dark:border-[#232C4F] flex items-center justify-center text-[#64748B] hover:text-[#101B4B] dark:hover:text-white hover:border-[#FF4D24]/40 hover:bg-[#F5F8FC] dark:hover:bg-white/5 transition-all"
+                aria-label="YouTube"
+              >
+                <YoutubeIcon className="w-4 h-4" />
+              </a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded-full border border-[#E5EBF3] dark:border-[#232C4F] flex items-center justify-center text-[#64748B] hover:text-[#101B4B] dark:hover:text-white hover:border-[#FF4D24]/40 hover:bg-[#F5F8FC] dark:hover:bg-white/5 transition-all"
+                aria-label="Instagram"
+              >
+                <InstagramIcon className="w-4 h-4" />
+              </a>
+            </div>
+            <div className="pt-2">
+              <div className="flex flex-wrap gap-2 text-[11px] text-[#94A3B8]">
+                <button type="button" onClick={() => handleNavClick('privacy-policy')} className="hover:underline">
+                  Privacy
                 </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('terms')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
-                >
-                  <FileText className="w-3.5 h-3.5" />
-                  Terms of Service
+                <span>•</span>
+                <button type="button" onClick={() => handleNavClick('terms')} className="hover:underline">
+                  Terms
                 </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('cookie-policy')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
-                >
-                  <Cookie className="w-3.5 h-3.5" />
-                  Cookie Policy
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('ai-disclaimer')}
-                  className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors text-left flex items-center gap-1.5"
-                >
-                  <Bot className="w-3.5 h-3.5" />
-                  AI Disclaimer
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={handleAccountDeletionClick}
-                  className="text-aurora-text-secondary hover:text-red-500 transition-colors text-left flex items-center gap-1.5"
-                  title="Manage or permanently erase your user account"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  Account Deletion
-                </button>
-              </li>
-            </ul>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* BOTTOM BAR WITH DYNAMIC YEAR & QUICK LINKS */}
-      <div className="w-full border-t border-aurora-border/70 py-6 text-xs text-aurora-text-secondary bg-aurora-bg-surface/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
-            <span className="font-medium text-aurora-text-primary">
-              &copy; {currentYear} SeekhSetu. All rights reserved.
-            </span>
-            <span className="hidden sm:inline text-aurora-border">•</span>
-            <span className="text-xs text-aurora-text-secondary">
-              Built to help you learn and grow.
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4 text-xs font-medium">
-            <button
-              type="button"
-              onClick={() => handleNavClick('privacy-policy')}
-              className="hover:text-aurora-text-primary transition-colors"
-            >
-              Privacy Policy
-            </button>
-            <span className="text-aurora-border">•</span>
-            <button
-              type="button"
-              onClick={() => handleNavClick('terms')}
-              className="hover:text-aurora-text-primary transition-colors"
-            >
-              Terms of Service
-            </button>
-            <span className="text-aurora-border">•</span>
-            <button
-              type="button"
-              onClick={() => handleNavClick('contact')}
-              className="hover:text-[#FA4616] transition-colors"
-            >
-              Contact
-            </button>
-          </div>
+        {/* Bottom Bar */}
+        <div className="mt-8 pt-6 border-t border-[#E5EBF3] dark:border-[#232C4F] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#94A3B8]">
+          <p>© {currentYear} SeekhSetu. All rights reserved.</p>
+          <p>Built to help you learn and grow.</p>
         </div>
       </div>
     </footer>

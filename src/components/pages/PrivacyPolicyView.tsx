@@ -28,7 +28,7 @@ export const PrivacyPolicyView: React.FC = () => {
       {/* 1. HERO HEADER */}
       <section className="text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aurora-bg-elevated border border-aurora-border shadow-sm">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#FA4616]" />
+          <ShieldCheck className="w-3.5 h-3.5 text-[#FF4D24]" />
           <span className="text-xs font-semibold text-aurora-text-primary tracking-wide">
             Legal & Data Transparency
           </span>
@@ -68,7 +68,7 @@ export const PrivacyPolicyView: React.FC = () => {
           <p>
             When you register, interact with, or study on SeekhSetu, we collect certain details to personalize and safeguard your learning experience:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FA4616]">
+          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FF4D24]">
             <li>
               <strong className="text-aurora-text-primary">Account Credentials:</strong> Full name, email address, and an encrypted password hash when you register directly with an email and password.
             </li>
@@ -95,7 +95,7 @@ export const PrivacyPolicyView: React.FC = () => {
           <p>
             We take modern engineering precautions to safeguard student data against unauthorized access, destruction, or disclosure:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FA4616]">
+          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FF4D24]">
             <li>
               <strong className="text-aurora-text-primary">Database Infrastructure:</strong> Persistent records are stored in a managed MongoDB Atlas database cluster hosted in secure cloud data centers with automated encrypted backups.
             </li>
@@ -119,7 +119,7 @@ export const PrivacyPolicyView: React.FC = () => {
           <p>
             SeekhSetu utilizes verified third-party cloud infrastructure to operate its features:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FA4616]">
+          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FF4D24]">
             <li>
               <strong className="text-aurora-text-primary">Google OAuth 2.0:</strong> Facilitates secure, one-click federated authentication without sharing Google passwords.
             </li>
@@ -143,11 +143,11 @@ export const PrivacyPolicyView: React.FC = () => {
           <p>
             We use HTML5 Local Storage exclusively for functional operations:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FA4616]">
-            <li><code className="text-[#FA4616] font-mono">seekhsetu_jwt_token</code> — Your authenticated session authorization token.</li>
-            <li><code className="text-[#FA4616] font-mono">seekhsetu_user</code> — Cached user profile details for fast navigation.</li>
-            <li><code className="text-[#FA4616] font-mono">seekhsetu_theme</code> — Your chosen dark mode or light mode visual preference.</li>
-            <li><code className="text-[#FA4616] font-mono">seekhsetu_storage_*</code> — Offline backup cache for curriculum checkmarks and notes.</li>
+          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FF4D24]">
+            <li><code className="text-[#FF4D24] font-mono">seekhsetu_jwt_token</code> — Your authenticated session authorization token.</li>
+            <li><code className="text-[#FF4D24] font-mono">seekhsetu_user</code> — Cached user profile details for fast navigation.</li>
+            <li><code className="text-[#FF4D24] font-mono">seekhsetu_theme</code> — Your chosen dark mode or light mode visual preference.</li>
+            <li><code className="text-[#FF4D24] font-mono">seekhsetu_storage_*</code> — Offline backup cache for curriculum checkmarks and notes.</li>
           </ul>
         </section>
 
@@ -159,7 +159,7 @@ export const PrivacyPolicyView: React.FC = () => {
           <p>
             You maintain full ownership and control over your educational records:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FA4616]">
+          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FF4D24]">
             <li>
               <strong className="text-aurora-text-primary">Data Export:</strong> You can export a comprehensive JSON file containing all your topic completions, session logs, notes, and quiz histories at any time from the top header Data Menu.
             </li>
@@ -185,7 +185,7 @@ export const PrivacyPolicyView: React.FC = () => {
             <div>Founder & Lead Maintainer: Shobhit Yadav</div>
             <div>
               Direct Support Email:{' '}
-              <a href="mailto:seekhsetuteam@gmail.com" className="font-mono text-[#FA4616] hover:underline">
+              <a href="mailto:seekhsetuteam@gmail.com" className="font-mono text-[#FF4D24] hover:underline">
                 seekhsetuteam@gmail.com
               </a>
             </div>

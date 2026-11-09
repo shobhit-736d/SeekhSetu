@@ -31,8 +31,8 @@ export const PortfolioGuideTab: React.FC = () => {
       <div className="p-6 sm:p-8 rounded-3xl bg-aurora-bg-elevated border border-aurora-border shadow-sm space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FA4616]/10 border border-[#FA4616]/20 text-[#FA4616] text-xs font-bold">
-              <FolderGit2 className="w-3.5 h-3.5 text-[#FA4616]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-[#FF4D24] text-xs font-bold">
+              <FolderGit2 className="w-3.5 h-3.5 text-[#FF4D24]" />
               <span>GitHub & Portfolio Engineering Blueprint</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-aurora-text-primary tracking-tight">
@@ -51,7 +51,7 @@ export const PortfolioGuideTab: React.FC = () => {
             <select
               value={selectedTrack}
               onChange={e => setSelectedTrack(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FA4616]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FF4D24]"
             >
               {careerTracksList.map(t => (
                 <option key={t.slug} value={t.slug}>
@@ -68,7 +68,7 @@ export const PortfolioGuideTab: React.FC = () => {
         {/* Recommended Project Types */}
         <div className="p-6 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
           <h3 className="text-base font-bold font-display text-aurora-text-primary flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#FA4616]" />
+            <Sparkles className="w-4 h-4 text-[#FF4D24]" />
             High-Impact Project Archetypes for {guide.trackTitle}
           </h3>
           <p className="text-xs text-aurora-text-secondary leading-relaxed">
@@ -80,7 +80,7 @@ export const PortfolioGuideTab: React.FC = () => {
                 key={idx}
                 className="p-3.5 rounded-xl bg-aurora-bg-surface border border-aurora-border flex items-start gap-3"
               >
-                <div className="w-6 h-6 rounded-lg bg-[#FA4616]/10 border border-[#FA4616]/20 text-[#FA4616] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-lg bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-[#FF4D24] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                   {idx + 1}
                 </div>
                 <span className="text-xs sm:text-sm font-medium text-aurora-text-primary leading-snug">
@@ -119,7 +119,7 @@ export const PortfolioGuideTab: React.FC = () => {
             <ul className="space-y-2 text-xs text-aurora-text-secondary">
               {guide.codeQualityChecklist.map((item, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#FA4616] shrink-0 mt-0.5" />
+                  <Check className="w-3.5 h-3.5 text-[#FF4D24] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -133,7 +133,7 @@ export const PortfolioGuideTab: React.FC = () => {
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <h3 className="text-lg font-bold font-display text-aurora-text-primary flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-[#FA4616]" />
+              <Terminal className="w-4 h-4 text-[#FF4D24]" />
               Standard Production README Blueprint ({guide.trackTitle})
             </h3>
             <p className="text-xs text-aurora-text-secondary mt-1">
@@ -143,7 +143,7 @@ export const PortfolioGuideTab: React.FC = () => {
 
           <button
             onClick={handleCopyReadme}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold transition-all shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold transition-all shadow-sm"
           >
             {copiedReadme ? <Check className="w-4 h-4 text-white" /> : <Copy className="w-4 h-4 text-white" />}
             {copiedReadme ? 'Copied to Clipboard!' : 'Copy README Template'}

@@ -46,7 +46,7 @@ const AdminPortalModal = React.lazy(() => import('./components/admin/AdminPortal
 
 const ViewLoadingFallback = () => (
   <div className="min-h-[50vh] flex flex-col items-center justify-center gap-3">
-    <div className="w-6 h-6 border-2 border-[#FA4616] border-t-transparent rounded-full animate-spin" />
+    <div className="w-6 h-6 border-2 border-[#FF4D24] border-t-transparent rounded-full animate-spin" />
     <span className="text-xs text-aurora-text-secondary font-mono">Loading module...</span>
   </div>
 );

@@ -441,20 +441,20 @@ export const ProfileView: React.FC = () => {
         <img
           src={profile.avatar}
           alt={profile.fullName}
-          className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-cover border-2 border-[#FA4616] shadow-xl"
+          className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-cover border-2 border-[#FF4D24] shadow-xl"
         />
       );
     }
     const preset = DEFAULT_AVATARS.find(a => a.id === profile.avatar);
     if (preset) {
       return (
-        <div className={`w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-tr ${preset.bg} text-white font-extrabold text-3xl sm:text-4xl flex items-center justify-center shadow-xl shadow-[#FA4616]/20 border-2 border-white/20`}>
+        <div className={`w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-tr ${preset.bg} text-white font-extrabold text-3xl sm:text-4xl flex items-center justify-center shadow-xl shadow-[#FF4D24]/20 border-2 border-white/20`}>
           <span>{preset.emoji}</span>
         </div>
       );
     }
     return (
-      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-tr from-[#FA4616] to-amber-500 text-white font-extrabold text-3xl sm:text-4xl flex items-center justify-center shadow-xl shadow-[#FA4616]/20 border-2 border-white/20">
+      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-tr from-[#FF4D24] to-amber-500 text-white font-extrabold text-3xl sm:text-4xl flex items-center justify-center shadow-xl shadow-[#FF4D24]/20 border-2 border-white/20">
         {profile.fullName ? profile.fullName.charAt(0).toUpperCase() : 'U'}
       </div>
     );
@@ -495,7 +495,7 @@ export const ProfileView: React.FC = () => {
 
           <button
             onClick={() => setIsEditingProfile(!isEditingProfile)}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold shadow-md transition-all"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold shadow-md transition-all"
           >
             <Edit3 className="w-3.5 h-3.5" />
             <span>{isEditingProfile ? 'Cancel Edit' : 'Edit Profile'}</span>
@@ -506,7 +506,7 @@ export const ProfileView: React.FC = () => {
       {/* ========================================================= */}
       {/* 2. HERO PROFILE CARD                                      */}
       {/* ========================================================= */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-orange-600/15 via-[#FA4616]/10 to-indigo-600/10 border border-aurora-border shadow-xl relative overflow-hidden">
+      <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-orange-600/15 via-[#FF4D24]/10 to-indigo-600/10 border border-aurora-border shadow-xl relative overflow-hidden">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6">
             {/* Profile Avatar with Quick Picker Trigger */}
@@ -558,7 +558,7 @@ export const ProfileView: React.FC = () => {
                 ) : (
                   <button
                     onClick={() => setIsEditingProfile(true)}
-                    className="px-2.5 py-1 rounded-xl bg-aurora-bg-surface/80 hover:bg-[#FA4616]/10 border border-dashed border-[#FA4616]/40 font-semibold text-[#FA4616] text-[11px] transition-colors"
+                    className="px-2.5 py-1 rounded-xl bg-aurora-bg-surface/80 hover:bg-[#FF4D24]/10 border border-dashed border-[#FF4D24]/40 font-semibold text-[#FF4D24] text-[11px] transition-colors"
                   >
                     + Add Academic Details
                   </button>
@@ -577,7 +577,7 @@ export const ProfileView: React.FC = () => {
             <span className="text-[10px] uppercase font-bold tracking-wider text-aurora-text-secondary block">
               Placement Target
             </span>
-            <div className="font-extrabold text-sm text-[#FA4616]">
+            <div className="font-extrabold text-sm text-[#FF4D24]">
               {profile.careerGoal || 'Career Goal Not Set'}
             </div>
             <div className="text-[11px] text-aurora-text-secondary">
@@ -612,8 +612,8 @@ export const ProfileView: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-orange-500/10 border border-[#FA4616]/20 flex items-center gap-3">
-            <Target className="w-5 h-5 text-[#FA4616] shrink-0" />
+          <div className="p-3.5 rounded-2xl bg-orange-500/10 border border-[#FF4D24]/20 flex items-center gap-3">
+            <Target className="w-5 h-5 text-[#FF4D24] shrink-0" />
             <div>
               <div className="font-extrabold text-base text-aurora-text-primary">{placementReadinessScore}%</div>
               <div className="text-[10px] text-orange-800 dark:text-orange-300 font-semibold">Placement Ready</div>
@@ -642,7 +642,7 @@ export const ProfileView: React.FC = () => {
               onClick={() => setActiveTabState(tab.id as ProfileTab)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                 isActive
-                  ? 'bg-[#FA4616] text-white shadow-md'
+                  ? 'bg-[#FF4D24] text-white shadow-md'
                   : 'text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-surface'
               }`}
             >
@@ -664,10 +664,10 @@ export const ProfileView: React.FC = () => {
           <div className="space-y-6">
             {/* EDIT PROFILE FORM (Toggleable) */}
             {isEditingProfile && (
-              <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-[#FA4616]/40 space-y-4 shadow-xl">
+              <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-[#FF4D24]/40 space-y-4 shadow-xl">
                 <div className="flex items-center justify-between">
                   <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                    <Edit3 className="w-4 h-4 text-[#FA4616]" />
+                    <Edit3 className="w-4 h-4 text-[#FF4D24]" />
                     <span>Edit Student Profile Details</span>
                   </h2>
                   <div className="flex items-center gap-2">
@@ -679,7 +679,7 @@ export const ProfileView: React.FC = () => {
                     </button>
                     <button
                       onClick={handleSaveProfile}
-                      className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white font-bold text-xs shadow-sm transition-all"
+                      className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white font-bold text-xs shadow-sm transition-all"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>Save Changes</span>
@@ -694,7 +694,7 @@ export const ProfileView: React.FC = () => {
                       type="text"
                       value={editForm.fullName}
                       onChange={e => setEditForm({ ...editForm, fullName: e.target.value })}
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
 
@@ -704,7 +704,7 @@ export const ProfileView: React.FC = () => {
                       type="text"
                       value={editForm.collegeName}
                       onChange={e => setEditForm({ ...editForm, collegeName: e.target.value })}
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
 
@@ -715,7 +715,7 @@ export const ProfileView: React.FC = () => {
                       placeholder="e.g. B.Tech / B.E. / BCA / MCA"
                       value={editForm.degree}
                       onChange={e => setEditForm({ ...editForm, degree: e.target.value })}
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
 
@@ -726,7 +726,7 @@ export const ProfileView: React.FC = () => {
                       placeholder="e.g. Computer Science and Engineering"
                       value={editForm.branch}
                       onChange={e => setEditForm({ ...editForm, branch: e.target.value })}
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
 
@@ -737,7 +737,7 @@ export const ProfileView: React.FC = () => {
                       placeholder="e.g. 7th Semester"
                       value={editForm.semester}
                       onChange={e => setEditForm({ ...editForm, semester: e.target.value })}
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
 
@@ -748,7 +748,7 @@ export const ProfileView: React.FC = () => {
                       placeholder="e.g. 2026"
                       value={editForm.graduationYear}
                       onChange={e => setEditForm({ ...editForm, graduationYear: e.target.value })}
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
 
@@ -759,7 +759,7 @@ export const ProfileView: React.FC = () => {
                       placeholder="https://linkedin.com/in/username"
                       value={editForm.linkedinUrl}
                       onChange={e => setEditForm({ ...editForm, linkedinUrl: e.target.value })}
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
 
@@ -770,7 +770,7 @@ export const ProfileView: React.FC = () => {
                       placeholder="https://github.com/username"
                       value={editForm.githubUrl}
                       onChange={e => setEditForm({ ...editForm, githubUrl: e.target.value })}
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
 
@@ -780,7 +780,7 @@ export const ProfileView: React.FC = () => {
                       rows={2}
                       value={editForm.bio}
                       onChange={e => setEditForm({ ...editForm, bio: e.target.value })}
-                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                      className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                     />
                   </div>
                 </div>
@@ -791,7 +791,7 @@ export const ProfileView: React.FC = () => {
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                  <Target className="w-4 h-4 text-[#FA4616]" />
+                  <Target className="w-4 h-4 text-[#FF4D24]" />
                   <span>Career Goal & Target Placement Strategy</span>
                 </h2>
                 <span className="text-[11px] text-aurora-text-secondary font-medium">Controls personalized AI recommendations</span>
@@ -810,7 +810,7 @@ export const ProfileView: React.FC = () => {
                       setEditForm(upd);
                       showToast(`Target role set to ${val}`, 'info');
                     }}
-                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                   >
                     {CAREER_GOAL_OPTIONS.map(role => (
                       <option key={role} value={role}>{role}</option>
@@ -830,7 +830,7 @@ export const ProfileView: React.FC = () => {
                       setEditForm(upd);
                       showToast(`Target company tier updated`, 'info');
                     }}
-                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                   >
                     {COMPANY_TIER_OPTIONS.map(tier => (
                       <option key={tier} value={tier}>{tier}</option>
@@ -850,7 +850,7 @@ export const ProfileView: React.FC = () => {
                       setEditForm(upd);
                       showToast(`Target package preference saved`, 'info');
                     }}
-                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FA4616]"
+                    className="w-full p-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs text-aurora-text-primary outline-none focus:border-[#FF4D24]"
                   >
                     {CTC_PACKAGE_OPTIONS.map(pkg => (
                       <option key={pkg} value={pkg}>{pkg}</option>
@@ -861,9 +861,9 @@ export const ProfileView: React.FC = () => {
 
               <div className="p-3.5 rounded-2xl bg-aurora-bg-surface border border-aurora-border flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#FA4616]" />
+                  <Sparkles className="w-4 h-4 text-[#FF4D24]" />
                   <span className="font-semibold text-aurora-text-primary">
-                    Placement Strategy: Preparing for <strong className="text-[#FA4616]">{profile.careerGoal}</strong> at <strong>{profile.targetCompanyTier.split('(')[0]}</strong>
+                    Placement Strategy: Preparing for <strong className="text-[#FF4D24]">{profile.careerGoal}</strong> at <strong>{profile.targetCompanyTier.split('(')[0]}</strong>
                   </span>
                 </div>
                 <span className="text-[11px] text-aurora-text-secondary hidden sm:inline">Target CTC: {profile.targetPackage}</span>
@@ -874,7 +874,7 @@ export const ProfileView: React.FC = () => {
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-[#FA4616]" />
+                  <FileText className="w-4 h-4 text-[#FF4D24]" />
                   <span>Resume Upload & ATS Compatibility</span>
                 </h2>
                 <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
@@ -892,7 +892,7 @@ export const ProfileView: React.FC = () => {
 
               <div className="p-4 rounded-2xl bg-aurora-bg-surface border border-aurora-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#FA4616]/10 border border-[#FA4616]/20 flex items-center justify-center text-[#FA4616]">
+                  <div className="w-12 h-12 rounded-2xl bg-[#FF4D24]/10 border border-[#FF4D24]/20 flex items-center justify-center text-[#FF4D24]">
                     <FileText className="w-6 h-6" />
                   </div>
                   <div>
@@ -908,13 +908,13 @@ export const ProfileView: React.FC = () => {
                     onClick={() => resumeFileInputRef.current?.click()}
                     className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-aurora-bg-elevated hover:bg-aurora-bg-elevated/80 border border-aurora-border text-xs font-bold text-aurora-text-primary transition-all shadow-sm"
                   >
-                    <Upload className="w-3.5 h-3.5 text-[#FA4616]" />
+                    <Upload className="w-3.5 h-3.5 text-[#FF4D24]" />
                     <span>{profile.uploadedResumeName ? 'Replace Resume' : 'Upload Resume'}</span>
                   </button>
 
                   <button
                     onClick={() => setActiveTab('resume')}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold shadow-md transition-all"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold shadow-md transition-all"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Open ATS Resume Studio</span>
@@ -924,9 +924,9 @@ export const ProfileView: React.FC = () => {
             </div>
 
             {/* Personalized AI Recommendations */}
-            <div className="p-6 rounded-3xl bg-gradient-to-br from-indigo-950/20 via-aurora-bg-elevated to-[#FA4616]/10 border border-aurora-border space-y-3.5 shadow-sm">
+            <div className="p-6 rounded-3xl bg-gradient-to-br from-indigo-950/20 via-aurora-bg-elevated to-[#FF4D24]/10 border border-aurora-border space-y-3.5 shadow-sm">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#FA4616]" />
+                <Sparkles className="w-4 h-4 text-[#FF4D24]" />
                 <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary">Personalized AI Placement Guidance</h2>
               </div>
               <div className="space-y-2.5 text-xs">
@@ -954,7 +954,7 @@ export const ProfileView: React.FC = () => {
             {/* Professional Links (LinkedIn, GitHub, Portfolio) */}
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                <ExternalLink className="w-4 h-4 text-[#FA4616]" />
+                <ExternalLink className="w-4 h-4 text-[#FF4D24]" />
                 <span>Verified Social & Engineering Portfolios</span>
               </h2>
 
@@ -976,13 +976,13 @@ export const ProfileView: React.FC = () => {
                   href={profile.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-3.5 rounded-2xl bg-aurora-bg-surface border border-aurora-border hover:border-[#FA4616]/50 flex items-center justify-between group transition-all"
+                  className="p-3.5 rounded-2xl bg-aurora-bg-surface border border-aurora-border hover:border-[#FF4D24]/50 flex items-center justify-between group transition-all"
                 >
                   <div className="flex items-center gap-2.5">
                     <GithubIcon className="w-4 h-4 text-aurora-text-primary" />
                     <span className="font-bold text-xs text-aurora-text-primary">GitHub Profile</span>
                   </div>
-                  <ExternalLink className="w-3.5 h-3.5 text-aurora-text-secondary group-hover:text-[#FA4616] transition-colors" />
+                  <ExternalLink className="w-3.5 h-3.5 text-aurora-text-secondary group-hover:text-[#FF4D24] transition-colors" />
                 </a>
 
                 <a
@@ -1012,19 +1012,19 @@ export const ProfileView: React.FC = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-[#FA4616]" />
+                    <TrendingUp className="w-4 h-4 text-[#FF4D24]" />
                     <span>30-Day Placement Curriculum Progress</span>
                   </h2>
                   <p className="text-[11px] text-aurora-text-secondary mt-0.5">
                     {daysCompletedCount} of {totalRoadmapDays} curriculum days completed ({safeCompletedTopics} syllabus topics mastered)
                   </p>
                 </div>
-                <span className="text-base font-extrabold text-[#FA4616]">{curriculumProgressPercent}%</span>
+                <span className="text-base font-extrabold text-[#FF4D24]">{curriculumProgressPercent}%</span>
               </div>
 
               <div className="w-full bg-aurora-bg-surface rounded-full h-3 overflow-hidden border border-aurora-border">
                 <div
-                  className="h-full bg-gradient-to-r from-[#FA4616] via-amber-500 to-emerald-500 transition-all duration-500"
+                  className="h-full bg-gradient-to-r from-[#FF4D24] via-amber-500 to-emerald-500 transition-all duration-500"
                   style={{ width: `${curriculumProgressPercent}%` }}
                 />
               </div>
@@ -1034,7 +1034,7 @@ export const ProfileView: React.FC = () => {
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                  <BarChart2 className="w-4 h-4 text-[#FA4616]" />
+                  <BarChart2 className="w-4 h-4 text-[#FF4D24]" />
                   <span>Weekly Study Activity & Focus Distribution</span>
                 </h2>
                 <span className="text-[11px] text-aurora-text-secondary">Last 7 Days (Minutes studied)</span>
@@ -1043,11 +1043,11 @@ export const ProfileView: React.FC = () => {
               <div className="h-44 pt-6 flex items-end justify-between gap-3 border-b border-aurora-border px-3">
                 {weeklyActivity.map(item => (
                   <div key={item.day} className="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
-                    <span className="text-[10px] font-bold text-aurora-text-secondary group-hover:text-[#FA4616] transition-colors">
+                    <span className="text-[10px] font-bold text-aurora-text-secondary group-hover:text-[#FF4D24] transition-colors">
                       {item.minutes}m
                     </span>
                     <div
-                      className="w-full max-w-[32px] rounded-t-xl bg-gradient-to-t from-[#FA4616]/40 to-[#FA4616] group-hover:from-[#FA4616]/70 group-hover:to-[#FA4616] transition-all"
+                      className="w-full max-w-[32px] rounded-t-xl bg-gradient-to-t from-[#FF4D24]/40 to-[#FF4D24] group-hover:from-[#FF4D24]/70 group-hover:to-[#FF4D24] transition-all"
                       style={{ height: `${item.heightPercent}%` }}
                     />
                     <span className="text-[11px] font-bold text-aurora-text-secondary mt-1">{item.day}</span>
@@ -1067,7 +1067,7 @@ export const ProfileView: React.FC = () => {
                   </span>
                   <button
                     onClick={() => setActiveTab('coding')}
-                    className="text-[11px] font-bold text-[#FA4616] hover:underline"
+                    className="text-[11px] font-bold text-[#FF4D24] hover:underline"
                   >
                     Open Arena →
                   </button>
@@ -1115,7 +1115,7 @@ export const ProfileView: React.FC = () => {
             {/* Skills & Assessment Radar Scores */}
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                <Zap className="w-4 h-4 text-[#FA4616]" />
+                <Zap className="w-4 h-4 text-[#FF4D24]" />
                 <span>Technical Competencies & Skill Mastery Index</span>
               </h2>
 
@@ -1128,12 +1128,12 @@ export const ProfileView: React.FC = () => {
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-aurora-bg-surface border border-aurora-border text-aurora-text-secondary">
                           {skill.level}
                         </span>
-                        <span className="font-extrabold text-[#FA4616]">{skill.score}%</span>
+                        <span className="font-extrabold text-[#FF4D24]">{skill.score}%</span>
                       </div>
                     </div>
                     <div className="w-full bg-aurora-bg-surface rounded-full h-2.5 overflow-hidden border border-aurora-border">
                       <div
-                        className="h-full bg-[#FA4616] rounded-full transition-all duration-300"
+                        className="h-full bg-[#FF4D24] rounded-full transition-all duration-300"
                         style={{ width: `${skill.score}%` }}
                       />
                     </div>
@@ -1164,7 +1164,7 @@ export const ProfileView: React.FC = () => {
                       </div>
                       <button
                         onClick={() => navigateToDay(item.dayNumber)}
-                        className="px-3 py-1.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-[11px] font-bold shrink-0 transition-all shadow-sm"
+                        className="px-3 py-1.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-[11px] font-bold shrink-0 transition-all shadow-sm"
                       >
                         Practice Now
                       </button>
@@ -1191,7 +1191,7 @@ export const ProfileView: React.FC = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                    <Trophy className="w-4 h-4 text-[#FA4616]" />
+                    <Trophy className="w-4 h-4 text-[#FF4D24]" />
                     <span>Mock Interview History & Performance Logs</span>
                   </h2>
                   <p className="text-[11px] text-aurora-text-secondary mt-0.5">
@@ -1200,7 +1200,7 @@ export const ProfileView: React.FC = () => {
                 </div>
                 <button
                   onClick={() => setActiveTab('communication')}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white font-bold text-xs shadow-md transition-all"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white font-bold text-xs shadow-md transition-all"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Start Mock Round</span>
@@ -1235,7 +1235,7 @@ export const ProfileView: React.FC = () => {
                   ))
                 ) : (
                   <div className="p-8 rounded-2xl bg-aurora-bg-surface border border-aurora-border text-center space-y-3">
-                    <div className="w-12 h-12 rounded-2xl bg-[#FA4616]/10 text-[#FA4616] flex items-center justify-center mx-auto">
+                    <div className="w-12 h-12 rounded-2xl bg-[#FF4D24]/10 text-[#FF4D24] flex items-center justify-center mx-auto">
                       <Trophy className="w-6 h-6" />
                     </div>
                     <div className="font-bold text-sm text-aurora-text-primary">No Mock Interviews Completed Yet</div>
@@ -1244,7 +1244,7 @@ export const ProfileView: React.FC = () => {
                     </p>
                     <button
                       onClick={() => setActiveTab('communication')}
-                      className="px-4 py-2 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold transition-all shadow-md inline-flex items-center gap-2"
+                      className="px-4 py-2 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold transition-all shadow-md inline-flex items-center gap-2"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Start Interview Round</span>
@@ -1258,10 +1258,10 @@ export const ProfileView: React.FC = () => {
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                  <Award className="w-4 h-4 text-[#FA4616]" />
+                  <Award className="w-4 h-4 text-[#FF4D24]" />
                   <span>Earned Badges & Milestone Achievements</span>
                 </h2>
-                <span className="text-xs font-bold text-[#FA4616]">
+                <span className="text-xs font-bold text-[#FF4D24]">
                   {badgesList.filter(b => b.unlocked).length} of {badgesList.length} Unlocked
                 </span>
               </div>
@@ -1274,12 +1274,12 @@ export const ProfileView: React.FC = () => {
                       key={badge.id}
                       className={`p-4 rounded-2xl border text-center flex flex-col items-center justify-between transition-all ${
                         badge.unlocked
-                          ? 'bg-aurora-bg-surface border-[#FA4616]/40 shadow-sm'
+                          ? 'bg-aurora-bg-surface border-[#FF4D24]/40 shadow-sm'
                           : 'bg-aurora-bg-surface/40 border-aurora-border opacity-60'
                       }`}
                     >
                       <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-2 mx-auto shadow-sm">
-                        <Icon className={`w-6 h-6 ${badge.unlocked ? 'text-[#FA4616]' : 'text-aurora-text-secondary'}`} />
+                        <Icon className={`w-6 h-6 ${badge.unlocked ? 'text-[#FF4D24]' : 'text-aurora-text-secondary'}`} />
                       </div>
                       <div>
                         <div className="font-bold text-xs text-aurora-text-primary line-clamp-1">{badge.title}</div>
@@ -1306,7 +1306,7 @@ export const ProfileView: React.FC = () => {
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4 text-[#FA4616]" />
+                  <GraduationCap className="w-4 h-4 text-[#FF4D24]" />
                   <span>Verified Placement Certificates ({(profile.certificates || []).length})</span>
                 </h2>
                 <span className="text-[10px] text-aurora-text-secondary">Cryptographically verified IDs</span>
@@ -1327,7 +1327,7 @@ export const ProfileView: React.FC = () => {
                         onClick={() => setActiveCertificate(cert)}
                         className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-aurora-bg-elevated hover:bg-aurora-bg-elevated/80 border border-aurora-border text-xs font-bold text-aurora-text-primary transition-all shadow-sm"
                       >
-                        <Eye className="w-3.5 h-3.5 text-[#FA4616]" />
+                        <Eye className="w-3.5 h-3.5 text-[#FF4D24]" />
                         <span>View Credential</span>
                       </button>
                     </div>
@@ -1343,7 +1343,7 @@ export const ProfileView: React.FC = () => {
                     </p>
                     <button
                       onClick={() => setActiveTab('roadmap')}
-                      className="px-4 py-2 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold transition-all shadow-md inline-flex items-center gap-2"
+                      className="px-4 py-2 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold transition-all shadow-md inline-flex items-center gap-2"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>Continue Roadmap</span>
@@ -1379,7 +1379,7 @@ export const ProfileView: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setActiveTab('jobs')}
-                    className="px-3.5 py-2 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"
+                    className="px-3.5 py-2 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Browse Hiring Drives</span>
@@ -1439,7 +1439,7 @@ export const ProfileView: React.FC = () => {
                 </div>
                 <button
                   onClick={() => setActiveTab('jobs')}
-                  className="px-5 py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition-colors"
+                  className="px-5 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition-colors"
                 >
                   <Briefcase className="w-4 h-4" />
                   <span>Explore Verified Opportunities</span>
@@ -1490,7 +1490,7 @@ export const ProfileView: React.FC = () => {
                           {app.title}
                         </h3>
 
-                        <div className="text-xs font-semibold text-[#FA4616] flex items-center gap-1.5">
+                        <div className="text-xs font-semibold text-[#FF4D24] flex items-center gap-1.5">
                           <Building2 className="w-3.5 h-3.5" />
                           <span>{app.company}</span>
                         </div>
@@ -1513,7 +1513,7 @@ export const ProfileView: React.FC = () => {
                             });
                             showToast(`Updated status to ${e.target.value}`);
                           }}
-                          className="text-xs px-2.5 py-1.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-aurora-text-primary focus:outline-none focus:border-[#FA4616]"
+                          className="text-xs px-2.5 py-1.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-aurora-text-primary focus:outline-none focus:border-[#FF4D24]"
                         >
                           <option value="Wishlist">Wishlist</option>
                           <option value="Applied">Applied</option>
@@ -1566,7 +1566,7 @@ export const ProfileView: React.FC = () => {
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-[#FA4616]" />
+                  <Terminal className="w-4 h-4 text-[#FF4D24]" />
                   <span>Bookmarked Coding Problems ({savedCodingProblems.length})</span>
                 </h2>
                 <span className="text-[10px] text-aurora-text-secondary">Pinned from Coding Arena</span>
@@ -1590,7 +1590,7 @@ export const ProfileView: React.FC = () => {
                       </div>
                       <button
                         onClick={() => navigateToCodingProblem(q.id)}
-                        className="px-3.5 py-1.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white font-bold text-xs transition-all shadow-sm"
+                        className="px-3.5 py-1.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white font-bold text-xs transition-all shadow-sm"
                       >
                         Solve Now
                       </button>
@@ -1608,7 +1608,7 @@ export const ProfileView: React.FC = () => {
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-[#FA4616]" />
+                  <BookOpen className="w-4 h-4 text-[#FF4D24]" />
                   <span>Bookmarked Curriculum Lessons ({safeBookmarkedConcepts.length})</span>
                 </h2>
                 <span className="text-[10px] text-aurora-text-secondary">Saved from Workspace</span>
@@ -1626,7 +1626,7 @@ export const ProfileView: React.FC = () => {
                       </div>
                       <button
                         onClick={() => navigateToDay(b.dayNumber, b.topicId)}
-                        className="px-3.5 py-1.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white font-bold text-xs transition-all shadow-sm"
+                        className="px-3.5 py-1.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white font-bold text-xs transition-all shadow-sm"
                       >
                         Jump to Lesson
                       </button>
@@ -1644,7 +1644,7 @@ export const ProfileView: React.FC = () => {
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                  <Star className="w-4 h-4 text-[#FA4616]" />
+                  <Star className="w-4 h-4 text-[#FF4D24]" />
                   <span>Saved High-Yield Interview Questions ({(profile.savedInterviewQuestions || []).length})</span>
                 </h2>
                 <span className="text-[10px] text-aurora-text-secondary">Quick revision flashcards</span>
@@ -1677,7 +1677,7 @@ export const ProfileView: React.FC = () => {
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                  <Bookmark className="w-4 h-4 text-[#FA4616]" />
+                  <Bookmark className="w-4 h-4 text-[#FF4D24]" />
                   <span>Personal Workspace Notes ({Object.keys(safeNotes).length})</span>
                 </h2>
                 <span className="text-[10px] text-aurora-text-secondary">Synced across sessions</span>
@@ -1714,7 +1714,7 @@ export const ProfileView: React.FC = () => {
             {/* Notification Settings */}
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                <Bell className="w-4 h-4 text-[#FA4616]" />
+                <Bell className="w-4 h-4 text-[#FF4D24]" />
                 <span>Notification & Reminder Preferences</span>
               </h2>
 
@@ -1736,7 +1736,7 @@ export const ProfileView: React.FC = () => {
                       <button
                         onClick={() => handleNotificationToggle(k)}
                         className={`w-11 h-6 rounded-full transition-colors relative flex items-center px-1 ${
-                          isChecked ? 'bg-[#FA4616]' : 'bg-aurora-bg-elevated border border-aurora-border'
+                          isChecked ? 'bg-[#FF4D24]' : 'bg-aurora-bg-elevated border border-aurora-border'
                         }`}
                       >
                         <div className={`w-4 h-4 rounded-full bg-white transition-transform ${
@@ -1752,7 +1752,7 @@ export const ProfileView: React.FC = () => {
             {/* Theme Preferences */}
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                <Moon className="w-4 h-4 text-[#FA4616]" />
+                <Moon className="w-4 h-4 text-[#FF4D24]" />
                 <span>Theme & Visual Styling</span>
               </h2>
 
@@ -1763,7 +1763,7 @@ export const ProfileView: React.FC = () => {
                   }}
                   className={`p-4 rounded-2xl border flex items-center gap-3.5 transition-all ${
                     theme === 'dark'
-                      ? 'border-[#FA4616] bg-[#FA4616]/10 text-aurora-text-primary font-bold shadow-sm'
+                      ? 'border-[#FF4D24] bg-[#FF4D24]/10 text-aurora-text-primary font-bold shadow-sm'
                       : 'border-aurora-border bg-aurora-bg-surface text-aurora-text-secondary hover:text-aurora-text-primary'
                   }`}
                 >
@@ -1780,7 +1780,7 @@ export const ProfileView: React.FC = () => {
                   }}
                   className={`p-4 rounded-2xl border flex items-center gap-3.5 transition-all ${
                     theme === 'light'
-                      ? 'border-[#FA4616] bg-[#FA4616]/10 text-aurora-text-primary font-bold shadow-sm'
+                      ? 'border-[#FF4D24] bg-[#FF4D24]/10 text-aurora-text-primary font-bold shadow-sm'
                       : 'border-aurora-border bg-aurora-bg-surface text-aurora-text-secondary hover:text-aurora-text-primary'
                   }`}
                 >
@@ -1796,7 +1796,7 @@ export const ProfileView: React.FC = () => {
             {/* Privacy Settings */}
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                <Shield className="w-4 h-4 text-[#FA4616]" />
+                <Shield className="w-4 h-4 text-[#FF4D24]" />
                 <span>Privacy & Peer Visibility</span>
               </h2>
 
@@ -1818,7 +1818,7 @@ export const ProfileView: React.FC = () => {
                       <button
                         onClick={() => handlePrivacyToggle(k)}
                         className={`w-11 h-6 rounded-full transition-colors relative flex items-center px-1 ${
-                          isChecked ? 'bg-[#FA4616]' : 'bg-aurora-bg-elevated border border-aurora-border'
+                          isChecked ? 'bg-[#FF4D24]' : 'bg-aurora-bg-elevated border border-aurora-border'
                         }`}
                       >
                         <div className={`w-4 h-4 rounded-full bg-white transition-transform ${
@@ -1835,7 +1835,7 @@ export const ProfileView: React.FC = () => {
             <div className="p-6 rounded-3xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
               <div className="flex items-center justify-between">
                 <h2 className="font-extrabold text-sm sm:text-base text-aurora-text-primary flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-[#FA4616]" />
+                  <Shield className="w-4 h-4 text-[#FF4D24]" />
                   <span>Account Security & Database ID</span>
                 </h2>
                 <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
@@ -1848,7 +1848,7 @@ export const ProfileView: React.FC = () => {
                   <span className="text-aurora-text-secondary font-semibold">Unique Database User ID</span>
                   <button
                     onClick={handleCopyId}
-                    className="flex items-center gap-1 text-[#FA4616] hover:underline font-mono text-[11px]"
+                    className="flex items-center gap-1 text-[#FF4D24] hover:underline font-mono text-[11px]"
                   >
                     {copiedId ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedId ? 'Copied' : 'Copy ID'}</span>
@@ -1930,7 +1930,7 @@ export const ProfileView: React.FC = () => {
                   key={av.id}
                   onClick={() => handleSelectAvatarPreset(av.id)}
                   className={`p-3 rounded-2xl bg-gradient-to-tr ${av.bg} flex flex-col items-center justify-center text-2xl shadow-sm hover:scale-105 transition-all ${
-                    profile.avatar === av.id ? 'ring-2 ring-[#FA4616] scale-105' : ''
+                    profile.avatar === av.id ? 'ring-2 ring-[#FF4D24] scale-105' : ''
                   }`}
                 >
                   <span>{av.emoji}</span>
@@ -1951,7 +1951,7 @@ export const ProfileView: React.FC = () => {
                 onClick={() => avatarFileInputRef.current?.click()}
                 className="w-full py-2.5 rounded-xl bg-aurora-bg-surface hover:bg-aurora-bg-surface/80 border border-aurora-border text-xs font-bold text-aurora-text-primary flex items-center justify-center gap-2 transition-all"
               >
-                <Upload className="w-3.5 h-3.5 text-[#FA4616]" />
+                <Upload className="w-3.5 h-3.5 text-[#FF4D24]" />
                 <span>Upload Custom Image</span>
               </button>
             </div>
@@ -1976,12 +1976,12 @@ export const ProfileView: React.FC = () => {
             </div>
 
             <div className="text-center space-y-3 py-4">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-[#FA4616]">Certificate of Technical Mastery</span>
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#FF4D24]">Certificate of Technical Mastery</span>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                 {profile.fullName}
               </h2>
               <p className="text-xs text-slate-600 max-w-lg mx-auto leading-relaxed">
-                has successfully demonstrated industry-grade proficiency in <strong className="text-slate-900">{activeCertificate.module}</strong> with a final assessment grade of <strong className="text-[#FA4616]">{activeCertificate.score}%</strong>.
+                has successfully demonstrated industry-grade proficiency in <strong className="text-slate-900">{activeCertificate.module}</strong> with a final assessment grade of <strong className="text-[#FF4D24]">{activeCertificate.score}%</strong>.
               </p>
             </div>
 

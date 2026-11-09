@@ -191,13 +191,13 @@ export const CareersView: React.FC = () => {
       {/* 1. HERO & EXPLORER HEADER BANNER */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-aurora-bg-elevated via-aurora-bg-surface to-aurora-bg-secondary border border-aurora-border p-6 sm:p-10 shadow-sm">
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FA4616]/10 text-[#FA4616] text-xs font-bold border border-[#FA4616]/20">
-            <Sparkles className="w-3.5 h-3.5 text-[#FA4616]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF4D24]/10 text-[#FF4D24] text-xs font-bold border border-[#FF4D24]/20">
+            <Sparkles className="w-3.5 h-3.5 text-[#FF4D24]" />
             <span>18 Specialized Technology Career Tracks</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-aurora-text-primary tracking-tight leading-tight">
-            Explore Modern <span className="text-[#FA4616]">Tech Careers</span> & Roadmaps
+            Explore Modern <span className="text-[#FF4D24]">Tech Careers</span> & Roadmaps
           </h1>
 
           <p className="text-sm sm:text-base text-aurora-text-secondary leading-relaxed">
@@ -214,7 +214,7 @@ export const CareersView: React.FC = () => {
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search by career title, role, or skill (e.g. React, Python, Cloud, DevOps, Cyber)..."
-              className="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-aurora-bg-surface border border-aurora-border text-sm text-aurora-text-primary placeholder:text-aurora-text-muted focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 focus:border-[#FA4616] transition-all shadow-inner"
+              className="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-aurora-bg-surface border border-aurora-border text-sm text-aurora-text-primary placeholder:text-aurora-text-muted focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 focus:border-[#FF4D24] transition-all shadow-inner"
             />
             {searchQuery && (
               <button
@@ -235,7 +235,7 @@ export const CareersView: React.FC = () => {
             <div className="text-xs text-aurora-text-secondary">Curated Career Pathways</div>
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-extrabold font-display text-[#FA4616]">Beginner → Ready</div>
+            <div className="text-xl sm:text-2xl font-extrabold font-display text-[#FF4D24]">Beginner → Ready</div>
             <div className="text-xs text-aurora-text-secondary">Multi-Phase Sequences</div>
           </div>
           <div>
@@ -261,7 +261,7 @@ export const CareersView: React.FC = () => {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
                   isSelected
-                    ? 'bg-[#FA4616] text-white shadow-sm'
+                    ? 'bg-[#FF4D24] text-white shadow-sm'
                     : 'bg-aurora-bg-elevated hover:bg-aurora-bg-surface text-aurora-text-secondary hover:text-aurora-text-primary border border-aurora-border'
                 }`}
               >
@@ -294,7 +294,7 @@ export const CareersView: React.FC = () => {
           {selectedSkillFilter && (
             <button
               onClick={() => setSelectedSkillFilter(null)}
-              className="text-[11px] text-[#FA4616] hover:underline font-bold ml-1"
+              className="text-[11px] text-[#FF4D24] hover:underline font-bold ml-1"
             >
               Reset filter
             </button>
@@ -311,7 +311,7 @@ export const CareersView: React.FC = () => {
         {selectedCategory !== 'All' && (
           <button
             onClick={() => { setSelectedCategory('All'); setSelectedSkillFilter(null); setSearchQuery(''); }}
-            className="text-[#FA4616] hover:underline font-semibold"
+            className="text-[#FF4D24] hover:underline font-semibold"
           >
             Clear all filters
           </button>
@@ -330,7 +330,7 @@ export const CareersView: React.FC = () => {
           </p>
           <button
             onClick={() => { setSelectedCategory('All'); setSelectedSkillFilter(null); setSearchQuery(''); }}
-            className="px-4 py-2 rounded-xl bg-[#FA4616] text-white text-xs font-semibold shadow-sm"
+            className="px-4 py-2 rounded-xl bg-[#FF4D24] text-white text-xs font-semibold shadow-sm"
           >
             Reset All Filters
           </button>
@@ -380,7 +380,7 @@ export const CareersView: React.FC = () => {
                       <Icon className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-aurora-text-primary group-hover:text-[#FA4616] transition-colors leading-snug">
+                      <h3 className="text-base font-bold text-aurora-text-primary group-hover:text-[#FF4D24] transition-colors leading-snug">
                         {track.title}
                       </h3>
                       <div className="text-[11px] text-aurora-text-muted mt-0.5">
@@ -469,7 +469,7 @@ export const CareersView: React.FC = () => {
 
                     <button
                       onClick={() => navigateToTrackRoadmap(track.slug)}
-                      className="px-3.5 py-1.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"
+                      className="px-3.5 py-1.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"
                     >
                       <span>Roadmap</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -503,7 +503,7 @@ export const CareersView: React.FC = () => {
               <div className="p-6 sm:px-8 pb-4 border-b border-aurora-border flex items-start justify-between gap-4 bg-aurora-bg-surface">
                 <div className="space-y-1.5 pr-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#FA4616]/10 text-[#FA4616] border border-[#FA4616]/20">
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-[#FF4D24]/10 text-[#FF4D24] border border-[#FF4D24]/20">
                       {activeDetailTrack.category}
                     </span>
                     <span className="text-[11px] font-semibold text-aurora-text-muted">
@@ -541,7 +541,7 @@ export const CareersView: React.FC = () => {
                   </div>
                   <div>
                     <div className="text-[11px] text-aurora-text-muted">Mid-Career (3-5 Yrs)</div>
-                    <div className="text-sm font-bold text-[#FA4616] mt-0.5">
+                    <div className="text-sm font-bold text-[#FF4D24] mt-0.5">
                       {activeDetailTrack.averageSalary.mid}
                     </div>
                   </div>
@@ -736,7 +736,7 @@ export const CareersView: React.FC = () => {
                       navigateToTrackRoadmap(activeDetailTrack.slug);
                       setActiveDetailTrack(null);
                     }}
-                    className="px-5 py-2 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"
+                    className="px-5 py-2 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"
                   >
                     <span>Launch Learning Roadmap</span>
                     <ArrowRight className="w-3.5 h-3.5" />

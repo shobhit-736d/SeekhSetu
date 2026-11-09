@@ -186,13 +186,13 @@ export const ResourcesView: React.FC = () => {
       {/* 1. HERO HEADER */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-aurora-bg-elevated via-aurora-bg-surface to-aurora-bg-secondary border border-aurora-border p-6 sm:p-10 shadow-sm">
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FA4616]/10 text-[#FA4616] text-xs font-bold border border-[#FA4616]/20">
-            <BookOpen className="w-3.5 h-3.5 text-[#FA4616]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF4D24]/10 text-[#FF4D24] text-xs font-bold border border-[#FF4D24]/20">
+            <BookOpen className="w-3.5 h-3.5 text-[#FF4D24]" />
             <span>Curated Tech Learning Vault</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-aurora-text-primary tracking-tight leading-tight">
-            Curated <span className="text-[#FA4616]">Learning Resources</span> & Guides
+            Curated <span className="text-[#FF4D24]">Learning Resources</span> & Guides
           </h1>
 
           <p className="text-sm sm:text-base text-aurora-text-secondary leading-relaxed">
@@ -212,7 +212,7 @@ export const ResourcesView: React.FC = () => {
                 setCurrentPage(1);
               }}
               placeholder="Search by topic, keyword, author, or tech (e.g. React, Python, Docker, Algorithms)..."
-              className="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-aurora-bg-surface border border-aurora-border text-sm text-aurora-text-primary placeholder:text-aurora-text-muted focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 focus:border-[#FA4616] transition-all shadow-inner"
+              className="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-aurora-bg-surface border border-aurora-border text-sm text-aurora-text-primary placeholder:text-aurora-text-muted focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 focus:border-[#FF4D24] transition-all shadow-inner"
             />
             {searchQuery && (
               <button
@@ -238,7 +238,7 @@ export const ResourcesView: React.FC = () => {
             <div className="text-xs text-aurora-text-secondary">Official & Verified Entries</div>
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-extrabold font-display text-[#FA4616]">
+            <div className="text-xl sm:text-2xl font-extrabold font-display text-[#FF4D24]">
               18 Tracks
             </div>
             <div className="text-xs text-aurora-text-secondary">Complete Discipline Coverage</div>
@@ -263,14 +263,14 @@ export const ResourcesView: React.FC = () => {
         {/* Track Dropdown & Quick Track Filter */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-2xl bg-aurora-bg-surface border border-aurora-border">
           <div className="flex items-center gap-2">
-            <Compass className="w-4 h-4 text-[#FA4616]" />
+            <Compass className="w-4 h-4 text-[#FF4D24]" />
             <span className="text-xs font-bold uppercase tracking-wider text-aurora-text-secondary">
               Career Track:
             </span>
             <select
               value={selectedResourceTrackFilter}
               onChange={e => handleTrackChange(e.target.value)}
-              className="py-1.5 px-3 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs font-semibold text-aurora-text-primary focus:outline-none focus:ring-1 focus:ring-[#FA4616]"
+              className="py-1.5 px-3 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs font-semibold text-aurora-text-primary focus:outline-none focus:ring-1 focus:ring-[#FF4D24]"
             >
               <option value="all">★ All 18 Tech Career Tracks</option>
               {careerTracksList.map(track => (
@@ -292,7 +292,7 @@ export const ResourcesView: React.FC = () => {
                   onClick={() => handleTrackChange(slug)}
                   className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize whitespace-nowrap transition-colors ${
                     isSelected
-                      ? 'bg-[#FA4616] text-white shadow-sm'
+                      ? 'bg-[#FF4D24] text-white shadow-sm'
                       : 'bg-aurora-bg-elevated hover:bg-aurora-bg-secondary text-aurora-text-secondary'
                   }`}
                 >
@@ -318,7 +318,7 @@ export const ResourcesView: React.FC = () => {
                   }}
                   className={`px-3 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all ${
                     isSelected
-                      ? 'bg-[#FA4616] text-white shadow-sm'
+                      ? 'bg-[#FF4D24] text-white shadow-sm'
                       : 'bg-aurora-bg-surface hover:bg-aurora-bg-elevated text-aurora-text-secondary hover:text-aurora-text-primary border border-aurora-border'
                   }`}
                 >
@@ -376,7 +376,7 @@ export const ResourcesView: React.FC = () => {
         <div>
           Showing <span className="font-bold text-aurora-text-primary">{filteredResources.length}</span> verified resources
           {selectedResourceTrackFilter !== 'all' && (
-            <span> in <span className="text-[#FA4616] font-semibold">{getTrackTitle(selectedResourceTrackFilter)}</span></span>
+            <span> in <span className="text-[#FF4D24] font-semibold">{getTrackTitle(selectedResourceTrackFilter)}</span></span>
           )}
         </div>
 
@@ -390,7 +390,7 @@ export const ResourcesView: React.FC = () => {
               setSelectedResourceTrackFilter('all');
               setCurrentPage(1);
             }}
-            className="text-[#FA4616] hover:underline font-semibold"
+            className="text-[#FF4D24] hover:underline font-semibold"
           >
             Reset all filters
           </button>
@@ -424,7 +424,7 @@ export const ResourcesView: React.FC = () => {
               setSelectedPricing('All');
               setSelectedResourceTrackFilter('all');
             }}
-            className="px-5 py-2 rounded-xl bg-[#FA4616] text-white text-xs font-bold hover:bg-[#E03D0F] transition-colors"
+            className="px-5 py-2 rounded-xl bg-[#FF4D24] text-white text-xs font-bold hover:bg-[#E53E17] transition-colors"
           >
             Clear Filters
           </button>
@@ -440,7 +440,7 @@ export const ResourcesView: React.FC = () => {
                 onClick={() => setActiveDetailResource(res)}
                 className={`group relative flex flex-col justify-between p-6 rounded-3xl bg-aurora-bg-surface border transition-all duration-200 hover:-translate-y-1 hover:shadow-lg cursor-pointer ${
                   res.isOriginalSeekhSetu
-                    ? 'border-[#FA4616]/40 hover:border-[#FA4616] bg-gradient-to-b from-[#FA4616]/5 via-aurora-bg-surface to-aurora-bg-surface'
+                    ? 'border-[#FF4D24]/40 hover:border-[#FF4D24] bg-gradient-to-b from-[#FF4D24]/5 via-aurora-bg-surface to-aurora-bg-surface'
                     : 'border-aurora-border hover:border-aurora-border/80 hover:bg-aurora-bg-elevated/40'
                 }`}
               >
@@ -449,7 +449,7 @@ export const ResourcesView: React.FC = () => {
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       {res.isOriginalSeekhSetu ? (
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FA4616] text-white flex items-center gap-1 shadow-sm">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FF4D24] text-white flex items-center gap-1 shadow-sm">
                           <Sparkles className="w-3 h-3" />
                           <span>SeekhSetu Original</span>
                         </span>
@@ -473,8 +473,8 @@ export const ResourcesView: React.FC = () => {
                       onClick={e => handleBookmarkClick(e, res)}
                       className={`p-1.5 rounded-xl border transition-colors ${
                         isBookmarked
-                          ? 'bg-[#FA4616] text-white border-[#FA4616]'
-                          : 'bg-aurora-bg-elevated text-aurora-text-secondary hover:text-[#FA4616] border-aurora-border'
+                          ? 'bg-[#FF4D24] text-white border-[#FF4D24]'
+                          : 'bg-aurora-bg-elevated text-aurora-text-secondary hover:text-[#FF4D24] border-aurora-border'
                       }`}
                       aria-label="Bookmark resource"
                     >
@@ -483,7 +483,7 @@ export const ResourcesView: React.FC = () => {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-base sm:text-lg font-bold font-display text-aurora-text-primary group-hover:text-[#FA4616] transition-colors leading-snug line-clamp-2">
+                  <h3 className="text-base sm:text-lg font-bold font-display text-aurora-text-primary group-hover:text-[#FF4D24] transition-colors leading-snug line-clamp-2">
                     {res.title}
                   </h3>
 
@@ -520,7 +520,7 @@ export const ResourcesView: React.FC = () => {
                   {/* Action Link & Upvotes */}
                   <div className="flex items-center justify-between pt-1">
                     <span className="text-[11px] font-bold text-aurora-text-muted flex items-center gap-1">
-                      <ThumbsUp className="w-3 h-3 text-[#FA4616]" />
+                      <ThumbsUp className="w-3 h-3 text-[#FF4D24]" />
                       <span>{res.upvotes || 250}+ learners</span>
                     </span>
 
@@ -529,7 +529,7 @@ export const ResourcesView: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={e => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#FA4616] hover:text-[#E03D0F] transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#FF4D24] hover:text-[#E53E17] transition-colors"
                     >
                       <span>Explore</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -571,7 +571,7 @@ export const ResourcesView: React.FC = () => {
                 }}
                 className={`w-8 h-8 rounded-xl text-xs font-bold transition-colors ${
                   currentPage === pageNum
-                    ? 'bg-[#FA4616] text-white shadow-sm'
+                    ? 'bg-[#FF4D24] text-white shadow-sm'
                     : 'bg-aurora-bg-surface hover:bg-aurora-bg-elevated text-aurora-text-secondary border border-aurora-border'
                 }`}
               >
@@ -609,7 +609,7 @@ export const ResourcesView: React.FC = () => {
                 <div className="space-y-1.5 pr-2">
                   <div className="flex items-center gap-2">
                     {activeDetailResource.isOriginalSeekhSetu ? (
-                      <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-[#FA4616] text-white">
+                      <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-[#FF4D24] text-white">
                         SeekhSetu Original
                       </span>
                     ) : (
@@ -745,7 +745,7 @@ export const ResourcesView: React.FC = () => {
                         navigateToTrackRoadmap(activeDetailResource.trackSlug);
                         setActiveDetailResource(null);
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-[#FA4616]/10 text-[#FA4616] hover:bg-[#FA4616]/20 border border-[#FA4616]/30 font-bold whitespace-nowrap transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-[#FF4D24]/10 text-[#FF4D24] hover:bg-[#FF4D24]/20 border border-[#FF4D24]/30 font-bold whitespace-nowrap transition-colors"
                     >
                       Track Roadmap
                     </button>
@@ -759,7 +759,7 @@ export const ResourcesView: React.FC = () => {
                   onClick={e => handleBookmarkClick(e, activeDetailResource)}
                   className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-colors flex items-center gap-1.5 ${
                     isOpportunityBookmarked(activeDetailResource.id)
-                      ? 'bg-[#FA4616] text-white border-[#FA4616]'
+                      ? 'bg-[#FF4D24] text-white border-[#FF4D24]'
                       : 'bg-aurora-bg-secondary hover:bg-aurora-bg-elevated text-aurora-text-primary border-aurora-border'
                   }`}
                 >
@@ -778,7 +778,7 @@ export const ResourcesView: React.FC = () => {
                     href={activeDetailResource.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-2 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"
+                    className="px-5 py-2 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"
                   >
                     <span>Launch Resource</span>
                     <ExternalLink className="w-3.5 h-3.5" />

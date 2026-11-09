@@ -108,10 +108,10 @@ export const WorkspaceView: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2.5">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-extrabold px-3 py-1 rounded-lg bg-aurora-bg-surface border border-aurora-border text-[#FA4616]">
+              <span className="text-xs font-extrabold px-3 py-1 rounded-lg bg-aurora-bg-surface border border-aurora-border text-[#FF4D24]">
                 Day {currentDay.dayNumber} of 30
               </span>
-              <span className="text-xs font-bold px-3 py-1 rounded-lg bg-[#FA4616]/15 border border-[#FA4616]/30 text-[#FA4616]">
+              <span className="text-xs font-bold px-3 py-1 rounded-lg bg-[#FF4D24]/15 border border-[#FF4D24]/30 text-[#FF4D24]">
                 {currentDay.moduleName}
               </span>
               {currentDay.isSevenDayTrack && (
@@ -143,7 +143,7 @@ export const WorkspaceView: React.FC = () => {
 
             <button
               onClick={() => setAssessmentModalOpen(true)}
-              className="flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-[#FA4616] hover:bg-[#E03D0F] text-white shadow-md shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+              className="flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-[#FF4D24] hover:bg-[#E53E17] text-white shadow-md shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
             >
               <Award className="w-4 h-4 sm:w-5 sm:h-5" />
               <span>Day Assessment Quiz</span>
@@ -163,7 +163,7 @@ export const WorkspaceView: React.FC = () => {
                 onClick={() => setActiveWorkspaceViewMode(mode.id)}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
                   isActive
-                    ? 'bg-[#FA4616] text-white shadow-md shadow-orange-500/20 border-transparent'
+                    ? 'bg-[#FF4D24] text-white shadow-md shadow-orange-500/20 border-transparent'
                     : 'bg-aurora-bg-surface/70 text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-surface border border-aurora-border/70'
                 }`}
               >
@@ -247,8 +247,8 @@ export const WorkspaceView: React.FC = () => {
                           key={idx}
                           className="p-4 rounded-xl bg-aurora-bg-surface/90 border border-aurora-border/80 text-xs sm:text-sm"
                         >
-                          <div className="font-bold text-[#FA4616] text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
-                            <Sparkles className="w-4 h-4 text-[#FA4616]" />
+                          <div className="font-bold text-[#FF4D24] text-sm sm:text-base mb-1.5 flex items-center gap-1.5">
+                            <Sparkles className="w-4 h-4 text-[#FF4D24]" />
                             <span>{def.term}</span>
                           </div>
                           <p className="text-aurora-text-secondary leading-relaxed">
@@ -264,7 +264,7 @@ export const WorkspaceView: React.FC = () => {
                 {activeTopic.codeExamples && activeTopic.codeExamples.length > 0 && (
                   <div className="space-y-4">
                     <div className="flex items-center gap-2 px-1">
-                      <Layers className="w-4 h-4 text-[#FA4616]" />
+                      <Layers className="w-4 h-4 text-[#FF4D24]" />
                       <h3 className="text-xs sm:text-sm font-bold text-aurora-text-primary uppercase tracking-wider">
                         Interactive Code Demonstrations & Engine Output
                       </h3>
@@ -295,7 +295,7 @@ export const WorkspaceView: React.FC = () => {
                     <ul className="space-y-2.5">
                       {activeTopic.practicalUseCases.map((useCase, idx) => (
                         <li key={idx} className="flex items-start gap-2.5 text-sm text-aurora-text-secondary leading-relaxed">
-                          <span className="w-2 h-2 rounded-full bg-[#FA4616] mt-2 flex-shrink-0" />
+                          <span className="w-2 h-2 rounded-full bg-[#FF4D24] mt-2 flex-shrink-0" />
                           <span>{useCase}</span>
                         </li>
                       ))}
@@ -379,7 +379,7 @@ export const WorkspaceView: React.FC = () => {
                 <div className="pt-2 text-center">
                   <button
                     onClick={() => setAssessmentModalOpen(true)}
-                    className="px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-[#FA4616] hover:bg-[#E03D0F] text-white shadow-md shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                    className="px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-[#FF4D24] hover:bg-[#E53E17] text-white shadow-md shadow-orange-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all"
                   >
                     Launch Full Day Assessment Quiz
                   </button>

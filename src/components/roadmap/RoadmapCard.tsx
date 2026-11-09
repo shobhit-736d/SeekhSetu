@@ -38,14 +38,14 @@ export const RoadmapCard: React.FC<RoadmapCardProps> = ({ day, onOpen }) => {
       className={`group relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-aurora-bg-elevated border transition-all cursor-pointer bubble-card ${
         isCompleted
           ? 'border-emerald-500/40 bg-aurora-bg-elevated/90'
-          : 'border-aurora-border hover:border-[#FA4616]/60 hover:shadow-studley-card'
+          : 'border-aurora-border hover:border-[#FF4D24]/60 hover:shadow-studley-card'
       }`}
     >
       <div>
         {/* Top Badges & Actions */}
         <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-extrabold px-3 py-1 rounded-lg bg-aurora-bg-surface border border-aurora-border text-[#FA4616]">
+            <span className="text-xs font-extrabold px-3 py-1 rounded-lg bg-aurora-bg-surface border border-aurora-border text-[#FF4D24]">
               Day {day.dayNumber}
             </span>
             {day.isSevenDayTrack && (
@@ -73,7 +73,7 @@ export const RoadmapCard: React.FC<RoadmapCardProps> = ({ day, onOpen }) => {
         </div>
 
         {/* Title */}
-        <h3 className="text-base sm:text-lg font-bold text-aurora-text-primary group-hover:text-[#FA4616] transition-colors leading-snug line-clamp-2">
+        <h3 className="text-base sm:text-lg font-bold text-aurora-text-primary group-hover:text-[#FF4D24] transition-colors leading-snug line-clamp-2">
           {day.title}
         </h3>
 
@@ -87,7 +87,7 @@ export const RoadmapCard: React.FC<RoadmapCardProps> = ({ day, onOpen }) => {
       <div className="mt-5 pt-3.5 border-t border-aurora-border/70">
         <div className="flex items-center justify-between text-xs text-aurora-text-secondary font-medium mb-2.5">
           <div className="flex items-center gap-1.5">
-            <Clock className="w-4 h-4 text-[#FA4616]" />
+            <Clock className="w-4 h-4 text-[#FF4D24]" />
             <span>{day.estimatedMinutes}m est.</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -102,7 +102,7 @@ export const RoadmapCard: React.FC<RoadmapCardProps> = ({ day, onOpen }) => {
             className={`h-full transition-all duration-300 ${
               isCompleted
                 ? 'bg-emerald-400'
-                : 'bg-gradient-to-r from-[#FA4616] to-[#ED7649]'
+                : 'bg-gradient-to-r from-[#FF4D24] to-[#ED7649]'
             }`}
             style={{ width: `${isCompleted ? 100 : progressPercent}%` }}
           />
@@ -116,7 +116,7 @@ export const RoadmapCard: React.FC<RoadmapCardProps> = ({ day, onOpen }) => {
               Completed
             </span>
           ) : progressPercent > 0 ? (
-            <span className="text-xs font-bold text-[#FA4616]">
+            <span className="text-xs font-bold text-[#FF4D24]">
               {progressPercent}% Complete
             </span>
           ) : (
@@ -132,12 +132,12 @@ export const RoadmapCard: React.FC<RoadmapCardProps> = ({ day, onOpen }) => {
                 onOpen();
                 setActiveWorkspaceViewMode('flashcards');
               }}
-              className="p-1.5 rounded-lg text-aurora-text-secondary hover:text-[#FA4616] hover:bg-aurora-bg-surface transition-colors border border-aurora-border/60"
+              className="p-1.5 rounded-lg text-aurora-text-secondary hover:text-[#FF4D24] hover:bg-aurora-bg-surface transition-colors border border-aurora-border/60"
               title="Practice Active Recall Deck"
             >
               <Layers className="w-4 h-4" />
             </button>
-            <div className="flex items-center gap-1 text-xs sm:text-sm font-bold text-[#FA4616] group-hover:text-primary-hover group-hover:translate-x-1 transition-all">
+            <div className="flex items-center gap-1 text-xs sm:text-sm font-bold text-[#FF4D24] group-hover:text-primary-hover group-hover:translate-x-1 transition-all">
               <span>Study</span>
               <ArrowRight className="w-4 h-4" />
             </div>

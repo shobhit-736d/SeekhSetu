@@ -303,9 +303,13 @@ interface StudyContextType {
     incorrectItems?: IncorrectQuestionItem[]
   ) => void;
   removeIncorrectQuestion: (questionId: string) => void;
+  // Theme & Layout
   toggleTheme: () => void;
   setDailyGoalMinutes: (mins: number) => void;
   resetAllData: () => void;
+  isSidebarCollapsed: boolean;
+  setIsSidebarCollapsed: (collapsed: boolean | ((prev: boolean) => boolean)) => void;
+  toggleSidebarCollapse: () => void;
 
   // Focus Timer
   timerState: TimerState;
@@ -374,6 +378,40 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [selectedDayNumber, setSelectedDayNumber] = useState<number>(() => store.lastActiveDay || 1);
   const [selectedTopicId, setSelectedTopicId] = useState<string | undefined>(() => store.lastActiveTopicId || 'day1-topic1');
   const [activeWorkspaceViewMode, setActiveWorkspaceViewMode] = useState<'lesson' | 'flashcards' | 'quiz' | 'ai-coach' | 'notes'>('lesson');
+
+  // Sidebar Collapse State
+  const [isSidebarCollapsed, setIsSidebarCollapsedState] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('seekhsetu_sidebar_collapsed');
+        if (saved !== null) {
+          return saved === 'true';
+        }
+        return true; // Default to collapsed with hover-expand
+      } catch {
+        return true;
+      }
+    }
+    return true;
+  });
+
+  const setIsSidebarCollapsed = useCallback((value: boolean | ((prev: boolean) => boolean)) => {
+    setIsSidebarCollapsedState(prev => {
+      const next = typeof value === 'function' ? value(prev) : value;
+      if (typeof window !== 'undefined') {
+        try {
+          localStorage.setItem('seekhsetu_sidebar_collapsed', String(next));
+        } catch {
+          // ignore storage error
+        }
+      }
+      return next;
+    });
+  }, []);
+
+  const toggleSidebarCollapse = useCallback(() => {
+    setIsSidebarCollapsed(prev => !prev);
+  }, [setIsSidebarCollapsed]);
 
   // Career Tracks State
   const [selectedTrackSlug, setSelectedTrackSlugState] = useState<string>(() => store.activeTrack || 'fullstack-web');
@@ -1526,6 +1564,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         toggleTheme,
         setDailyGoalMinutes,
         resetAllData,
+        isSidebarCollapsed,
+        setIsSidebarCollapsed,
+        toggleSidebarCollapse,
 
         timerState,
         startTimer,

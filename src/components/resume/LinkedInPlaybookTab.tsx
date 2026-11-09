@@ -81,7 +81,7 @@ export const LinkedInPlaybookTab: React.FC = () => {
                   </span>
                   <button
                     onClick={() => handleCopy(template.outreachTemplate, idx)}
-                    className="inline-flex items-center gap-1.5 text-xs text-[#FA4616] hover:text-[#E03D0F] font-bold transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#FF4D24] hover:text-[#E53E17] font-bold transition-colors"
                   >
                     {copiedIdx === idx ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     {copiedIdx === idx ? 'Copied' : 'Copy'}

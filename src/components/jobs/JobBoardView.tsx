@@ -138,12 +138,12 @@ export const JobBoardView: React.FC = () => {
       {/* Hero Banner */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-aurora-bg-elevated via-aurora-bg-surface to-aurora-bg-secondary border border-aurora-border p-6 sm:p-10 shadow-sm">
         <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FA4616]/10 border border-[#FA4616]/20 text-[#FA4616] text-xs font-bold">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#FA4616]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-[#FF4D24] text-xs font-bold">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#FF4D24]" />
             <span>Verified Opportunities &amp; Campus Recruitment Board</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-aurora-text-primary tracking-tight leading-tight">
-            Authentic Engineering &amp; <span className="text-[#FA4616]">Graduate Opportunities</span>
+            Authentic Engineering &amp; <span className="text-[#FF4D24]">Graduate Opportunities</span>
           </h1>
           <p className="text-sm sm:text-base text-aurora-text-secondary leading-relaxed">
             Explore authentic entry-level positions, national talent hunts (TCS NQT, Infosys DSE, Wipro NTH, Accenture AASE), and summer internships linking directly to official company career portals with zero intermediaries.
@@ -155,7 +155,7 @@ export const JobBoardView: React.FC = () => {
               onClick={() => setActiveTab('browse')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                 activeTab === 'browse'
-                  ? 'bg-[#FA4616] text-white shadow-sm'
+                  ? 'bg-[#FF4D24] text-white shadow-sm'
                   : 'bg-aurora-bg-surface hover:bg-aurora-bg-elevated text-aurora-text-secondary hover:text-aurora-text-primary border border-aurora-border'
               }`}
             >
@@ -167,7 +167,7 @@ export const JobBoardView: React.FC = () => {
               onClick={() => setActiveTab('tracker')}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
                 activeTab === 'tracker'
-                  ? 'bg-[#FA4616] text-white shadow-sm'
+                  ? 'bg-[#FF4D24] text-white shadow-sm'
                   : 'bg-aurora-bg-surface hover:bg-aurora-bg-elevated text-aurora-text-secondary hover:text-aurora-text-primary border border-aurora-border'
               }`}
             >
@@ -192,7 +192,7 @@ export const JobBoardView: React.FC = () => {
                   placeholder="Search by role, company (e.g. Amazon, TCS, Google), or location..."
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary placeholder:text-aurora-text-muted text-sm focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 focus:border-[#FA4616] transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary placeholder:text-aurora-text-muted text-sm focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 focus:border-[#FF4D24] transition-all"
                 />
               </div>
 
@@ -201,7 +201,7 @@ export const JobBoardView: React.FC = () => {
                 <select
                   value={selectedTrack}
                   onChange={e => setSelectedJobTrackFilter(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FA4616]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FF4D24]"
                 >
                   <option value="all">All Career Tracks (18 Tracks)</option>
                   {careerTracksList.map(t => (
@@ -217,7 +217,7 @@ export const JobBoardView: React.FC = () => {
                 <select
                   value={selectedJobType}
                   onChange={e => setSelectedJobType(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FA4616]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FF4D24]"
                 >
                   <option value="all">All Job Types</option>
                   <option value="Full-time">Full-time</option>
@@ -230,7 +230,7 @@ export const JobBoardView: React.FC = () => {
                 <select
                   value={selectedWorkplace}
                   onChange={e => setSelectedWorkplace(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FA4616]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FF4D24]"
                 >
                   <option value="all">All Workplaces</option>
                   <option value="Hybrid">Hybrid</option>
@@ -246,7 +246,7 @@ export const JobBoardView: React.FC = () => {
                 <span>Tip: Quick filter for your enrolled track:</span>
                 <button
                   onClick={() => setSelectedJobTrackFilter(activeTrackObj.slug)}
-                  className="text-[#FA4616] hover:underline font-semibold"
+                  className="text-[#FF4D24] hover:underline font-semibold"
                 >
                   {activeTrackObj.title}
                 </button>
@@ -257,7 +257,7 @@ export const JobBoardView: React.FC = () => {
           {/* Opportunities List */}
           {loading ? (
             <div className="py-20 text-center space-y-4">
-              <div className="w-10 h-10 border-4 border-[#FA4616] border-t-transparent rounded-full animate-spin mx-auto" />
+              <div className="w-10 h-10 border-4 border-[#FF4D24] border-t-transparent rounded-full animate-spin mx-auto" />
               <p className="text-aurora-text-secondary text-sm">Fetching verified opportunities...</p>
             </div>
           ) : jobListings.length === 0 ? (
@@ -274,7 +274,7 @@ export const JobBoardView: React.FC = () => {
                   setSelectedJobType('all');
                   setSelectedWorkplace('all');
                 }}
-                className="px-5 py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold transition-colors shadow-sm"
+                className="px-5 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold transition-colors shadow-sm"
               >
                 Clear Filters
               </button>
@@ -290,7 +290,7 @@ export const JobBoardView: React.FC = () => {
                 return (
                   <div
                     key={job.id || `${job.company}-${job.title}`}
-                    className="bg-aurora-bg-surface border border-aurora-border hover:border-[#FA4616]/40 rounded-2xl p-6 sm:p-7 transition-all duration-200 shadow-sm space-y-6"
+                    className="bg-aurora-bg-surface border border-aurora-border hover:border-[#FF4D24]/40 rounded-2xl p-6 sm:p-7 transition-all duration-200 shadow-sm space-y-6"
                   >
                     {/* Top Header: Company Info, Verified Badge, Bookmark & Track */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -319,7 +319,7 @@ export const JobBoardView: React.FC = () => {
                             <span className="px-2.5 py-0.5 rounded-full bg-aurora-bg-elevated border border-aurora-border text-aurora-text-secondary text-xs font-semibold">
                               {job.jobType}
                             </span>
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#FA4616]/10 text-[#FA4616] border border-[#FA4616]/20 text-xs font-semibold">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#FF4D24]/10 text-[#FF4D24] border border-[#FF4D24]/20 text-xs font-semibold">
                               {job.workplaceType}
                             </span>
                           </div>
@@ -444,7 +444,7 @@ export const JobBoardView: React.FC = () => {
                         onClick={() => handleOpenTrackModal(job)}
                         className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-aurora-bg-elevated hover:bg-aurora-bg-surface border border-aurora-border text-xs font-bold text-aurora-text-primary transition-colors"
                       >
-                        <PlusCircle className="w-4 h-4 text-[#FA4616]" />
+                        <PlusCircle className="w-4 h-4 text-[#FF4D24]" />
                         {trackedApp ? 'Update Application Status' : 'Add to Application Tracker'}
                       </button>
 
@@ -452,7 +452,7 @@ export const JobBoardView: React.FC = () => {
                         href={job.directApplyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold shadow-sm transition-all hover:scale-[1.02]"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold shadow-sm transition-all hover:scale-[1.02]"
                       >
                         Direct Apply on {job.company}
                         <ExternalLink className="w-4 h-4" />
@@ -478,7 +478,7 @@ export const JobBoardView: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="px-3 py-1.5 rounded-xl bg-[#FA4616]/10 border border-[#FA4616]/20 text-[#FA4616] text-xs font-bold">
+              <span className="px-3 py-1.5 rounded-xl bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-[#FF4D24] text-xs font-bold">
                 Total Tracked: {jobApplications.length}
               </span>
               <span className="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-bold">
@@ -496,7 +496,7 @@ export const JobBoardView: React.FC = () => {
               </p>
               <button
                 onClick={() => setActiveTab('browse')}
-                className="px-5 py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold transition-colors shadow-sm"
+                className="px-5 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold transition-colors shadow-sm"
               >
                 Browse Verified Opportunities
               </button>
@@ -555,7 +555,7 @@ export const JobBoardView: React.FC = () => {
                           status: e.target.value as ApplicationStatus
                         })
                       }
-                      className="w-full px-3 py-1.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs font-semibold text-aurora-text-primary focus:outline-none focus:ring-1 focus:ring-[#FA4616]"
+                      className="w-full px-3 py-1.5 rounded-xl bg-aurora-bg-elevated border border-aurora-border text-xs font-semibold text-aurora-text-primary focus:outline-none focus:ring-1 focus:ring-[#FF4D24]"
                     >
                       <option value="Wishlist">Wishlist</option>
                       <option value="Applied">Applied</option>
@@ -571,7 +571,7 @@ export const JobBoardView: React.FC = () => {
                         href={app.directApplyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full text-center inline-flex items-center justify-center gap-1.5 text-xs text-[#FA4616] hover:underline font-semibold pt-1"
+                        className="w-full text-center inline-flex items-center justify-center gap-1.5 text-xs text-[#FF4D24] hover:underline font-semibold pt-1"
                       >
                         Open Official Application Portal
                         <ExternalLink className="w-3 h-3" />
@@ -590,7 +590,7 @@ export const JobBoardView: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150">
           <div className="bg-aurora-bg-elevated border border-aurora-border rounded-3xl p-6 sm:p-8 max-w-lg w-full space-y-6 shadow-2xl">
             <div>
-              <span className="text-xs font-bold font-display text-[#FA4616] uppercase tracking-wider block">
+              <span className="text-xs font-bold font-display text-[#FF4D24] uppercase tracking-wider block">
                 Track Application
               </span>
               <h3 className="text-xl font-bold font-display text-aurora-text-primary mt-1">
@@ -606,7 +606,7 @@ export const JobBoardView: React.FC = () => {
                 <select
                   value={selectedStatus}
                   onChange={e => setSelectedStatus(e.target.value as ApplicationStatus)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FA4616]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-aurora-text-primary text-sm font-semibold focus:outline-none focus:ring-1 focus:ring-[#FF4D24]"
                 >
                   <option value="Wishlist">Wishlist</option>
                   <option value="Applied">Applied</option>
@@ -627,7 +627,7 @@ export const JobBoardView: React.FC = () => {
                   placeholder="e.g. Completed NQT cognitive round on Oct 20th; awaiting technical interview invite..."
                   value={applicationNotes}
                   onChange={e => setApplicationNotes(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-aurora-text-primary placeholder:text-aurora-text-muted text-sm focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 focus:border-[#FA4616] transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-aurora-text-primary placeholder:text-aurora-text-muted text-sm focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 focus:border-[#FF4D24] transition-all"
                 />
               </div>
             </div>
@@ -641,7 +641,7 @@ export const JobBoardView: React.FC = () => {
               </button>
               <button
                 onClick={handleSaveTrackApplication}
-                className="px-5 py-2 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-sm font-bold shadow-sm transition-colors"
+                className="px-5 py-2 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-sm font-bold shadow-sm transition-colors"
               >
                 Save to Pipeline
               </button>

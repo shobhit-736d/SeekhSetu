@@ -78,7 +78,7 @@ export const HelpView: React.FC = () => {
       {/* 1. HERO HEADER */}
       <section className="text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aurora-bg-elevated border border-aurora-border shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-[#FA4616]" />
+          <span className="w-2 h-2 rounded-full bg-[#FF4D24]" />
           <span className="text-xs font-semibold text-aurora-text-primary tracking-wide">
             Support & Platform Guide
           </span>
@@ -96,7 +96,7 @@ export const HelpView: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('getting-started')}
-            className="px-4 py-2 rounded-xl bg-[#FA4616] text-white text-xs font-semibold hover:bg-[#e03d12] transition-colors shadow-sm flex items-center gap-1.5"
+            className="px-4 py-2 rounded-xl bg-[#FF4D24] text-white text-xs font-semibold hover:bg-[#e03d12] transition-colors shadow-sm flex items-center gap-1.5"
           >
             <span>Getting Started Guide</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -115,7 +115,7 @@ export const HelpView: React.FC = () => {
       <section className="space-y-4">
         <div className="border-b border-aurora-border pb-3">
           <h2 className="text-lg font-bold font-display text-aurora-text-primary flex items-center gap-2">
-            <Compass className="w-5 h-5 text-[#FA4616]" />
+            <Compass className="w-5 h-5 text-[#FF4D24]" />
             How to Navigate SeekhSetu
           </h2>
           <p className="text-xs text-aurora-text-secondary mt-0.5">
@@ -132,7 +132,7 @@ export const HelpView: React.FC = () => {
                 className="p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-2.5 shadow-xs"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#FA4616]/10 text-[#FA4616] border border-[#FA4616]/20 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#FF4D24]/10 text-[#FF4D24] border border-[#FF4D24]/20 flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4" />
                   </div>
                   <h3 className="text-xs sm:text-sm font-bold text-aurora-text-primary">
@@ -163,7 +163,7 @@ export const HelpView: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="p-4 rounded-xl bg-aurora-bg-surface border border-aurora-border space-y-2">
             <div className="flex items-center gap-2 text-xs font-bold text-aurora-text-primary">
-              <Code2 className="w-4 h-4 text-[#FA4616]" />
+              <Code2 className="w-4 h-4 text-[#FF4D24]" />
               Coding Arena
             </div>
             <p className="text-xs text-aurora-text-secondary leading-relaxed">
@@ -172,7 +172,7 @@ export const HelpView: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('coding')}
-              className="text-xs font-semibold text-[#FA4616] hover:underline pt-1 inline-flex items-center gap-1"
+              className="text-xs font-semibold text-[#FF4D24] hover:underline pt-1 inline-flex items-center gap-1"
             >
               Open Coding Arena →
             </button>
@@ -277,7 +277,7 @@ export const HelpView: React.FC = () => {
 
         <div className="p-6 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-4 shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FA4616]/10 text-[#FA4616] border border-[#FA4616]/20 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#FF4D24]/10 text-[#FF4D24] border border-[#FF4D24]/20 flex items-center justify-center">
               <Mail className="w-5 h-5" />
             </div>
             <div>
@@ -291,13 +291,13 @@ export const HelpView: React.FC = () => {
           </div>
 
           <p className="text-xs text-aurora-text-secondary leading-relaxed">
-            Send us a message through our secure contact portal or email our dedicated support desk directly at <span className="font-mono font-semibold text-[#FA4616]">seekhsetuteam@gmail.com</span>.
+            Send us a message through our secure contact portal or email our dedicated support desk directly at <span className="font-mono font-semibold text-[#FF4D24]">seekhsetuteam@gmail.com</span>.
           </p>
 
           <button
             type="button"
             onClick={() => setActiveTab('contact')}
-            className="w-full py-2.5 px-4 rounded-xl bg-[#FA4616] hover:bg-[#e03d12] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#FF4D24] hover:bg-[#e03d12] text-white text-xs font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm"
           >
             <span>Go to Contact Us Form</span>
             <ArrowRight className="w-3.5 h-3.5" />

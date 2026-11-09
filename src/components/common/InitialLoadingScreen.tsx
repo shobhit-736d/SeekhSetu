@@ -48,7 +48,7 @@ export const InitialLoadingScreen: React.FC<InitialLoadingScreenProps> = ({ onCo
 
           <div className="space-y-1">
             <h1 className="text-xl font-bold font-display tracking-tight text-aurora-text-primary">
-              Seekh<span className="text-[#FA4616]">Setu</span>
+              Seekh<span className="text-[#FF4D24]">Setu</span>
             </h1>
             <p className="text-xs text-aurora-text-secondary tracking-wide">
               Placement Preparation Operating System
@@ -58,7 +58,7 @@ export const InitialLoadingScreen: React.FC<InitialLoadingScreenProps> = ({ onCo
           {/* Minimalist Progress Indicator */}
           <div className="w-full bg-aurora-bg-surface rounded-full h-1.5 overflow-hidden border border-aurora-border">
             <motion.div
-              className="h-full bg-[#FA4616] rounded-full"
+              className="h-full bg-[#FF4D24] rounded-full"
               initial={{ width: '20%' }}
               animate={{ width: `${progress}%` }}
               transition={{ duration: 0.2, ease: 'easeOut' }}

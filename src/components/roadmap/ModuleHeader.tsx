@@ -38,7 +38,7 @@ export const ModuleHeader: React.FC<ModuleHeaderProps> = ({
             <h3 className="text-base sm:text-lg font-bold text-aurora-text-primary tracking-tight">
               {module.name}
             </h3>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-aurora-bg-elevated border border-aurora-border text-[#FA4616]">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-aurora-bg-elevated border border-aurora-border text-[#FF4D24]">
               {module.badge}
             </span>
           </div>

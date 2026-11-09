@@ -26,7 +26,7 @@ export const TermsView: React.FC = () => {
       {/* 1. HERO HEADER */}
       <section className="text-center space-y-3">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aurora-bg-elevated border border-aurora-border shadow-sm">
-          <Scale className="w-3.5 h-3.5 text-[#FA4616]" />
+          <Scale className="w-3.5 h-3.5 text-[#FF4D24]" />
           <span className="text-xs font-semibold text-aurora-text-primary tracking-wide">
             Agreement & Platform Rules
           </span>
@@ -76,7 +76,7 @@ export const TermsView: React.FC = () => {
           <p>
             SeekhSetu is open to students, developers, and educators. When creating an account:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FA4616]">
+          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FF4D24]">
             <li>You agree to provide accurate and complete registration details.</li>
             <li>You are responsible for maintaining the confidentiality of your account credentials and password.</li>
             <li>You are responsible for all activities that occur under your authenticated session.</li>
@@ -92,7 +92,7 @@ export const TermsView: React.FC = () => {
           <p>
             SeekhSetu provides educational infrastructure for personal growth and placement preparation. You agree not to:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FA4616]">
+          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FF4D24]">
             <li>Reverse engineer, decompile, disassemble, or scrape the platform&apos;s curriculum or databases.</li>
             <li>Transmit malicious code, viruses, automated bots, or exploit scripts against our API endpoints.</li>
             <li>Attempt to bypass rate limits, authentication gates, or role-based security boundaries.</li>
@@ -104,7 +104,7 @@ export const TermsView: React.FC = () => {
         {/* 4. Educational & Coding Content Disclaimer */}
         <section className="space-y-3 border-t border-aurora-border pt-6">
           <h2 className="text-base sm:text-lg font-display font-bold text-aurora-text-primary flex items-center gap-2">
-            <Code2 className="w-4 h-4 text-[#FA4616]" />
+            <Code2 className="w-4 h-4 text-[#FF4D24]" />
             4. Educational Materials & Placement Preparation Disclaimer
           </h2>
           <p>
@@ -124,7 +124,7 @@ export const TermsView: React.FC = () => {
           <p>
             SeekhSetu incorporates generative artificial intelligence to aid in code explanations, behavioral feedback, and doubt resolution. You acknowledge and accept that:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FA4616]">
+          <ul className="list-disc pl-5 space-y-1.5 marker:text-[#FF4D24]">
             <li>AI-generated answers may contain factual inaccuracies, omissions, or suboptimal code logic.</li>
             <li>AI features are provided strictly as conceptual learning assistants, not as infallible authorities.</li>
             <li>You should never submit confidential credentials, private corporate code, or sensitive personally identifiable information into the AI assistant prompt interface.</li>
@@ -164,7 +164,7 @@ export const TermsView: React.FC = () => {
             <div>Founder: Shobhit Yadav</div>
             <div>
               Email:{' '}
-              <a href="mailto:seekhsetuteam@gmail.com" className="font-mono text-[#FA4616] hover:underline">
+              <a href="mailto:seekhsetuteam@gmail.com" className="font-mono text-[#FF4D24] hover:underline">
                 seekhsetuteam@gmail.com
               </a>
             </div>

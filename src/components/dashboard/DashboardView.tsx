@@ -1,50 +1,52 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { DashboardHeader } from './DashboardHeader';
-import { StudyMetric } from './StudyMetric';
-import { PlacementReadinessWidget } from './PlacementReadinessWidget';
-import { TrackJobReadinessWidget } from './TrackJobReadinessWidget';
+import { LearningModulesWidget } from './LearningModulesWidget';
 import { ActiveRecallDeckWidget } from './ActiveRecallDeckWidget';
-import { VisualRoadmapPreview } from './VisualRoadmapPreview';
-import { CompactFocusTimer } from './CompactFocusTimer';
-import { UpcomingRevisions } from './UpcomingRevisions';
 import { RecentActivityList } from './RecentActivityList';
+import { TodayProgressWidget } from './TodayProgressWidget';
+import { CompactFocusTimer } from './CompactFocusTimer';
+import { QuickActionsWidget } from './QuickActionsWidget';
+import { UpcomingRevisions } from './UpcomingRevisions';
 
 export const DashboardView: React.FC = () => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.25 }}
-      className="space-y-6"
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.2 }}
+      className="w-full"
     >
-      {/* Editorial Welcome & Hero CTA */}
-      <DashboardHeader />
+      {/* 2-Column Responsive Dashboard Layout Matching Reference */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Primary Content Column (Col 1-8: ~67%) */}
+        <div className="lg:col-span-8 space-y-6">
+          {/* Hero Banner with CTAs & 3D Student Artwork */}
+          <DashboardHeader />
 
-      {/* Primary Study Metric Cards */}
-      <StudyMetric />
+          {/* Your Learning Modules (Coding, Aptitude, Communication, Resume) */}
+          <LearningModulesWidget />
 
-      {/* Campus Placement Preparation Hub */}
-      <PlacementReadinessWidget />
+          {/* Active Recall Flashcards Deck Grid */}
+          <ActiveRecallDeckWidget />
 
-      {/* Phase 6 Track Job Readiness, Certifications & Hiring Opportunities Hub */}
-      <TrackJobReadinessWidget />
-
-      {/* Studley AI Inspired Active Recall Decks Showcase */}
-      <ActiveRecallDeckWidget />
-
-      {/* Main Grid: Asymmetric Layout with Focal Point */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left 2 Columns: Visual Roadmap Preview & Activity */}
-        <div className="lg:col-span-2 space-y-6">
-          <VisualRoadmapPreview />
+          {/* Recent Activity Timeline Rows */}
           <RecentActivityList />
         </div>
 
-        {/* Right 1 Column: Focus Timer & Upcoming Revisions */}
-        <div className="space-y-6">
+        {/* Right Sidebar Widget Column (Col 9-12: ~33%) */}
+        <div className="lg:col-span-4 space-y-6">
+          {/* Today's Progress Ring Widget */}
+          <TodayProgressWidget />
+
+          {/* Focus Engine Pomodoro Timer */}
           <CompactFocusTimer />
+
+          {/* Quick Actions 2x2 Grid */}
+          <QuickActionsWidget />
+
+          {/* Revision Backlog Spaced Repetition */}
           <UpcomingRevisions />
         </div>
       </div>

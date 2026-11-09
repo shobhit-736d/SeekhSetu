@@ -156,7 +156,7 @@ export const AptitudeMockTestModal: React.FC<AptitudeMockTestModalProps> = ({
         {isSubmitted && scoreReport ? (
           /* Report Card View */
           <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-[#FA4616]/10 border border-[#FA4616]/20 text-[#FA4616] flex items-center justify-center mx-auto shadow-sm">
+            <div className="w-16 h-16 rounded-2xl bg-[#FF4D24]/10 border border-[#FF4D24]/20 text-[#FF4D24] flex items-center justify-center mx-auto shadow-sm">
               <Trophy className="w-8 h-8" />
             </div>
 
@@ -235,7 +235,7 @@ export const AptitudeMockTestModal: React.FC<AptitudeMockTestModalProps> = ({
             <div className="pt-4">
               <button
                 onClick={onClose}
-                className="px-6 py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white font-semibold text-xs shadow-md transition-all"
+                className="px-6 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white font-semibold text-xs shadow-md transition-all"
               >
                 Close & Return to Question Bank
               </button>
@@ -247,7 +247,7 @@ export const AptitudeMockTestModal: React.FC<AptitudeMockTestModalProps> = ({
             {/* Main Question Display */}
             <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-5">
               <div className="flex items-center justify-between gap-3 border-b border-aurora-border/60 pb-3">
-                <span className="text-xs font-extrabold text-[#FA4616] uppercase tracking-wider bg-[#FA4616]/10 px-2.5 py-0.5 rounded-lg border border-[#FA4616]/20">
+                <span className="text-xs font-extrabold text-[#FF4D24] uppercase tracking-wider bg-[#FF4D24]/10 px-2.5 py-0.5 rounded-lg border border-[#FF4D24]/20">
                   Question {currentIdx + 1} of {questions.length}
                 </span>
                 <button
@@ -278,12 +278,12 @@ export const AptitudeMockTestModal: React.FC<AptitudeMockTestModalProps> = ({
                       onClick={() => handleSelectOption(optIdx)}
                       className={`w-full flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border text-left text-xs sm:text-sm font-medium transition-all ${
                         isSelected
-                          ? 'bg-[#FA4616]/10 border-[#FA4616] text-aurora-text-primary shadow-sm font-semibold ring-1 ring-[#FA4616]/30'
+                          ? 'bg-[#FF4D24]/10 border-[#FF4D24] text-aurora-text-primary shadow-sm font-semibold ring-1 ring-[#FF4D24]/30'
                           : 'bg-aurora-bg-surface/50 border-aurora-border text-aurora-text-primary hover:border-aurora-borderStrong hover:bg-aurora-bg-surface'
                       }`}
                     >
                       <div className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 border transition-colors ${
-                        isSelected ? 'bg-[#FA4616] text-white border-[#FA4616]' : 'bg-aurora-bg-primary text-aurora-text-secondary border-aurora-border'
+                        isSelected ? 'bg-[#FF4D24] text-white border-[#FF4D24]' : 'bg-aurora-bg-primary text-aurora-text-secondary border-aurora-border'
                       }`}>
                         {String.fromCharCode(65 + optIdx)}
                       </div>
@@ -307,7 +307,7 @@ export const AptitudeMockTestModal: React.FC<AptitudeMockTestModalProps> = ({
                 {currentIdx < questions.length - 1 ? (
                   <button
                     onClick={() => setCurrentIdx(currentIdx + 1)}
-                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-aurora-bg-surface hover:bg-[#FA4616] hover:text-white border border-aurora-border text-xs font-semibold text-aurora-text-primary transition-all shadow-sm"
+                    className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-aurora-bg-surface hover:bg-[#FF4D24] hover:text-white border border-aurora-border text-xs font-semibold text-aurora-text-primary transition-all shadow-sm"
                   >
                     <span>Next</span>
                     <ArrowRight className="w-4 h-4" />
@@ -315,7 +315,7 @@ export const AptitudeMockTestModal: React.FC<AptitudeMockTestModalProps> = ({
                 ) : (
                   <button
                     onClick={handleSubmitTest}
-                    className="flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white text-xs font-bold shadow-md transition-all"
+                    className="flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold shadow-md transition-all"
                   >
                     <span>Submit Assessment</span>
                   </button>
@@ -338,7 +338,7 @@ export const AptitudeMockTestModal: React.FC<AptitudeMockTestModalProps> = ({
                   let colorClass = 'bg-aurora-bg-primary text-aurora-text-secondary border-aurora-border';
                   if (isMarked) colorClass = 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40 font-bold';
                   else if (isAns) colorClass = 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40 font-bold';
-                  if (isCurrent) colorClass += ' ring-2 ring-[#FA4616]';
+                  if (isCurrent) colorClass += ' ring-2 ring-[#FF4D24]';
 
                   return (
                     <button
@@ -371,7 +371,7 @@ export const AptitudeMockTestModal: React.FC<AptitudeMockTestModalProps> = ({
               <div className="pt-2">
                 <button
                   onClick={handleSubmitTest}
-                  className="w-full py-2.5 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white font-semibold text-xs shadow-md transition-all"
+                  className="w-full py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white font-semibold text-xs shadow-md transition-all"
                 >
                   Finish Test
                 </button>

@@ -36,12 +36,12 @@ export const PlacementReadinessWidget: React.FC = () => {
       title: 'Coding Arena',
       subtitle: `${solvedCodingQuestions.length}/${totalQuestions} problems solved`,
       progress: codingProgress,
-      progressColor: 'bg-[#FA4616]',
+      progressColor: 'bg-[#FF4D24]',
       icon: Code2,
       badge: 'LeetCode Style',
       actionLabel: 'Open Arena',
-      color: 'text-[#FA4616]',
-      bgColor: 'bg-[#FA4616]/10 border-[#FA4616]/20'
+      color: 'text-[#FF4D24]',
+      bgColor: 'bg-[#FF4D24]/10 border-[#FF4D24]/20'
     },
     {
       id: 'aptitude',
@@ -85,7 +85,7 @@ export const PlacementReadinessWidget: React.FC = () => {
     <div className="p-6 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-5 bubble-card shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FA4616]/10 text-[#FA4616] text-[11px] font-bold border border-[#FA4616]/20">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FF4D24]/10 text-[#FF4D24] text-[11px] font-bold border border-[#FF4D24]/20">
             <Zap className="w-3.5 h-3.5" />
             <span>Placement Readiness Hub</span>
           </div>
@@ -99,7 +99,7 @@ export const PlacementReadinessWidget: React.FC = () => {
             setAiCurrentContext({ page: 'placement-hub' });
             setIsAiDrawerOpen(true);
           }}
-          className="flex items-center gap-1.5 text-xs font-bold text-[#FA4616] hover:underline self-start sm:self-center"
+          className="flex items-center gap-1.5 text-xs font-bold text-[#FF4D24] hover:underline self-start sm:self-center"
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>Ask AI Placement Coach</span>
@@ -125,7 +125,7 @@ export const PlacementReadinessWidget: React.FC = () => {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-bold text-aurora-text-primary group-hover:text-[#FA4616] transition-colors">
+                  <h4 className="text-xs font-bold text-aurora-text-primary group-hover:text-[#FF4D24] transition-colors">
                     {m.title}
                   </h4>
                   <p className="text-[11px] text-aurora-text-secondary mt-0.5 leading-tight">
@@ -147,7 +147,7 @@ export const PlacementReadinessWidget: React.FC = () => {
                   className="w-full flex items-center justify-between text-xs font-bold text-aurora-text-secondary group-hover:text-aurora-text-primary pt-1"
                 >
                   <span>{m.actionLabel}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#FA4616] group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#FF4D24] group-hover:translate-x-1 transition-transform" />
                 </button>
               </div>
             </div>

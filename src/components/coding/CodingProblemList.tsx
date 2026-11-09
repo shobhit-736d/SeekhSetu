@@ -87,12 +87,12 @@ export const CodingProblemList: React.FC<CodingProblemListProps> = ({ onSelectPr
   return (
     <div className="space-y-6">
       {/* Daily Challenge Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-aurora-bg-elevated via-aurora-bg-surface to-aurora-bg-elevated border border-[#FA4616]/30 p-6 sm:p-7 shadow-lg bubble-card">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#FA4616]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-aurora-bg-elevated via-aurora-bg-surface to-aurora-bg-elevated border border-[#FF4D24]/30 p-6 sm:p-7 shadow-lg bubble-card">
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#FF4D24]/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FA4616]/15 border border-[#FA4616]/30 text-[#FA4616] text-xs font-bold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF4D24]/15 border border-[#FF4D24]/30 text-[#FF4D24] text-xs font-bold">
               <Flame className="w-3.5 h-3.5" />
               <span>Daily Coding Challenge • +50 Placement XP</span>
             </div>
@@ -124,7 +124,7 @@ export const CodingProblemList: React.FC<CodingProblemListProps> = ({ onSelectPr
           <div className="flex items-center gap-3">
             <button
               onClick={() => onSelectProblem(dailyChallenge)}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FA4616] hover:bg-[#E03D0F] text-white font-bold text-sm shadow-md shadow-orange-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0"
+              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white font-bold text-sm shadow-md shadow-orange-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0"
             >
               <span>Solve Challenge</span>
               <ArrowRight className="w-4 h-4" />
@@ -138,14 +138,14 @@ export const CodingProblemList: React.FC<CodingProblemListProps> = ({ onSelectPr
         <div className="p-4 sm:p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border shadow-sm">
           <div className="flex items-center justify-between text-xs font-bold text-aurora-text-secondary mb-1">
             <span>TOTAL SOLVED</span>
-            <Trophy className="w-4 h-4 text-[#FA4616]" />
+            <Trophy className="w-4 h-4 text-[#FF4D24]" />
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-aurora-text-primary font-mono">
             {solvedCount} <span className="text-sm font-normal text-aurora-text-secondary">/ {codingQuestionsList.length}</span>
           </div>
           <div className="w-full bg-aurora-bg-surface h-1.5 rounded-full mt-3 overflow-hidden">
             <div
-              className="bg-[#FA4616] h-full rounded-full transition-all"
+              className="bg-[#FF4D24] h-full rounded-full transition-all"
               style={{ width: `${Math.round((solvedCount / codingQuestionsList.length) * 100)}%` }}
             />
           </div>
@@ -216,7 +216,7 @@ export const CodingProblemList: React.FC<CodingProblemListProps> = ({ onSelectPr
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search problem title, company (Google, Amazon, TCS), or tags..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary focus:border-[#FA4616] outline-none"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary focus:border-[#FF4D24] outline-none"
             />
           </div>
 
@@ -225,7 +225,7 @@ export const CodingProblemList: React.FC<CodingProblemListProps> = ({ onSelectPr
             <select
               value={selectedDifficulty}
               onChange={e => setSelectedDifficulty(e.target.value)}
-              className="px-3 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary outline-none focus:border-[#FA4616]"
+              className="px-3 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary outline-none focus:border-[#FF4D24]"
             >
               <option value="All">All Difficulties</option>
               <option value="Easy">Easy</option>
@@ -237,7 +237,7 @@ export const CodingProblemList: React.FC<CodingProblemListProps> = ({ onSelectPr
             <select
               value={statusFilter}
               onChange={e => setStatusFilter(e.target.value as any)}
-              className="px-3 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary outline-none focus:border-[#FA4616]"
+              className="px-3 py-2 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs font-semibold text-aurora-text-primary outline-none focus:border-[#FF4D24]"
             >
               <option value="All">All Statuses</option>
               <option value="Solved">Solved</option>
@@ -250,7 +250,7 @@ export const CodingProblemList: React.FC<CodingProblemListProps> = ({ onSelectPr
                 setAiCurrentContext({ page: 'coding' });
                 setIsAiDrawerOpen(true);
               }}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FA4616]/10 border border-[#FA4616]/30 text-[#FA4616] hover:bg-[#FA4616]/20 text-xs font-bold transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FF4D24]/10 border border-[#FF4D24]/30 text-[#FF4D24] hover:bg-[#FF4D24]/20 text-xs font-bold transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Ask AI Coach</span>
@@ -266,7 +266,7 @@ export const CodingProblemList: React.FC<CodingProblemListProps> = ({ onSelectPr
               onClick={() => setSelectedTopic(t.value)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                 selectedTopic === t.value
-                  ? 'bg-[#FA4616] text-white font-bold shadow-sm'
+                  ? 'bg-[#FF4D24] text-white font-bold shadow-sm'
                   : 'bg-aurora-bg-surface text-aurora-text-secondary hover:text-aurora-text-primary hover:bg-aurora-bg-surface/80 border border-aurora-border'
               }`}
             >
@@ -322,17 +322,17 @@ export const CodingProblemList: React.FC<CodingProblemListProps> = ({ onSelectPr
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => onSelectProblem(q)}
-                            className="font-bold text-aurora-text-primary hover:text-[#FA4616] text-left transition-colors"
+                            className="font-bold text-aurora-text-primary hover:text-[#FF4D24] text-left transition-colors"
                           >
                             {idx + 1}. {q.title}
                           </button>
                           <button
                             onClick={() => toggleBookmarkCodingQuestion(q.id)}
-                            className="text-aurora-text-secondary hover:text-[#FA4616] transition-colors p-0.5"
+                            className="text-aurora-text-secondary hover:text-[#FF4D24] transition-colors p-0.5"
                             title={isBookmarked ? 'Remove Bookmark' : 'Bookmark Question'}
                           >
                             {isBookmarked ? (
-                              <BookmarkCheck className="w-4 h-4 text-[#FA4616]" />
+                              <BookmarkCheck className="w-4 h-4 text-[#FF4D24]" />
                             ) : (
                               <Bookmark className="w-4 h-4 opacity-40 group-hover:opacity-100" />
                             )}
@@ -396,7 +396,7 @@ export const CodingProblemList: React.FC<CodingProblemListProps> = ({ onSelectPr
                       <td className="py-3.5 px-4 text-right">
                         <button
                           onClick={() => onSelectProblem(q)}
-                          className="px-3.5 py-1.5 rounded-xl bg-aurora-bg-surface hover:bg-[#FA4616] hover:text-white border border-aurora-border text-xs font-bold text-aurora-text-primary transition-all shadow-sm"
+                          className="px-3.5 py-1.5 rounded-xl bg-aurora-bg-surface hover:bg-[#FF4D24] hover:text-white border border-aurora-border text-xs font-bold text-aurora-text-primary transition-all shadow-sm"
                         >
                           Solve
                         </button>

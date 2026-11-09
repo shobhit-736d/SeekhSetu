@@ -131,7 +131,7 @@ export const ContactView: React.FC = () => {
       {/* 1. HERO HEADER */}
       <section className="text-center space-y-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-aurora-bg-elevated border border-aurora-border shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-[#FA4616]" />
+          <span className="w-2 h-2 rounded-full bg-[#FF4D24]" />
           <span className="text-xs font-semibold text-aurora-text-primary tracking-wide">
             Support & Community
           </span>
@@ -181,7 +181,7 @@ export const ContactView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab('dashboard')}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#FA4616] text-white text-xs font-semibold hover:bg-[#e03d12] transition-colors shadow-sm"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#FF4D24] text-white text-xs font-semibold hover:bg-[#e03d12] transition-colors shadow-sm"
                 >
                   Return to Dashboard
                 </button>
@@ -191,7 +191,7 @@ export const ContactView: React.FC = () => {
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-aurora-border">
                 <h2 className="text-lg font-bold font-display text-aurora-text-primary flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-[#FA4616]" />
+                  <MessageSquare className="w-4 h-4 text-[#FF4D24]" />
                   Direct Inquiries
                 </h2>
                 <span className="text-xs text-aurora-text-secondary">
@@ -211,7 +211,7 @@ export const ContactView: React.FC = () => {
                 {/* Full Name */}
                 <div className="space-y-1.5">
                   <label htmlFor="contact-name" className="block text-xs font-semibold text-aurora-text-primary">
-                    Full Name <span className="text-[#FA4616]">*</span>
+                    Full Name <span className="text-[#FF4D24]">*</span>
                   </label>
                   <input
                     id="contact-name"
@@ -220,7 +220,7 @@ export const ContactView: React.FC = () => {
                     onChange={e => setFormData({ ...formData, name: e.target.value })}
                     placeholder="e.g. Shobhit Yadav"
                     disabled={isSubmitting}
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 transition-all ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 transition-all ${
                       errors.name ? 'border-red-500' : 'border-aurora-border'
                     }`}
                   />
@@ -234,7 +234,7 @@ export const ContactView: React.FC = () => {
                 {/* Email Address */}
                 <div className="space-y-1.5">
                   <label htmlFor="contact-email" className="block text-xs font-semibold text-aurora-text-primary">
-                    Email Address <span className="text-[#FA4616]">*</span>
+                    Email Address <span className="text-[#FF4D24]">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -243,7 +243,7 @@ export const ContactView: React.FC = () => {
                     onChange={e => setFormData({ ...formData, email: e.target.value })}
                     placeholder="name@example.com"
                     disabled={isSubmitting}
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 transition-all ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 transition-all ${
                       errors.email ? 'border-red-500' : 'border-aurora-border'
                     }`}
                   />
@@ -267,7 +267,7 @@ export const ContactView: React.FC = () => {
                     value={formData.category}
                     onChange={e => setFormData({ ...formData, category: e.target.value })}
                     disabled={isSubmitting}
-                    className="w-full px-3 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40"
+                    className="w-full px-3 py-2.5 rounded-xl bg-aurora-bg-surface border border-aurora-border text-xs sm:text-sm text-aurora-text-primary focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40"
                   >
                     <option value="general">General Inquiry</option>
                     <option value="technical">Technical Support</option>
@@ -280,7 +280,7 @@ export const ContactView: React.FC = () => {
                 {/* Subject */}
                 <div className="sm:col-span-2 space-y-1.5">
                   <label htmlFor="contact-subject" className="block text-xs font-semibold text-aurora-text-primary">
-                    Subject Line <span className="text-[#FA4616]">*</span>
+                    Subject Line <span className="text-[#FF4D24]">*</span>
                   </label>
                   <input
                     id="contact-subject"
@@ -289,7 +289,7 @@ export const ContactView: React.FC = () => {
                     onChange={e => setFormData({ ...formData, subject: e.target.value })}
                     placeholder="Brief summary of your question"
                     disabled={isSubmitting}
-                    className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 transition-all ${
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 transition-all ${
                       errors.subject ? 'border-red-500' : 'border-aurora-border'
                     }`}
                   />
@@ -305,7 +305,7 @@ export const ContactView: React.FC = () => {
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <label htmlFor="contact-message" className="block text-xs font-semibold text-aurora-text-primary">
-                    Message <span className="text-[#FA4616]">*</span>
+                    Message <span className="text-[#FF4D24]">*</span>
                   </label>
                   <span className={`text-[11px] ${formData.message.length > 2900 ? 'text-amber-500' : 'text-aurora-text-secondary'}`}>
                     {formData.message.length} / 3000
@@ -318,7 +318,7 @@ export const ContactView: React.FC = () => {
                   onChange={e => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Tell us more about how we can help, what question you have, or what you experienced..."
                   disabled={isSubmitting}
-                  className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FA4616]/40 resize-y transition-all ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl bg-aurora-bg-surface border text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary/50 focus:outline-none focus:ring-2 focus:ring-[#FF4D24]/40 resize-y transition-all ${
                     errors.message ? 'border-red-500' : 'border-aurora-border'
                   }`}
                 />
@@ -333,7 +333,7 @@ export const ContactView: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 px-6 rounded-xl bg-[#FA4616] hover:bg-[#e03d12] text-white font-semibold text-sm transition-all duration-150 flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed group"
+                className="w-full py-3 px-6 rounded-xl bg-[#FF4D24] hover:bg-[#e03d12] text-white font-semibold text-sm transition-all duration-150 flex items-center justify-center gap-2 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed group"
               >
                 {isSubmitting ? (
                   <>
@@ -355,7 +355,7 @@ export const ContactView: React.FC = () => {
         <div className="lg:col-span-5 space-y-4">
           {/* Support Email Card */}
           <div className="p-5 rounded-2xl bg-aurora-bg-elevated border border-aurora-border space-y-3 shadow-sm">
-            <div className="w-10 h-10 rounded-xl bg-[#FA4616]/10 text-[#FA4616] border border-[#FA4616]/20 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#FF4D24]/10 text-[#FF4D24] border border-[#FF4D24]/20 flex items-center justify-center">
               <Mail className="w-5 h-5" />
             </div>
             <div className="space-y-1">
@@ -367,7 +367,7 @@ export const ContactView: React.FC = () => {
               </p>
               <a
                 href="mailto:seekhsetuteam@gmail.com"
-                className="inline-block text-xs sm:text-sm font-mono font-semibold text-[#FA4616] hover:underline pt-1"
+                className="inline-block text-xs sm:text-sm font-mono font-semibold text-[#FF4D24] hover:underline pt-1"
               >
                 seekhsetuteam@gmail.com
               </a>
@@ -401,7 +401,7 @@ export const ContactView: React.FC = () => {
                 className="w-full flex items-center justify-between p-2.5 rounded-xl bg-aurora-bg-surface hover:bg-aurora-bg-surface/80 border border-aurora-border text-xs text-aurora-text-primary transition-colors text-left"
               >
                 <span className="flex items-center gap-2 font-medium">
-                  <HelpCircle className="w-3.5 h-3.5 text-[#FA4616]" />
+                  <HelpCircle className="w-3.5 h-3.5 text-[#FF4D24]" />
                   Frequently Asked Questions
                 </span>
                 <span className="text-[11px] text-aurora-text-secondary">View FAQs →</span>

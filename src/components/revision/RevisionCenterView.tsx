@@ -103,7 +103,7 @@ export const RevisionCenterView: React.FC = () => {
             onClick={() => setActiveTab(tab.id as any)}
             className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${
               activeTab === tab.id
-                ? 'bg-aurora-bg-elevated text-[#FA4616] border border-[#FA4616]/40 shadow-sm'
+                ? 'bg-aurora-bg-elevated text-[#FF4D24] border border-[#FF4D24]/40 shadow-sm'
                 : 'text-aurora-text-secondary hover:text-aurora-text-primary'
             }`}
           >
@@ -128,7 +128,7 @@ export const RevisionCenterView: React.FC = () => {
               value={newTaskTitle}
               onChange={e => setNewTaskTitle(e.target.value)}
               placeholder="Add revision task (e.g. Re-solve Two Pointers Container with Water)..."
-              className="flex-1 bg-aurora-bg-surface border border-aurora-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FA4616]"
+              className="flex-1 bg-aurora-bg-surface border border-aurora-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-aurora-text-primary placeholder:text-aurora-text-secondary outline-none focus:border-[#FF4D24]"
             />
             <select
               value={newTaskDay}
@@ -143,7 +143,7 @@ export const RevisionCenterView: React.FC = () => {
             </select>
             <button
               type="submit"
-              className="flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#FA4616] hover:bg-[#E03D0F] text-white shadow-md shadow-orange-500/20 transition-all whitespace-nowrap hover:-translate-y-0.5 active:translate-y-0"
+              className="flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#FF4D24] hover:bg-[#E53E17] text-white shadow-md shadow-orange-500/20 transition-all whitespace-nowrap hover:-translate-y-0.5 active:translate-y-0"
             >
               <Plus className="w-4 h-4" />
               <span>Add Task</span>
@@ -169,7 +169,7 @@ export const RevisionCenterView: React.FC = () => {
                   <span className={`truncate ${task.completed ? 'line-through text-aurora-text-secondary' : 'text-aurora-text-primary font-medium'}`}>
                     {task.title}
                   </span>
-                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-aurora-bg-elevated border border-aurora-border text-[#FA4616]">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-aurora-bg-elevated border border-aurora-border text-[#FF4D24]">
                     Day {task.dayNumber}
                   </span>
                 </button>
@@ -177,7 +177,7 @@ export const RevisionCenterView: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => navigateToDay(task.dayNumber, task.topicId)}
-                    className="p-1.5 text-aurora-text-secondary hover:text-[#FA4616] transition-colors"
+                    className="p-1.5 text-aurora-text-secondary hover:text-[#FF4D24] transition-colors"
                     title="Open study workspace"
                   >
                     <ArrowRight className="w-4 h-4" />
@@ -219,7 +219,7 @@ export const RevisionCenterView: React.FC = () => {
                   className="p-5 rounded-xl bg-aurora-bg-elevated border border-aurora-border hover:border-aurora-indigo/50 cursor-pointer transition-all group bubble-card"
                 >
                   <div className="flex items-center justify-between mb-2.5">
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-aurora-bg-surface text-[#FA4616] border border-aurora-border">
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-aurora-bg-surface text-[#FF4D24] border border-aurora-border">
                       Day {day.dayNumber}
                     </span>
                     <button
@@ -232,7 +232,7 @@ export const RevisionCenterView: React.FC = () => {
                       <Star className="w-4 h-4 fill-amber-400" />
                     </button>
                   </div>
-                  <h4 className="text-sm sm:text-base font-bold text-aurora-text-primary group-hover:text-[#FA4616] transition-colors">
+                  <h4 className="text-sm sm:text-base font-bold text-aurora-text-primary group-hover:text-[#FF4D24] transition-colors">
                     {day.title}
                   </h4>
                   <p className="text-xs sm:text-sm text-aurora-text-secondary line-clamp-2 mt-1.5 leading-relaxed">
@@ -250,7 +250,7 @@ export const RevisionCenterView: React.FC = () => {
         <div className="space-y-3.5">
           <div className="flex items-center justify-between px-1">
             <h3 className="text-xs sm:text-sm font-bold text-aurora-text-primary uppercase tracking-wider flex items-center gap-2">
-              <Bookmark className="w-4 h-4 text-[#FA4616]" />
+              <Bookmark className="w-4 h-4 text-[#FF4D24]" />
               <span>Bookmarked Lessons ({bookmarkedConcepts.length})</span>
             </h3>
           </div>
@@ -399,7 +399,7 @@ export const RevisionCenterView: React.FC = () => {
                   key={key}
                   className="p-5 rounded-xl bg-aurora-bg-elevated border border-aurora-border space-y-2 bubble-card"
                 >
-                  <div className="text-xs font-mono font-bold text-[#FA4616]">
+                  <div className="text-xs font-mono font-bold text-[#FF4D24]">
                     {key}
                   </div>
                   <p className="text-xs sm:text-sm text-aurora-text-primary whitespace-pre-wrap leading-relaxed">
