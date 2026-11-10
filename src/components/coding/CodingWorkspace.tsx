@@ -41,8 +41,18 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
     setAiCurrentContext
   } = useStudy();
 
+  const getDraftCode = (lang: SupportedLanguage, q: CodingQuestion): string => {
+    try {
+      const saved = localStorage.getItem(`seekhsetu_code_${q.id}_${lang}`);
+      if (saved !== null && saved !== undefined) return saved;
+    } catch {
+      // ignore storage error
+    }
+    return q.starterTemplates[lang] || '';
+  };
+
   const [language, setLanguage] = useState<SupportedLanguage>('javascript');
-  const [code, setCode] = useState<string>(question.starterTemplates.javascript);
+  const [code, setCode] = useState<string>(() => getDraftCode('javascript', question));
 
   // Left Pane Active Tab
   const [activeLeftTab, setActiveLeftTab] = useState<'description' | 'hints' | 'solution' | 'submissions'>('description');
@@ -65,10 +75,20 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
   // Copy code feedback
   const [copiedSolution, setCopiedSolution] = useState(false);
 
-  // Sync starter template when language changes
+  // Sync draft or starter template when language or question changes
   useEffect(() => {
-    setCode(question.starterTemplates[language] || '');
+    setCode(getDraftCode(language, question));
   }, [language, question]);
+
+  const handleCodeChange = (newCode: string | undefined) => {
+    const val = newCode || '';
+    setCode(val);
+    try {
+      localStorage.setItem(`seekhsetu_code_${question.id}_${language}`, val);
+    } catch {
+      // ignore storage error
+    }
+  };
 
   // Sync AI current context so the global doubt assistant is instantly aware of current code!
   useEffect(() => {
@@ -149,7 +169,12 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
 
   const handleResetStarter = () => {
     if (window.confirm('Reset code to starter template? Your unsaved edits will be discarded.')) {
-      setCode(question.starterTemplates[language]);
+      try {
+        localStorage.removeItem(`seekhsetu_code_${question.id}_${language}`);
+      } catch {
+        // ignore
+      }
+      setCode(question.starterTemplates[language] || '');
     }
   };
 
@@ -507,7 +532,7 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
               height="100%"
               language={language === 'sql' ? 'sql' : language === 'cpp' ? 'cpp' : language}
               value={code}
-              onChange={val => setCode(val || '')}
+              onChange={handleCodeChange}
               theme="vs-dark"
               options={{
                 fontSize: 13,

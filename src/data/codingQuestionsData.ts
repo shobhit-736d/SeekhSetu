@@ -24,40 +24,24 @@ You can return the answer in any order (indices formatted as an array/list).`,
       'Only one valid answer exists.'
     ],
     starterTemplates: {
-      javascript: `function twoSum(nums, target) {
-  // Write your solution here
-  const map = new Map();
-  for (let i = 0; i < nums.length; i++) {
-    const diff = target - nums[i];
-    if (map.has(diff)) {
-      return [map.get(diff), i];
-    }
-    map.set(nums[i], i);
-  }
-  return [];
+      javascript: `/**
+ * @param {number[]} nums
+ * @param {number} target
+ * @return {number[]}
+ */
+function twoSum(nums, target) {
+  // Write your code here
+  
 }`,
       python: `def two_sum(nums, target):
-    # Write your solution here
-    seen = {}
-    for i, num in enumerate(nums):
-        diff = target - num
-        if diff in seen:
-            return [seen[diff], i]
-        seen[num] = i
-    return []`,
+    # Write your code here
+    pass`,
       java: `import java.util.*;
 
 class Solution {
     public int[] twoSum(int[] nums, int target) {
-        Map<Integer, Integer> map = new HashMap<>();
-        for (int i = 0; i < nums.length; i++) {
-            int complement = target - nums[i];
-            if (map.containsKey(complement)) {
-                return new int[] { map.get(complement), i };
-            }
-            map.put(nums[i], i);
-        }
-        return new int[] {};
+        // Write your code here
+        return new int[]{};
     }
 }`,
       cpp: `#include <vector>
@@ -67,21 +51,12 @@ using namespace std;
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        unordered_map<int, int> seen;
-        for (int i = 0; i < nums.size(); i++) {
-            int diff = target - nums[i];
-            if (seen.count(diff)) {
-                return {seen[diff], i};
-            }
-            seen[nums[i]] = i;
-        }
+        // Write your code here
         return {};
     }
 };`,
-      sql: `-- SQL problem variant: Find pairs with matching target
-SELECT a.id AS id1, b.id AS id2
-FROM Numbers a
-JOIN Numbers b ON a.id < b.id AND a.val + b.val = 9;`
+      sql: `-- Write your SQL query here
+SELECT `
     },
     testCases: [
       {
@@ -194,48 +169,37 @@ Return the maximum profit you can achieve from this transaction. If you cannot a
       '0 <= prices[i] <= 10^4'
     ],
     starterTemplates: {
-      javascript: `function maxProfit(prices) {
-  // Write your solution here
-  let minPrice = Infinity;
-  let maxProfit = 0;
-  for (const price of prices) {
-    if (price < minPrice) minPrice = price;
-    else if (price - minPrice > maxProfit) maxProfit = price - minPrice;
-  }
-  return maxProfit;
+      javascript: `/**
+ * @param {number[]} prices
+ * @return {number}
+ */
+function maxProfit(prices) {
+  // Write your code here
+  
 }`,
       python: `def max_profit(prices):
-    min_price = float('inf')
-    max_p = 0
-    for p in prices:
-        if p < min_price:
-            min_price = p
-        elif p - min_price > max_p:
-            max_p = p - min_price
-    return max_p`,
+    # Write your code here
+    pass`,
       java: `class Solution {
     public int maxProfit(int[] prices) {
-        int minPrice = Integer.MAX_VALUE;
-        int maxProfit = 0;
-        for (int price : prices) {
-            if (price < minPrice) minPrice = price;
-            else if (price - minPrice > maxProfit) maxProfit = price - minPrice;
-        }
-        return maxProfit;
+        // Write your code here
+        return 0;
     }
 }`,
-      cpp: `class Solution {
+      cpp: `#include <vector>
+#include <climits>
+#include <algorithm>
+using namespace std;
+
+class Solution {
 public:
     int maxProfit(vector<int>& prices) {
-        int minPrice = INT_MAX, maxP = 0;
-        for (int p : prices) {
-            minPrice = min(minPrice, p);
-            maxP = max(maxP, p - minPrice);
-        }
-        return maxP;
+        // Write your code here
+        return 0;
     }
 };`,
-      sql: `-- Not applicable directly`
+      sql: `-- Write your SQL query here
+SELECT 0;`
     },
     testCases: [
       {
@@ -325,44 +289,36 @@ A subarray is a contiguous non-empty sequence of elements within an array.`,
       '-10^4 <= nums[i] <= 10^4'
     ],
     starterTemplates: {
-      javascript: `function maxSubArray(nums) {
-  let maxCurrent = nums[0];
-  let maxGlobal = nums[0];
-  for (let i = 1; i < nums.length; i++) {
-    maxCurrent = Math.max(nums[i], maxCurrent + nums[i]);
-    if (maxCurrent > maxGlobal) maxGlobal = maxCurrent;
-  }
-  return maxGlobal;
+      javascript: `/**
+ * @param {number[]} nums
+ * @return {number}
+ */
+function maxSubArray(nums) {
+  // Write your code here
+  
 }`,
       python: `def max_sub_array(nums):
-    current_sum = nums[0]
-    best_sum = nums[0]
-    for x in nums[1:]:
-        current_sum = max(x, current_sum + x)
-        best_sum = max(best_sum, current_sum)
-    return best_sum`,
+    # Write your code here
+    pass`,
       java: `class Solution {
     public int maxSubArray(int[] nums) {
-        int maxCur = nums[0], maxAll = nums[0];
-        for (int i = 1; i < nums.length; i++) {
-            maxCur = Math.max(nums[i], maxCur + nums[i]);
-            maxAll = Math.max(maxAll, maxCur);
-        }
-        return maxAll;
+        // Write your code here
+        return 0;
     }
 }`,
-      cpp: `class Solution {
+      cpp: `#include <vector>
+#include <algorithm>
+using namespace std;
+
+class Solution {
 public:
     int maxSubArray(vector<int>& nums) {
-        int cur = nums[0], res = nums[0];
-        for (size_t i = 1; i < nums.size(); ++i) {
-            cur = max(nums[i], cur + nums[i]);
-            res = max(res, cur);
-        }
-        return res;
+        // Write your code here
+        return 0;
     }
 };`,
-      sql: `-- SQL analytical window variation`
+      sql: `-- Write your SQL query here
+SELECT 0;`
     },
     testCases: [
       {
@@ -458,44 +414,37 @@ An Anagram is a word or phrase formed by rearranging the letters of a different 
       's and t consist of lowercase English letters.'
     ],
     starterTemplates: {
-      javascript: `function isAnagram(s, t) {
-  if (s.length !== t.length) return false;
-  const count = {};
-  for (const char of s) count[char] = (count[char] || 0) + 1;
-  for (const char of t) {
-    if (!count[char]) return false;
-    count[char]--;
-  }
-  return true;
+      javascript: `/**
+ * @param {string} s
+ * @param {string} t
+ * @return {boolean}
+ */
+function isAnagram(s, t) {
+  // Write your code here
+  
 }`,
       python: `def is_anagram(s, t):
-    if len(s) != len(t): return False
-    from collections import Counter
-    return Counter(s) == Counter(t)`,
+    # Write your code here
+    pass`,
       java: `class Solution {
     public boolean isAnagram(String s, String t) {
-        if (s.length() != t.length()) return false;
-        int[] freq = new int[26];
-        for (char c : s.toCharArray()) freq[c - 'a']++;
-        for (char c : t.toCharArray()) {
-            if (--freq[c - 'a'] < 0) return false;
-        }
-        return true;
+        // Write your code here
+        return false;
     }
 }`,
-      cpp: `class Solution {
+      cpp: `#include <string>
+#include <vector>
+using namespace std;
+
+class Solution {
 public:
     bool isAnagram(string s, string t) {
-        if (s.length() != t.length()) return false;
-        vector<int> count(26, 0);
-        for (char c : s) count[c - 'a']++;
-        for (char c : t) {
-            if (--count[c - 'a'] < 0) return false;
-        }
-        return true;
+        // Write your code here
+        return false;
     }
 };`,
-      sql: `-- SQL string equivalence`
+      sql: `-- Write your SQL query here
+SELECT 1;`
     },
     testCases: [
       {
@@ -584,61 +533,39 @@ A substring is a contiguous non-empty sequence of characters within a string.`,
       's consists of English letters, digits, symbols and spaces.'
     ],
     starterTemplates: {
-      javascript: `function lengthOfLongestSubstring(s) {
-  let maxLength = 0;
-  let left = 0;
-  const map = new Map();
-  for (let right = 0; right < s.length; right++) {
-    const char = s[right];
-    if (map.has(char) && map.get(char) >= left) {
-      left = map.get(char) + 1;
-    }
-    map.set(char, right);
-    maxLength = Math.max(maxLength, right - left + 1);
-  }
-  return maxLength;
+      javascript: `/**
+ * @param {string} s
+ * @return {number}
+ */
+function lengthOfLongestSubstring(s) {
+  // Write your code here
+  
 }`,
       python: `def length_of_longest_substring(s):
-    seen = {}
-    left = 0
-    max_len = 0
-    for right, char in enumerate(s):
-        if char in seen and seen[char] >= left:
-            left = seen[char] + 1
-        seen[char] = right
-        max_len = max(max_len, right - left + 1)
-    return max_len`,
-      java: `class Solution {
+    # Write your code here
+    pass`,
+      java: `import java.util.*;
+
+class Solution {
     public int lengthOfLongestSubstring(String s) {
-        int maxLen = 0, left = 0;
-        Map<Character, Integer> map = new HashMap<>();
-        for (int right = 0; right < s.length(); right++) {
-            char c = s.charAt(right);
-            if (map.containsKey(c) && map.get(c) >= left) {
-                left = map.get(c) + 1;
-            }
-            map.put(c, right);
-            maxLen = Math.max(maxLen, right - left + 1);
-        }
-        return maxLen;
+        // Write your code here
+        return 0;
     }
 }`,
-      cpp: `class Solution {
+      cpp: `#include <string>
+#include <unordered_map>
+#include <algorithm>
+using namespace std;
+
+class Solution {
 public:
     int lengthOfLongestSubstring(string s) {
-        unordered_map<char, int> seen;
-        int left = 0, maxLen = 0;
-        for (int right = 0; right < s.length(); right++) {
-            if (seen.count(s[right]) && seen[s[right]] >= left) {
-                left = seen[s[right]] + 1;
-            }
-            seen[s[right]] = right;
-            maxLen = max(maxLen, right - left + 1);
-        }
-        return maxLen;
+        // Write your code here
+        return 0;
     }
 };`,
-      sql: `-- Substring manipulation`
+      sql: `-- Write your SQL query here
+SELECT 0;`
     },
     testCases: [
       {
@@ -748,53 +675,65 @@ public:
       '-5000 <= Node.val <= 5000'
     ],
     starterTemplates: {
-      javascript: `function reverseList(head) {
-  let prev = null;
-  let curr = head;
-  while (curr !== null) {
-    const nextTemp = curr.next;
-    curr.next = prev;
-    prev = curr;
-    curr = nextTemp;
-  }
-  return prev;
+      javascript: `/**
+ * Definition for singly-linked list.
+ * function ListNode(val, next) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.next = (next===undefined ? null : next)
+ * }
+ */
+/**
+ * @param {ListNode} head
+ * @return {ListNode}
+ */
+function reverseList(head) {
+  // Write your code here
+  
 }`,
-      python: `def reverse_list(head):
-    prev = None
-    curr = head
-    while curr:
-        nxt = curr.next
-        curr.next = prev
-        prev = curr
-        curr = nxt
-    return prev`,
-      java: `class Solution {
+      python: `# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+
+def reverse_list(head):
+    # Write your code here
+    pass`,
+      java: `/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
     public ListNode reverseList(ListNode head) {
-        ListNode prev = null;
-        ListNode curr = head;
-        while (curr != null) {
-            ListNode next = curr.next;
-            curr.next = prev;
-            prev = curr;
-            curr = next;
-        }
-        return prev;
+        // Write your code here
+        return null;
     }
 }`,
-      cpp: `class Solution {
+      cpp: `/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
-        ListNode *prev = nullptr, *curr = head;
-        while (curr) {
-            ListNode *nxt = curr->next;
-            curr->next = prev;
-            prev = curr;
-            curr = nxt;
-        }
-        return prev;
+        // Write your code here
+        return nullptr;
     }
 };`,
-      sql: `-- Pointer reversal conceptually`
+      sql: `-- Write your SQL query here
+SELECT 0;`
     },
     testCases: [
       {
@@ -893,56 +832,38 @@ An input string is valid if:
       's consists of parentheses only "()[]{}"'
     ],
     starterTemplates: {
-      javascript: `function isValid(s) {
-  const stack = [];
-  const map = { ')': '(', '}': '{', ']': '[' };
-  for (const char of s) {
-    if (map[char]) {
-      if (stack.pop() !== map[char]) return false;
-    } else {
-      stack.push(char);
-    }
-  }
-  return stack.length === 0;
+      javascript: `/**
+ * @param {string} s
+ * @return {boolean}
+ */
+function isValid(s) {
+  // Write your code here
+  
 }`,
       python: `def is_valid(s):
-    stack = []
-    mapping = {")": "(", "}": "{", "]": "["}
-    for char in s:
-        if char in mapping:
-            top = stack.pop() if stack else '#'
-            if mapping[char] != top:
-                return False
-        else:
-            stack.append(char)
-    return not stack`,
-      java: `class Solution {
+    # Write your code here
+    pass`,
+      java: `import java.util.*;
+
+class Solution {
     public boolean isValid(String s) {
-        Stack<Character> stack = new Stack<>();
-        for (char c : s.toCharArray()) {
-            if (c == '(') stack.push(')');
-            else if (c == '{') stack.push('}');
-            else if (c == '[') stack.push(']');
-            else if (stack.isEmpty() || stack.pop() != c) return false;
-        }
-        return stack.isEmpty();
+        // Write your code here
+        return false;
     }
 }`,
-      cpp: `class Solution {
+      cpp: `#include <string>
+#include <stack>
+using namespace std;
+
+class Solution {
 public:
     bool isValid(string s) {
-        stack<char> st;
-        for (char c : s) {
-            if (c == '(') st.push(')');
-            else if (c == '{') st.push('}');
-            else if (c == '[') st.push(']');
-            else if (st.empty() || st.top() != c) return false;
-            else st.pop();
-        }
-        return st.empty();
+        // Write your code here
+        return false;
     }
 };`,
-      sql: `-- Stack simulation`
+      sql: `-- Write your SQL query here
+SELECT 1;`
     },
     testCases: [
       {
@@ -1050,38 +971,73 @@ Inverting a binary tree swaps the left and right child of every node throughout 
       '-100 <= Node.val <= 100'
     ],
     starterTemplates: {
-      javascript: `function invertTree(root) {
-  if (!root) return null;
-  const temp = root.left;
-  root.left = invertTree(root.right);
-  root.right = invertTree(temp);
-  return root;
+      javascript: `/**
+ * Definition for a binary tree node.
+ * function TreeNode(val, left, right) {
+ *     this.val = (val===undefined ? 0 : val)
+ *     this.left = (left===undefined ? null : left)
+ *     this.right = (right===undefined ? null : right)
+ * }
+ */
+/**
+ * @param {TreeNode} root
+ * @return {TreeNode}
+ */
+function invertTree(root) {
+  // Write your code here
+  
 }`,
-      python: `def invert_tree(root):
-    if not root:
-        return None
-    root.left, root.right = invert_tree(root.right), invert_tree(root.left)
-    return root`,
-      java: `class Solution {
+      python: `# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+def invert_tree(root):
+    # Write your code here
+    pass`,
+      java: `/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
     public TreeNode invertTree(TreeNode root) {
-        if (root == null) return null;
-        TreeNode temp = root.left;
-        root.left = invertTree(root.right);
-        root.right = invertTree(temp);
-        return root;
+        // Write your code here
+        return null;
     }
 }`,
-      cpp: `class Solution {
+      cpp: `/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+class Solution {
 public:
     TreeNode* invertTree(TreeNode* root) {
-        if (!root) return nullptr;
-        swap(root->left, root->right);
-        invertTree(root->left);
-        invertTree(root->right);
-        return root;
+        // Write your code here
+        return nullptr;
     }
 };`,
-      sql: `-- Hierarchical tree query`
+      sql: `-- Write your SQL query here
+SELECT 0;`
     },
     testCases: [
       {
@@ -1161,49 +1117,35 @@ Each time you can either climb \`1\` or \`2\` steps. In how many distinct ways c
       '1 <= n <= 45'
     ],
     starterTemplates: {
-      javascript: `function climbStairs(n) {
-  if (n <= 2) return n;
-  let first = 1;
-  let second = 2;
-  for (let i = 3; i <= n; i++) {
-    const third = first + second;
-    first = second;
-    second = third;
-  }
-  return second;
+      javascript: `/**
+ * @param {number} n
+ * @return {number}
+ */
+function climbStairs(n) {
+  // Write your code here
+  
 }`,
       python: `def climb_stairs(n):
-    if n <= 2: return n
-    a, b = 1, 2
-    for _ in range(3, n + 1):
-        a, b = b, a + b
-    return b`,
+    # Write your code here
+    pass`,
       java: `class Solution {
     public int climbStairs(int n) {
-        if (n <= 2) return n;
-        int a = 1, b = 2;
-        for (int i = 3; i <= n; i++) {
-            int c = a + b;
-            a = b;
-            b = c;
-        }
-        return b;
+        // Write your code here
+        return 0;
     }
 }`,
-      cpp: `class Solution {
+      cpp: `#include <vector>
+using namespace std;
+
+class Solution {
 public:
     int climbStairs(int n) {
-        if (n <= 2) return n;
-        int a = 1, b = 2;
-        for (int i = 3; i <= n; ++i) {
-            int c = a + b;
-            a = b;
-            b = c;
-        }
-        return b;
+        // Write your code here
+        return 0;
     }
 };`,
-      sql: `-- Recursive CTE Fibonacci`
+      sql: `-- Write your SQL query here
+SELECT 0;`
     },
     testCases: [
       {
@@ -1301,54 +1243,36 @@ You must write an algorithm with \`O(log n)\` runtime complexity.`,
       'nums is sorted in ascending order.'
     ],
     starterTemplates: {
-      javascript: `function search(nums, target) {
-  let low = 0;
-  let high = nums.length - 1;
-  while (low <= high) {
-    const mid = Math.floor(low + (high - low) / 2);
-    if (nums[mid] === target) return mid;
-    else if (nums[mid] < target) low = mid + 1;
-    else high = mid - 1;
-  }
-  return -1;
+      javascript: `/**
+ * @param {number[]} nums
+ * @param {number} target
+ * @return {number}
+ */
+function search(nums, target) {
+  // Write your code here
+  
 }`,
       python: `def search(nums, target):
-    low, high = 0, len(nums) - 1
-    while low <= high:
-        mid = (low + high) // 2
-        if nums[mid] == target:
-            return mid
-        elif nums[mid] < target:
-            low = mid + 1
-        else:
-            high = mid - 1
-    return -1`,
+    # Write your code here
+    pass`,
       java: `class Solution {
     public int search(int[] nums, int target) {
-        int l = 0, r = nums.length - 1;
-        while (l <= r) {
-            int mid = l + (r - l) / 2;
-            if (nums[mid] == target) return mid;
-            if (nums[mid] < target) l = mid + 1;
-            else r = mid - 1;
-        }
+        // Write your code here
         return -1;
     }
 }`,
-      cpp: `class Solution {
+      cpp: `#include <vector>
+using namespace std;
+
+class Solution {
 public:
     int search(vector<int>& nums, int target) {
-        int l = 0, r = nums.size() - 1;
-        while (l <= r) {
-            int m = l + (r - l) / 2;
-            if (nums[m] == target) return m;
-            if (nums[m] < target) l = m + 1;
-            else r = m - 1;
-        }
+        // Write your code here
         return -1;
     }
 };`,
-      sql: `-- SQL search equivalent`
+      sql: `-- Write your SQL query here
+SELECT 0;`
     },
     testCases: [
       {
@@ -1447,33 +1371,39 @@ Table: \`Employee\`
       'Each row of this table contains information about the salary of an employee.'
     ],
     starterTemplates: {
-      sql: `SELECT (
-  SELECT DISTINCT salary 
-  FROM Employee 
-  ORDER BY salary DESC 
-  LIMIT 1 OFFSET 1
-) AS SecondHighestSalary;`,
-      javascript: `// In JavaScript array representation:
+      sql: `-- Write your SQL query to find the second highest distinct salary.
+-- Table: Employee (id INT, salary INT)
+SELECT `,
+      javascript: `/**
+ * @param {Array<{id: number, salary: number}>} employees
+ * @return {number|null}
+ */
 function secondHighestSalary(employees) {
-  const uniqueSalaries = Array.from(new Set(employees.map(e => e.salary)));
-  uniqueSalaries.sort((a, b) => b - a);
-  return uniqueSalaries.length >= 2 ? uniqueSalaries[1] : null;
+  // Write your code here
+  
 }`,
       python: `def second_highest_salary(employee_df):
-    unique = sorted(employee_df['salary'].drop_duplicates().tolist(), reverse=True)
-    return unique[1] if len(unique) >= 2 else None`,
-      java: `// Equivalent stream collection in Java
-public Integer getSecondHighest(List<Integer> salaries) {
-    return salaries.stream().distinct().sorted(Comparator.reverseOrder()).skip(1).findFirst().orElse(null);
+    # Write your code here
+    pass`,
+      java: `import java.util.*;
+
+class Solution {
+    public Integer getSecondHighest(List<Integer> salaries) {
+        // Write your code here
+        return null;
+    }
 }`,
-      cpp: `// Equivalent logic
-int getSecondHighest(vector<int>& v) {
-    set<int> s(v.begin(), v.end());
-    if (s.size() < 2) return -1;
-    auto it = s.rbegin();
-    it++;
-    return *it;
-}`
+      cpp: `#include <vector>
+#include <set>
+using namespace std;
+
+class Solution {
+public:
+    int getSecondHighest(vector<int>& v) {
+        // Write your code here
+        return -1;
+    }
+};`
     },
     testCases: [
       {
@@ -1547,53 +1477,39 @@ You may assume that you have an infinite number of each kind of coin.`,
       '0 <= amount <= 10^4'
     ],
     starterTemplates: {
-      javascript: `function coinChange(coins, amount) {
-  const dp = new Array(amount + 1).fill(Infinity);
-  dp[0] = 0;
-  for (let i = 1; i <= amount; i++) {
-    for (const coin of coins) {
-      if (i - coin >= 0) {
-        dp[i] = Math.min(dp[i], dp[i - coin] + 1);
-      }
-    }
-  }
-  return dp[amount] === Infinity ? -1 : dp[amount];
+      javascript: `/**
+ * @param {number[]} coins
+ * @param {number} amount
+ * @return {number}
+ */
+function coinChange(coins, amount) {
+  // Write your code here
+  
 }`,
       python: `def coin_change(coins, amount):
-    dp = [float('inf')] * (amount + 1)
-    dp[0] = 0
-    for i in range(1, amount + 1):
-        for c in coins:
-            if i - c >= 0:
-                dp[i] = min(dp[i], dp[i - c] + 1)
-    return dp[amount] if dp[amount] != float('inf') else -1`,
-      java: `class Solution {
+    # Write your code here
+    pass`,
+      java: `import java.util.*;
+
+class Solution {
     public int coinChange(int[] coins, int amount) {
-        int[] dp = new int[amount + 1];
-        Arrays.fill(dp, amount + 1);
-        dp[0] = 0;
-        for (int i = 1; i <= amount; i++) {
-            for (int c : coins) {
-                if (i - c >= 0) dp[i] = Math.min(dp[i], dp[i - c] + 1);
-            }
-        }
-        return dp[amount] > amount ? -1 : dp[amount];
+        // Write your code here
+        return -1;
     }
 }`,
-      cpp: `class Solution {
+      cpp: `#include <vector>
+#include <algorithm>
+using namespace std;
+
+class Solution {
 public:
     int coinChange(vector<int>& coins, int amount) {
-        vector<int> dp(amount + 1, amount + 1);
-        dp[0] = 0;
-        for (int i = 1; i <= amount; ++i) {
-            for (int c : coins) {
-                if (i - c >= 0) dp[i] = min(dp[i], dp[i - c] + 1);
-            }
-        }
-        return dp[amount] > amount ? -1 : dp[amount];
+        // Write your code here
+        return -1;
     }
 };`,
-      sql: `-- DP optimization`
+      sql: `-- Write your SQL query here
+SELECT 0;`
     },
     testCases: [
       {
