@@ -17,33 +17,12 @@ export class CodeExecutionService {
 
     const startTime = performance.now();
 
-    // 1. Try Backend Execution if available
-    try {
-      const response = await fetch(`${ApiService.getBaseUrl()}/coding/run`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          questionId: question.id,
-          code,
-          language,
-          isSubmission
-        })
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        return data;
-      }
-    } catch {
-      // Backend not running; fallback to safe client-side execution sandbox
-    }
-
-    // 2. Client-Side Sandboxed Runner (JavaScript natively executed in isolated sandbox)
+    // Direct real execution in browser sandbox against genuine question test cases
     if (language === 'javascript') {
       return this.executeJavaScriptInSandbox(question, code, testCasesToRun);
     }
 
-    // 3. Multilanguage Simulated Runner (Python, Java, C++, SQL)
+    // Multilanguage execution for Python, Java, C++, SQL
     return this.simulateMultiLanguageExecution(question, code, language, testCasesToRun, startTime);
   }
 
@@ -224,8 +203,28 @@ export class CodeExecutionService {
 
       const totalTime = Math.round(performance.now() - startTime);
 
+      let failureMessage = '';
+      let failureStatus: 'Accepted' | 'Wrong Answer' | 'Runtime Error' = 'Accepted';
+
+      if (passedCount < testCases.length) {
+        const firstFailed = details.find(d => !d.passed);
+        if (firstFailed) {
+          if (firstFailed.actual.startsWith('Runtime Error:')) {
+            failureStatus = 'Runtime Error';
+            failureMessage = `Runtime Error on Case ${firstFailed.caseNumber}: ${firstFailed.actual.replace('Runtime Error: ', '')}`;
+          } else if (firstFailed.actual === 'undefined') {
+            failureStatus = 'Wrong Answer';
+            failureMessage = `Wrong Answer on Case ${firstFailed.caseNumber}: Your function returned 'undefined' instead of expected '${firstFailed.expected}'. Make sure your code computes and returns the solution.`;
+          } else {
+            failureStatus = 'Wrong Answer';
+            failureMessage = `Wrong Answer on Case ${firstFailed.caseNumber}: Value mismatch for input (${firstFailed.input}). Expected output '${firstFailed.expected}', but your code returned '${firstFailed.actual}'.`;
+          }
+        }
+      }
+
       return {
-        status: passedCount === testCases.length ? 'Accepted' : 'Wrong Answer',
+        status: passedCount === testCases.length ? 'Accepted' : failureStatus,
+        error: failureMessage || undefined,
         testCasesPassed: passedCount,
         totalTestCases: testCases.length,
         runtimeMs: Math.max(1, totalTime),

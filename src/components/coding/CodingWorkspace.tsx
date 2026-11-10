@@ -16,6 +16,7 @@ import {
   Sparkles,
   CheckCircle2,
   XCircle,
+  AlertTriangle,
   Lightbulb,
   FileText,
   History,
@@ -559,36 +560,54 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
                       : 'text-aurora-text-secondary hover:text-aurora-text-primary'
                   }`}
                 >
-                  Testcases
+                  Test Cases
                 </button>
 
                 <button
                   onClick={() => setActiveConsoleTab('runOutput')}
-                  className={`px-3 py-1.5 rounded-t-lg text-xs font-bold transition-colors ${
+                  className={`px-3 py-1.5 rounded-t-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
                     activeConsoleTab === 'runOutput'
                       ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FF4D24]'
                       : 'text-aurora-text-secondary hover:text-aurora-text-primary'
                   }`}
                 >
-                  Run Output {runResult && `(${runResult.status})`}
+                  <span>Run Result</span>
+                  {runResult && (
+                    <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
+                      runResult.status === 'Accepted'
+                        ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+                        : 'bg-rose-500/20 text-rose-600 dark:text-rose-400'
+                    }`}>
+                      {runResult.status === 'Accepted' ? 'Accepted' : 'Failed'}
+                    </span>
+                  )}
                 </button>
 
                 <button
                   onClick={() => setActiveConsoleTab('submissionResults')}
-                  className={`px-3 py-1.5 rounded-t-lg text-xs font-bold transition-colors ${
+                  className={`px-3 py-1.5 rounded-t-lg text-xs font-bold transition-colors flex items-center gap-1.5 ${
                     activeConsoleTab === 'submissionResults'
                       ? 'bg-aurora-bg-elevated text-aurora-text-primary border-t-2 border-[#FF4D24]'
                       : 'text-aurora-text-secondary hover:text-aurora-text-primary'
                   }`}
                 >
-                  Submission Result {submissionResult && `(${submissionResult.status})`}
+                  <span>Submission</span>
+                  {submissionResult && (
+                    <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
+                      submissionResult.status === 'Accepted'
+                        ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+                        : 'bg-rose-500/20 text-rose-600 dark:text-rose-400'
+                    }`}>
+                      {submissionResult.status === 'Accepted' ? 'Accepted' : 'Failed'}
+                    </span>
+                  )}
                 </button>
               </div>
 
               {/* Status Badge in Console */}
               {(runResult || submissionResult) && (
                 <div className="text-[11px] font-mono text-aurora-text-secondary pr-2">
-                  {(submissionResult || runResult)?.runtimeMs} ms
+                  {(activeConsoleTab === 'submissionResults' ? submissionResult : runResult)?.runtimeMs} ms
                 </div>
               )}
             </div>
@@ -618,13 +637,13 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
                     <div className="space-y-2 pt-1">
                       <div>
                         <span className="text-[10px] text-aurora-text-secondary uppercase">Input:</span>
-                        <div className="p-2.5 rounded-lg bg-aurora-bg-primary border border-aurora-border text-aurora-text-primary mt-1">
+                        <div className="p-2.5 rounded-lg bg-aurora-bg-primary border border-aurora-border text-aurora-text-primary mt-1 select-all font-mono">
                           {question.testCases[activeTestcaseIdx].input}
                         </div>
                       </div>
                       <div>
                         <span className="text-[10px] text-aurora-text-secondary uppercase">Expected Output:</span>
-                        <div className="p-2.5 rounded-lg bg-aurora-bg-primary border border-aurora-border text-emerald-400 mt-1">
+                        <div className="p-2.5 rounded-lg bg-aurora-bg-primary border border-aurora-border text-emerald-500 dark:text-emerald-400 font-bold mt-1 select-all font-mono">
                           {question.testCases[activeTestcaseIdx].expectedOutput}
                         </div>
                       </div>
@@ -637,48 +656,80 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
               {activeConsoleTab === 'runOutput' && (
                 <div>
                   {!runResult ? (
-                    <div className="text-aurora-text-secondary pt-6 text-center">
-                      Click "Run Code" above to execute solution against sample test cases.
+                    <div className="text-aurora-text-secondary pt-8 text-center space-y-1">
+                      <p className="font-semibold">No run executed yet.</p>
+                      <p className="text-[11px]">Click "Run Code" in the top bar to test your implementation against test cases.</p>
                     </div>
                   ) : (
                     <div className="space-y-3">
-                      <div className="flex items-center gap-2">
-                        {runResult.status === 'Accepted' ? (
-                          <span className="text-emerald-400 font-bold flex items-center gap-1">
-                            <CheckCircle2 className="w-4 h-4" /> All Sample Cases Passed
-                          </span>
-                        ) : (
-                          <span className="text-rose-400 font-bold flex items-center gap-1">
-                            <XCircle className="w-4 h-4" /> {runResult.status}
-                          </span>
-                        )}
-                        <span className="text-aurora-text-secondary text-[11px]">
-                          ({runResult.testCasesPassed}/{runResult.totalTestCases} passed in {runResult.runtimeMs}ms)
-                        </span>
-                      </div>
-
-                      {runResult.error && (
-                        <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
-                          {runResult.error}
+                      {/* Alert Box: Green for All Passed vs Red for Failures */}
+                      {runResult.status === 'Accepted' ? (
+                        <div className="p-3.5 rounded-xl bg-emerald-500/15 border-2 border-emerald-500/40 text-emerald-600 dark:text-emerald-400 space-y-1">
+                          <div className="flex items-center gap-2 font-bold text-sm">
+                            <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                            <span>All Test Cases Passed!</span>
+                          </div>
+                          <p className="text-[11px] text-emerald-700 dark:text-emerald-300">
+                            Your code returned the correct expected output for {runResult.testCasesPassed} of {runResult.totalTestCases} test cases in {runResult.runtimeMs}ms.
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="p-3.5 rounded-xl bg-rose-500/15 border-2 border-rose-500/50 text-rose-600 dark:text-rose-400 space-y-2 shadow-xs">
+                          <div className="flex items-center gap-2 font-extrabold text-sm text-rose-500 dark:text-rose-400">
+                            <AlertTriangle className="w-5 h-5 text-rose-500 shrink-0 animate-bounce" />
+                            <span>RED ALERT: {runResult.status}</span>
+                          </div>
+                          <p className="text-[11px] text-rose-700 dark:text-rose-300 font-semibold">
+                            Only {runResult.testCasesPassed} of {runResult.totalTestCases} test cases passed. Review the problem description and debug your code logic.
+                          </p>
+                          {runResult.error && (
+                            <div className="p-2.5 rounded-lg bg-black/50 border border-rose-500/40 text-rose-300 text-xs font-mono leading-relaxed">
+                              {runResult.error}
+                            </div>
+                          )}
                         </div>
                       )}
 
-                      {runResult.details?.map(d => (
-                        <div
-                          key={d.caseNumber}
-                          className={`p-3 rounded-lg border ${d.passed ? 'bg-aurora-bg-surface border-aurora-border' : 'bg-rose-500/10 border-rose-500/30'} space-y-1`}
-                        >
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span className="font-bold">Case {d.caseNumber}</span>
-                            <span className={d.passed ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
-                              {d.passed ? 'PASSED' : 'FAILED'}
-                            </span>
+                      {/* Individual Test Case Results */}
+                      <div className="space-y-2 pt-1">
+                        {runResult.details?.map(d => (
+                          <div
+                            key={d.caseNumber}
+                            className={`p-3.5 rounded-xl border transition-all space-y-1.5 ${
+                              d.passed
+                                ? 'bg-emerald-500/5 border-emerald-500/30'
+                                : 'bg-rose-500/10 border-2 border-rose-500/40 shadow-xs'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between text-xs">
+                              <span className="font-bold text-aurora-text-primary">Case {d.caseNumber}</span>
+                              <span
+                                className={`px-2 py-0.5 rounded text-[10px] font-extrabold tracking-wider ${
+                                  d.passed
+                                    ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+                                    : 'bg-rose-500/30 text-rose-600 dark:text-rose-400'
+                                }`}
+                              >
+                                {d.passed ? 'PASSED' : 'FAILED'}
+                              </span>
+                            </div>
+                            <div className="text-[11px]">
+                              <span className="text-aurora-text-secondary">Input: </span>
+                              <span className="text-aurora-text-primary font-mono">{d.input}</span>
+                            </div>
+                            <div className="text-[11px]">
+                              <span className="text-aurora-text-secondary">Expected Output: </span>
+                              <span className="text-emerald-600 dark:text-emerald-400 font-bold font-mono">{d.expected}</span>
+                            </div>
+                            <div className="text-[11px]">
+                              <span className="text-aurora-text-secondary">Your Code Returned: </span>
+                              <span className={`font-mono font-bold ${d.passed ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                                {d.actual}
+                              </span>
+                            </div>
                           </div>
-                          <div><span className="text-aurora-text-secondary">Input:</span> {d.input}</div>
-                          <div><span className="text-aurora-text-secondary">Expected:</span> <span className="text-emerald-400">{d.expected}</span></div>
-                          <div><span className="text-aurora-text-secondary">Actual:</span> <span className={d.passed ? 'text-emerald-400' : 'text-rose-400'}>{d.actual}</span></div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
@@ -688,45 +739,89 @@ export const CodingWorkspace: React.FC<CodingWorkspaceProps> = ({ question, onBa
               {activeConsoleTab === 'submissionResults' && (
                 <div>
                   {!submissionResult ? (
-                    <div className="text-aurora-text-secondary pt-6 text-center">
-                      Click "Submit" to test your solution against all sample and hidden test cases.
+                    <div className="text-aurora-text-secondary pt-8 text-center space-y-1">
+                      <p className="font-semibold">No submission made yet.</p>
+                      <p className="text-[11px]">Click "Submit" to test your code against all test cases including hidden benchmark cases.</p>
                     </div>
                   ) : (
                     <div className="space-y-4">
                       {submissionResult.status === 'Accepted' ? (
-                        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
-                          <div className="flex items-center gap-2 text-emerald-400 font-bold text-base">
-                            <CheckCircle2 className="w-5 h-5" />
-                            <span>Accepted!</span>
+                        <div className="p-4 rounded-xl bg-emerald-500/15 border-2 border-emerald-500/40 space-y-2">
+                          <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-base">
+                            <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                            <span>Accepted! All Test Cases Passed</span>
                           </div>
-                          <p className="text-xs text-aurora-text-secondary">
-                            Your solution passed all {submissionResult.totalTestCases} test cases (including hidden corner cases).
+                          <p className="text-xs text-emerald-700 dark:text-emerald-300">
+                            Congratulations! Your solution passed all {submissionResult.totalTestCases} test cases (including hidden edge cases).
                           </p>
                           <div className="flex items-center gap-6 pt-2 font-mono text-xs">
                             <div>
                               <span className="text-aurora-text-secondary">Runtime: </span>
-                              <strong className="text-emerald-400">{submissionResult.runtimeMs} ms</strong>
+                              <strong className="text-emerald-500 dark:text-emerald-400">{submissionResult.runtimeMs} ms</strong>
                             </div>
                             <div>
                               <span className="text-aurora-text-secondary">Memory: </span>
-                              <strong className="text-blue-400">{Math.round((submissionResult.memoryKb || 0) / 1024)} MB</strong>
+                              <strong className="text-blue-500 dark:text-blue-400">{Math.round((submissionResult.memoryKb || 0) / 1024)} MB</strong>
                             </div>
                           </div>
                         </div>
                       ) : (
-                        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 space-y-2">
-                          <div className="flex items-center gap-2 text-rose-400 font-bold text-base">
-                            <XCircle className="w-5 h-5" />
-                            <span>{submissionResult.status}</span>
+                        <div className="p-4 rounded-xl bg-rose-500/15 border-2 border-rose-500/50 space-y-2 shadow-xs">
+                          <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-extrabold text-base">
+                            <AlertTriangle className="w-5 h-5 text-rose-500 shrink-0 animate-bounce" />
+                            <span>RED ALERT: Submission {submissionResult.status}</span>
                           </div>
-                          <p className="text-xs text-aurora-text-secondary">
+                          <p className="text-xs text-rose-700 dark:text-rose-300 font-semibold">
                             Passed {submissionResult.testCasesPassed} of {submissionResult.totalTestCases} test cases.
                           </p>
                           {submissionResult.error && (
-                            <pre className="p-2 rounded bg-black/40 text-rose-300 text-xs overflow-x-auto">
+                            <div className="p-2.5 rounded-lg bg-black/50 border border-rose-500/40 text-rose-300 text-xs font-mono leading-relaxed">
                               {submissionResult.error}
-                            </pre>
+                            </div>
                           )}
+                        </div>
+                      )}
+
+                      {/* Detailed test case items on submission */}
+                      {submissionResult.details && submissionResult.details.length > 0 && (
+                        <div className="space-y-2 pt-1">
+                          {submissionResult.details.map(d => (
+                            <div
+                              key={d.caseNumber}
+                              className={`p-3.5 rounded-xl border transition-all space-y-1.5 ${
+                                d.passed
+                                  ? 'bg-emerald-500/5 border-emerald-500/30'
+                                  : 'bg-rose-500/10 border-2 border-rose-500/40'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between text-xs">
+                                <span className="font-bold text-aurora-text-primary">Test Case {d.caseNumber}</span>
+                                <span
+                                  className={`px-2 py-0.5 rounded text-[10px] font-extrabold ${
+                                    d.passed
+                                      ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+                                      : 'bg-rose-500/30 text-rose-600 dark:text-rose-400'
+                                  }`}
+                                >
+                                  {d.passed ? 'PASSED' : 'FAILED'}
+                                </span>
+                              </div>
+                              <div className="text-[11px]">
+                                <span className="text-aurora-text-secondary">Input: </span>
+                                <span className="text-aurora-text-primary font-mono">{d.input}</span>
+                              </div>
+                              <div className="text-[11px]">
+                                <span className="text-aurora-text-secondary">Expected Output: </span>
+                                <span className="text-emerald-600 dark:text-emerald-400 font-bold font-mono">{d.expected}</span>
+                              </div>
+                              <div className="text-[11px]">
+                                <span className="text-aurora-text-secondary">Your Code Returned: </span>
+                                <span className={`font-mono font-bold ${d.passed ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                                  {d.actual}
+                                </span>
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       )}
                     </div>

@@ -9,7 +9,7 @@ const router = express.Router();
 // Run Code in isolated environment (playground runner)
 router.post('/run', async (req, res) => {
   try {
-    const { questionId, code, language, isSubmission } = req.body;
+    const { questionId, code, language, isSubmission, testCases } = req.body;
     if (!code || !language) {
       return res.status(400).json({ error: 'Code and language are required.' });
     }
@@ -18,7 +18,8 @@ router.post('/run', async (req, res) => {
       questionId,
       code,
       language,
-      isSubmission
+      isSubmission,
+      testCases || []
     );
 
     res.json(result);
