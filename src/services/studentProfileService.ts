@@ -1,12 +1,18 @@
 import { ApiService } from './apiService';
 import { UserProfile } from '../types/auth';
+import {
+  isSafeExternalUrl,
+  isSafeImageDataUrl,
+  safeJsonParse,
+  stripDangerousKeys
+} from '../utils/security';
 
 export interface MockInterviewRecord {
   id: string;
   role: string;
   companyTarget: string;
   date: string;
-  score: number; // 0 - 100
+  score: number;
   durationMinutes: number;
   feedback: string;
   strengths: string;
@@ -35,11 +41,8 @@ export interface SavedInterviewQuestionItem {
 }
 
 export interface StudentExtendedProfile {
-  // 1. Profile Photo / Avatar
   avatar: string;
   avatarType: 'preset' | 'custom' | 'initials';
-
-  // 2-6. Academic Information
   fullName: string;
   email: string;
   collegeName: string;
@@ -47,49 +50,31 @@ export interface StudentExtendedProfile {
   branch: string;
   semester: string;
   graduationYear: string;
-
-  // 15. Career Goal Selection
   careerGoal: string;
   targetCompanyTier: string;
   targetPackage: string;
-
-  // 27. Social & Professional Links
   linkedinUrl: string;
   githubUrl: string;
   portfolioUrl: string;
-
-  // 16. Resume Upload
   uploadedResumeName?: string;
   uploadedResumeDate?: string;
   uploadedResumeSize?: string;
   uploadedResumeData?: string;
-
-  // 18. Mock Interview History
   mockInterviews: MockInterviewRecord[];
-
-  // 20. Certificates Earned
   certificates: EarnedCertificate[];
-
-  // 24. Saved Interview Questions
   savedInterviewQuestions: SavedInterviewQuestionItem[];
-
-  // 28. Notification Settings
   notifications: {
     dailyStudyReminder: boolean;
     streakAlerts: boolean;
     weeklyProgressDigest: boolean;
     mockInterviewTips: boolean;
   };
-
-  // 30. Privacy Settings
   privacy: {
     isProfilePublic: boolean;
     showOnLeaderboard: boolean;
     shareActivityWithPeers: boolean;
     allowAiPersonalization: boolean;
   };
-
-  // Bio / Personal Pitch
   bio: string;
 }
 
@@ -132,131 +117,147 @@ export const CTC_PACKAGE_OPTIONS = [
   '₹30+ LPA (Top Tier / International Remote)'
 ];
 
-const getInitialDefaultProfile = (userName?: string, userEmail?: string): StudentExtendedProfile => {
-  return {
-    avatar: 'av-1',
-    avatarType: 'preset',
-    fullName: userName || '',
-    email: userEmail || '',
-    collegeName: '',
-    degree: '',
-    branch: '',
-    semester: '',
-    graduationYear: '',
-    careerGoal: '',
-    targetCompanyTier: '',
-    targetPackage: '',
-    linkedinUrl: '',
-    githubUrl: '',
-    portfolioUrl: '',
-    uploadedResumeName: '',
-    uploadedResumeDate: '',
-    uploadedResumeSize: '',
-    bio: '',
-    mockInterviews: [],
-    certificates: [],
-    savedInterviewQuestions: [],
-    notifications: {
-      dailyStudyReminder: true,
-      streakAlerts: true,
-      weeklyProgressDigest: true,
-      mockInterviewTips: true
-    },
-    privacy: {
-      isProfilePublic: true,
-      showOnLeaderboard: true,
-      shareActivityWithPeers: true,
-      allowAiPersonalization: true
-    }
-  };
+const getInitialDefaultProfile = (userName?: string, userEmail?: string): StudentExtendedProfile => ({
+  avatar: 'av-1',
+  avatarType: 'preset',
+  fullName: userName || '',
+  email: userEmail || '',
+  collegeName: '',
+  degree: '',
+  branch: '',
+  semester: '',
+  graduationYear: '',
+  careerGoal: '',
+  targetCompanyTier: '',
+  targetPackage: '',
+  linkedinUrl: '',
+  githubUrl: '',
+  portfolioUrl: '',
+  uploadedResumeName: '',
+  uploadedResumeDate: '',
+  uploadedResumeSize: '',
+  bio: '',
+  mockInterviews: [],
+  certificates: [],
+  savedInterviewQuestions: [],
+  notifications: {
+    dailyStudyReminder: true,
+    streakAlerts: true,
+    weeklyProgressDigest: true,
+    mockInterviewTips: true
+  },
+  privacy: {
+    isProfilePublic: true,
+    showOnLeaderboard: true,
+    shareActivityWithPeers: true,
+    allowAiPersonalization: true
+  }
+});
+
+const sanitizeExternalProfileUrl = (val: unknown): string => {
+  if (typeof val !== 'string') return '';
+  const trimmed = val.trim();
+  if (!trimmed) return '';
+  return isSafeExternalUrl(trimmed) ? trimmed : '';
 };
 
 const sanitizeProfile = (raw: any, userName?: string, userEmail?: string): StudentExtendedProfile => {
   const defaultProfile = getInitialDefaultProfile(userName, userEmail);
   if (!raw || typeof raw !== 'object') return defaultProfile;
 
-  // Purge any legacy demo/mock data values
-  const isDemoName = raw.fullName === 'Aarav Sharma';
+  const safeRaw = stripDangerousKeys(raw);
+
+  const isDemoName = safeRaw.fullName === 'Aarav Sharma';
   const isDemoCollege =
-    raw.collegeName === 'National Institute of Technology' ||
-    raw.collegeName === 'Indian Institute of Technology (IIT) Delhi';
+    safeRaw.collegeName === 'National Institute of Technology' ||
+    safeRaw.collegeName === 'Indian Institute of Technology (IIT) Delhi';
   const isDemoResume =
-    raw.uploadedResumeName === 'Aarav_Sharma_Resume_2026.pdf' ||
-    raw.uploadedResumeName === 'Resume_SoftwareEngineer_2026.pdf';
+    safeRaw.uploadedResumeName === 'Aarav_Sharma_Resume_2026.pdf' ||
+    safeRaw.uploadedResumeName === 'Resume_SoftwareEngineer_2026.pdf';
   const isDemoGithub =
-    raw.githubUrl === 'https://github.com/student-seekhsetu' ||
-    raw.githubUrl === 'https://github.com/seekhsetu-student';
+    safeRaw.githubUrl === 'https://github.com/student-seekhsetu' ||
+    safeRaw.githubUrl === 'https://github.com/seekhsetu-student';
   const isDemoLinkedin =
-    raw.linkedinUrl === 'https://linkedin.com/in/student-seekhsetu' ||
-    raw.linkedinUrl === 'https://linkedin.com/in/seekhsetu-student';
+    safeRaw.linkedinUrl === 'https://linkedin.com/in/student-seekhsetu' ||
+    safeRaw.linkedinUrl === 'https://linkedin.com/in/seekhsetu-student';
   const isDemoPortfolio =
-    raw.portfolioUrl === 'https://portfolio.seekhsetu.dev' ||
-    raw.portfolioUrl === 'https://seekhsetu.dev';
+    safeRaw.portfolioUrl === 'https://portfolio.seekhsetu.dev' ||
+    safeRaw.portfolioUrl === 'https://seekhsetu.dev';
   const isDemoBio =
-    typeof raw.bio === 'string' &&
-    raw.bio.includes('Aspiring Full Stack Engineer passionate about scalable distributed systems');
+    typeof safeRaw.bio === 'string' &&
+    safeRaw.bio.includes('Aspiring Full Stack Engineer passionate about scalable distributed systems');
 
-  // Purge fake mock interviews
-  const cleanMockInterviews = Array.isArray(raw.mockInterviews)
-    ? raw.mockInterviews.filter((m: any) => m && m.id && !m.id.startsWith('mock-'))
+  const cleanMockInterviews = Array.isArray(safeRaw.mockInterviews)
+    ? safeRaw.mockInterviews.filter((m: any) => m && m.id && !String(m.id).startsWith('mock-'))
     : [];
 
-  // Purge fake mock certificates
-  const cleanCertificates = Array.isArray(raw.certificates)
-    ? raw.certificates.filter((c: any) => c && c.id && !c.id.startsWith('cert-'))
+  const cleanCertificates = Array.isArray(safeRaw.certificates)
+    ? safeRaw.certificates
+        .filter((c: any) => c && c.id && !String(c.id).startsWith('cert-'))
+        .map((c: any) => ({
+          ...c,
+          verificationUrl: sanitizeExternalProfileUrl(c.verificationUrl)
+        }))
     : [];
 
-  // Purge fake mock questions
-  const cleanQuestions = Array.isArray(raw.savedInterviewQuestions)
-    ? raw.savedInterviewQuestions.filter((q: any) => q && q.id && !q.id.startsWith('q-'))
+  const cleanQuestions = Array.isArray(safeRaw.savedInterviewQuestions)
+    ? safeRaw.savedInterviewQuestions.filter((q: any) => q && q.id && !String(q.id).startsWith('q-'))
     : [];
+
+  const avatarVal = typeof safeRaw.avatar === 'string' ? safeRaw.avatar : defaultProfile.avatar;
+  const isPresetAvatar = DEFAULT_AVATARS.some((a) => a.id === avatarVal);
+  const safeAvatar = isPresetAvatar || isSafeImageDataUrl(avatarVal) ? avatarVal : defaultProfile.avatar;
 
   return {
-    avatar: raw.avatar || defaultProfile.avatar,
-    avatarType: raw.avatarType || defaultProfile.avatarType,
-    fullName: isDemoName ? (userName || '') : (raw.fullName || userName || ''),
-    email: (userEmail && userEmail.trim()) || raw.email || '',
-    collegeName: isDemoCollege ? '' : (raw.collegeName || ''),
-    degree: isDemoCollege ? '' : (raw.degree || ''),
-    branch: isDemoCollege ? '' : (raw.branch || ''),
-    semester: isDemoCollege ? '' : (raw.semester || ''),
-    graduationYear: isDemoCollege ? '' : (raw.graduationYear || ''),
-    careerGoal: raw.careerGoal || '',
-    targetCompanyTier: raw.targetCompanyTier || '',
-    targetPackage: raw.targetPackage || '',
-    linkedinUrl: isDemoLinkedin ? '' : (raw.linkedinUrl || ''),
-    githubUrl: isDemoGithub ? '' : (raw.githubUrl || ''),
-    portfolioUrl: isDemoPortfolio ? '' : (raw.portfolioUrl || ''),
-    uploadedResumeName: isDemoResume ? '' : (raw.uploadedResumeName || ''),
-    uploadedResumeDate: isDemoResume ? '' : (raw.uploadedResumeDate || ''),
-    uploadedResumeSize: isDemoResume ? '' : (raw.uploadedResumeSize || ''),
-    bio: isDemoBio ? '' : (raw.bio || ''),
+    avatar: safeAvatar,
+    avatarType: safeRaw.avatarType === 'custom' && isSafeImageDataUrl(safeAvatar)
+      ? 'custom'
+      : safeRaw.avatarType === 'initials'
+      ? 'initials'
+      : 'preset',
+    fullName: isDemoName ? (userName || '') : (safeRaw.fullName || userName || ''),
+    email: (userEmail && userEmail.trim()) || safeRaw.email || '',
+    collegeName: isDemoCollege ? '' : (safeRaw.collegeName || ''),
+    degree: isDemoCollege ? '' : (safeRaw.degree || ''),
+    branch: isDemoCollege ? '' : (safeRaw.branch || ''),
+    semester: isDemoCollege ? '' : (safeRaw.semester || ''),
+    graduationYear: isDemoCollege ? '' : (safeRaw.graduationYear || ''),
+    careerGoal: safeRaw.careerGoal || '',
+    targetCompanyTier: safeRaw.targetCompanyTier || '',
+    targetPackage: safeRaw.targetPackage || '',
+    linkedinUrl: isDemoLinkedin ? '' : sanitizeExternalProfileUrl(safeRaw.linkedinUrl),
+    githubUrl: isDemoGithub ? '' : sanitizeExternalProfileUrl(safeRaw.githubUrl),
+    portfolioUrl: isDemoPortfolio ? '' : sanitizeExternalProfileUrl(safeRaw.portfolioUrl),
+    uploadedResumeName: isDemoResume ? '' : (safeRaw.uploadedResumeName || ''),
+    uploadedResumeDate: isDemoResume ? '' : (safeRaw.uploadedResumeDate || ''),
+    uploadedResumeSize: isDemoResume ? '' : (safeRaw.uploadedResumeSize || ''),
+    bio: isDemoBio ? '' : (safeRaw.bio || ''),
     mockInterviews: cleanMockInterviews,
     certificates: cleanCertificates,
     savedInterviewQuestions: cleanQuestions,
     notifications: {
       ...defaultProfile.notifications,
-      ...(raw.notifications && typeof raw.notifications === 'object' ? raw.notifications : {})
+      ...(safeRaw.notifications && typeof safeRaw.notifications === 'object' ? safeRaw.notifications : {})
     },
     privacy: {
       ...defaultProfile.privacy,
-      ...(raw.privacy && typeof raw.privacy === 'object' ? raw.privacy : {})
+      ...(safeRaw.privacy && typeof safeRaw.privacy === 'object' ? safeRaw.privacy : {})
     }
   };
 };
 
 export const studentProfileService = {
   getProfile: (userName?: string, userEmail?: string): StudentExtendedProfile => {
-    const defaultProfile = getInitialDefaultProfile(userName, userEmail);
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
-        const parsed = JSON.parse(stored);
-        const sanitized = sanitizeProfile(parsed, userName, userEmail);
-        return sanitized;
+        const parsed = safeJsonParse<Record<string, any>>(stored, 1024 * 1024);
+        if (parsed) {
+          return sanitizeProfile(parsed, userName, userEmail);
+        }
       }
-    } catch (e) {
-      console.warn('Failed to parse student extended profile from storage:', e);
+    } catch {
+      // ignore storage errors
     }
     const fresh = getInitialDefaultProfile(userName, userEmail);
     studentProfileService.saveLocalOnly(fresh);
@@ -265,29 +266,30 @@ export const studentProfileService = {
 
   saveLocalOnly: (profile: StudentExtendedProfile): void => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-    } catch (e) {
-      console.error('Failed to save student extended profile locally:', e);
+      const sanitized = sanitizeProfile(profile, profile.fullName, profile.email);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
+    } catch {
+      // ignore storage errors
     }
   },
 
   saveProfile: async (profile: StudentExtendedProfile): Promise<void> => {
     try {
-      // 1. Save locally for instant UI responsiveness and offline availability
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+      const sanitized = sanitizeProfile(profile, profile.fullName, profile.email);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitized));
 
-      // 2. Persist directly to MongoDB database
-      if (ApiService.getToken()) {
+      if (ApiService.hasActiveSession()) {
+        const { email: _omitEmail, ...serverEditableProfile } = sanitized;
         await ApiService.updateProfile({
-          studentProfile: profile,
-          name: profile.fullName || undefined,
-          avatar: profile.avatar || undefined
-        }).catch(err => {
-          console.warn('Database profile sync notice:', err?.message || err);
+          studentProfile: serverEditableProfile,
+          name: sanitized.fullName || undefined,
+          avatar: sanitized.avatar || undefined
+        }).catch(() => {
+          // ignore offline sync errors
         });
       }
-    } catch (e) {
-      console.error('Failed to save student extended profile:', e);
+    } catch {
+      // ignore
     }
   },
 
@@ -305,8 +307,8 @@ export const studentProfileService = {
   clearProfile: (): void => {
     try {
       localStorage.removeItem(STORAGE_KEY);
-    } catch (e) {
-      console.error('Failed to clear profile:', e);
+    } catch {
+      // ignore
     }
   }
 };

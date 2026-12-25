@@ -1,9 +1,35 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+
+// Build-time guard: fail build if private secret prefixes are accidentally exposed to Vite client bundle
+const FORBIDDEN_VITE_ENV_KEYS = [
+  'VITE_GEMINI_API_KEY',
+  'VITE_JWT_SECRET',
+  'VITE_SESSION_SECRET',
+  'VITE_MONGODB_URI',
+  'VITE_EMAIL_PASS',
+  'VITE_BREVO_API_KEY',
+  'VITE_RESEND_API_KEY'
+];
+
+function secretLeakGuardPlugin() {
+  return {
+    name: 'seekhsetu-secret-leak-guard',
+    configResolved() {
+      for (const key of FORBIDDEN_VITE_ENV_KEYS) {
+        if (process.env[key]) {
+          throw new Error(
+            `SECURITY GUARD: Private secret '${key}' must never use the VITE_ prefix or enter the client bundle.`
+          );
+        }
+      }
+    }
+  };
+}
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), secretLeakGuardPlugin()],
   server: {
     port: 5173,
     proxy: {
@@ -14,6 +40,7 @@ export default defineConfig({
     }
   },
   build: {
+    sourcemap: false,
     rollupOptions: {
       output: {
         manualChunks(id: string) {
@@ -33,4 +60,4 @@ export default defineConfig({
       }
     }
   }
-})
+});

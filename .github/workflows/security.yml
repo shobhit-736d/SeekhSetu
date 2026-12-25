@@ -1,0 +1,47 @@
+name: SeekhSetu Security & Verification CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  security-checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Install backend dependencies
+        run: npm ci --prefix server
+
+      - name: Run frontend dependency audit
+        run: npm audit --audit-level=moderate
+
+      - name: Run backend dependency audit
+        run: npm audit --prefix server --audit-level=moderate
+
+      - name: Run static security & secret scan
+        run: node server/scripts/scanSecrets.js
+
+      - name: TypeScript & Production Build Verification
+        run: npm run build
+
+      - name: Run Automated Security Test Suite
+        env:
+          NODE_ENV: test
+          SEEKHSETU_ENABLE_TEST_AUTH: "true"
+          SESSION_SECRET: "ci_ephemeral_test_secret_at_least_64_chars_long_1234567890abcdef"
+          GOOGLE_CLIENT_ID: "test-google-client-id.apps.googleusercontent.com"
+        run: node server/scripts/testSecuritySuite.js

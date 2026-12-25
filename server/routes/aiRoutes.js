@@ -1,29 +1,44 @@
 import express from 'express';
 import rateLimit from 'express-rate-limit';
+import { z } from 'zod';
 import { AiConversation } from '../models/AiConversation.js';
 import { BackendAiService } from '../services/aiService.js';
 import { authMiddleware } from '../middleware/auth.js';
+import { validateRequest } from '../middleware/security.js';
 
 const router = express.Router();
 
-// Rate limiting: max 40 requests per minute
 const aiLimiter = rateLimit({
   windowMs: 60 * 1000,
-  max: 40,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: () => process.env.NODE_ENV === 'test' && process.env.ENABLE_RATE_LIMIT_IN_TEST !== 'true',
   message: { error: 'Too many AI requests. Please slow down.' }
 });
 
+const aiChatSchema = z.object({
+  prompt: z.string().trim().min(1, 'Valid prompt string is required.').max(4000),
+  history: z.array(z.object({
+    sender: z.enum(['user', 'assistant']).optional(),
+    content: z.string().max(4000).optional()
+  }).passthrough()).max(30).optional().default([]),
+  context: z.object({
+    page: z.string().max(60).optional(),
+    subtopic: z.string().max(120).optional(),
+    problemTitle: z.string().max(200).optional(),
+    language: z.string().max(40).optional(),
+    currentCode: z.string().max(10000).optional(),
+    atsScore: z.number().min(0).max(100).optional()
+  }).passthrough().optional().default({})
+}).strict();
+
 // Chat with AI and persist in user's isolated history
-router.post('/chat', authMiddleware, aiLimiter, async (req, res) => {
+router.post('/chat', authMiddleware, aiLimiter, validateRequest(aiChatSchema), async (req, res) => {
   try {
     const { prompt, history, context } = req.body;
-    if (!prompt || typeof prompt !== 'string') {
-      return res.status(400).json({ error: 'Valid prompt string is required.' });
-    }
-
     const reply = await BackendAiService.generateReply(prompt, history, context);
 
-    // Save conversation to database under authenticated req.user.id
     let conv = await AiConversation.findOne({ userId: req.user.id });
     if (!conv) {
       conv = new AiConversation({
@@ -47,17 +62,15 @@ router.post('/chat', authMiddleware, aiLimiter, async (req, res) => {
       timestamp: new Date()
     });
 
-    // Keep last 100 messages to prevent document bloating
     if (conv.messages.length > 100) {
       conv.messages = conv.messages.slice(-100);
     }
 
     await conv.save();
-
     res.json({ reply });
   } catch (err) {
-    console.error('AI chat route error:', err);
-    res.status(500).json({ error: err.message });
+    console.error('AI chat route error:', err.message);
+    res.status(500).json({ error: 'Unable to process AI request.' });
   }
 });
 
@@ -69,7 +82,7 @@ router.get('/conversations', authMiddleware, async (req, res) => {
       return res.json({ messages: [] });
     }
 
-    const formatted = conv.messages.map(m => ({
+    const formatted = conv.messages.map((m) => ({
       id: m._id ? m._id.toString() : Date.now().toString(),
       sender: m.sender,
       content: m.content,
@@ -78,8 +91,8 @@ router.get('/conversations', authMiddleware, async (req, res) => {
     }));
 
     res.json({ messages: formatted });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve AI conversations.' });
   }
 });
 
@@ -92,8 +105,8 @@ router.delete('/conversations', authMiddleware, async (req, res) => {
       { upsert: true }
     );
     res.json({ message: 'Conversation history cleared successfully.' });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to clear AI conversations.' });
   }
 });
 

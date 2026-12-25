@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { StudyProvider, useStudy } from './context/StudyContext';
 import { AppShell } from './components/common/AppShell';
 import { InitialLoadingScreen } from './components/common/InitialLoadingScreen';
+import { ToastNotification } from './components/common/ToastNotification';
 import { AuthGate } from './components/auth/AuthGate';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -39,6 +40,7 @@ const GettingStartedView = React.lazy(() => import('./components/pages/GettingSt
 
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { UserProfileModal } from './components/auth/UserProfileModal';
+import { SetPasswordModal } from './components/auth/SetPasswordModal';
 
 // Code-split modals
 const AuthModal = React.lazy(() => import('./components/auth/AuthModal').then(m => ({ default: m.AuthModal })));
@@ -140,19 +142,22 @@ const AppContent: React.FC = () => {
     return <InitialLoadingScreen onComplete={() => setShowInitialLoader(false)} />;
   }
 
-  const renderContent = () => {
-    if (isSupportingTab(activeTab)) {
-      return <SupportingView />;
-    }
-    return isAuthenticated ? <MainView /> : <AuthGate />;
-  };
+  if (!isAuthenticated) {
+    return (
+      <>
+        <AuthGate />
+        <ToastNotification />
+      </>
+    );
+  }
 
   return (
     <>
       <AppShell>
-        {renderContent()}
+        {isSupportingTab(activeTab) ? <SupportingView /> : <MainView />}
       </AppShell>
       <ErrorBoundary fallbackTitle="Application Dialog Error">
+        <SetPasswordModal />
         <Suspense fallback={null}>
           <AuthModal />
           <UserProfileModal />

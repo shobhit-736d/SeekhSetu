@@ -19,6 +19,7 @@ import { CertificationItem, CertificationLevel } from '../../types/career';
 import { careerTracksList } from '../../data/careerTracksData';
 import { ApiService } from '../../services/apiService';
 import { useStudy } from '../../context/StudyContext';
+import { sanitizeExternalUrl } from '../../utils/security';
 
 export const CertificationsView: React.FC = () => {
   const {
@@ -441,7 +442,7 @@ export const CertificationsView: React.FC = () => {
                   <div className="flex items-center gap-2">
                     {cert.officialFreeStudyGuideUrl && (
                       <a
-                        href={cert.officialFreeStudyGuideUrl}
+                        href={sanitizeExternalUrl(cert.officialFreeStudyGuideUrl)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-aurora-bg-elevated hover:bg-aurora-bg-surface text-aurora-text-primary text-xs font-semibold border border-aurora-border transition-colors"
@@ -453,7 +454,7 @@ export const CertificationsView: React.FC = () => {
                     )}
 
                     <a
-                      href={cert.officialUrl}
+                      href={sanitizeExternalUrl(cert.officialUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold shadow-sm transition-colors"

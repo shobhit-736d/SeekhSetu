@@ -1,11 +1,23 @@
 import express from 'express';
+import { z } from 'zod';
 import { AptitudeAttempt } from '../models/AptitudeAttempt.js';
 import { authMiddleware } from '../middleware/auth.js';
+import { isValidObjectId, validateRequest } from '../middleware/security.js';
 
 const router = express.Router();
 
+const aptitudeAttemptSchema = z.object({
+  category: z.string().trim().min(1).max(100),
+  subtopic: z.string().trim().min(1).max(120),
+  totalQuestions: z.number().int().min(1).max(500),
+  score: z.number().min(0).max(500),
+  accuracy: z.number().min(0).max(100).optional(),
+  timeSpentSeconds: z.number().min(0).max(86400).optional().default(0),
+  incorrectQuestionIds: z.array(z.string().max(100)).max(500).optional().default([])
+}).strict();
+
 // Record Aptitude Attempt (strictly binds to authenticated req.user.id)
-router.post('/attempts', authMiddleware, async (req, res) => {
+router.post('/attempts', authMiddleware, validateRequest(aptitudeAttemptSchema), async (req, res) => {
   try {
     const {
       category,
@@ -17,19 +29,20 @@ router.post('/attempts', authMiddleware, async (req, res) => {
       incorrectQuestionIds
     } = req.body;
 
-    if (!category || !subtopic || totalQuestions === undefined || score === undefined) {
-      return res.status(400).json({ error: 'Missing required attempt fields.' });
-    }
+    const boundedScore = Math.min(score, totalQuestions);
+    const computedAccuracy = accuracy !== undefined
+      ? Math.min(100, Math.max(0, Math.round(accuracy)))
+      : Math.round((boundedScore / totalQuestions) * 100);
 
     const attempt = new AptitudeAttempt({
-      userId: req.user.id, // Strictly derived from JWT
+      userId: req.user.id,
       category,
       subtopic,
       totalQuestions,
-      score,
-      accuracy: accuracy !== undefined ? accuracy : Math.round((score / totalQuestions) * 100),
-      timeSpentSeconds: timeSpentSeconds || 0,
-      incorrectQuestionIds: Array.isArray(incorrectQuestionIds) ? incorrectQuestionIds : []
+      score: boundedScore,
+      accuracy: computedAccuracy,
+      timeSpentSeconds,
+      incorrectQuestionIds
     });
 
     await attempt.save();
@@ -50,8 +63,8 @@ router.post('/attempts', authMiddleware, async (req, res) => {
       }
     });
   } catch (err) {
-    console.error('Aptitude attempt save error:', err);
-    res.status(500).json({ error: err.message });
+    console.error('Aptitude attempt save error:', err.message);
+    res.status(500).json({ error: 'Failed to save aptitude attempt.' });
   }
 });
 
@@ -62,7 +75,7 @@ router.get('/attempts', authMiddleware, async (req, res) => {
       .sort({ createdAt: -1 })
       .limit(50);
 
-    const formatted = attempts.map(a => ({
+    res.json(attempts.map((a) => ({
       id: a._id.toString(),
       userId: a.userId,
       category: a.category,
@@ -73,17 +86,19 @@ router.get('/attempts', authMiddleware, async (req, res) => {
       timeSpentSeconds: a.timeSpentSeconds,
       incorrectQuestionIds: a.incorrectQuestionIds,
       timestamp: a.createdAt
-    }));
-
-    res.json(formatted);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+    })));
+  } catch {
+    res.status(500).json({ error: 'Failed to load aptitude attempts.' });
   }
 });
 
 // Get single attempt with ownership check
 router.get('/attempts/:id', authMiddleware, async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid attempt ID.' });
+    }
+
     const attempt = await AptitudeAttempt.findById(req.params.id);
     if (!attempt) {
       return res.status(404).json({ error: 'Aptitude attempt not found' });
@@ -105,14 +120,18 @@ router.get('/attempts/:id', authMiddleware, async (req, res) => {
       incorrectQuestionIds: attempt.incorrectQuestionIds,
       timestamp: attempt.createdAt
     });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to load aptitude attempt.' });
   }
 });
 
 // Delete attempt with ownership check
 router.delete('/attempts/:id', authMiddleware, async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid attempt ID.' });
+    }
+
     const attempt = await AptitudeAttempt.findById(req.params.id);
     if (!attempt) {
       return res.status(404).json({ error: 'Aptitude attempt not found' });
@@ -124,8 +143,8 @@ router.delete('/attempts/:id', authMiddleware, async (req, res) => {
 
     await AptitudeAttempt.findByIdAndDelete(req.params.id);
     res.json({ message: 'Attempt record deleted successfully' });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to delete aptitude attempt.' });
   }
 });
 

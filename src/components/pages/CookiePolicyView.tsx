@@ -79,16 +79,10 @@ export const CookiePolicyView: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-aurora-border">
                 <tr>
-                  <td className="p-3 font-mono text-[#FF4D24]">seekhsetu_jwt_token</td>
-                  <td className="p-3">LocalStorage</td>
-                  <td className="p-3">Secures your authenticated user session with our backend API.</td>
-                  <td className="p-3">Until sign out</td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono text-[#FF4D24]">seekhsetu_user</td>
-                  <td className="p-3">LocalStorage</td>
-                  <td className="p-3">Caches basic user profile info (name, role, email) to load navigation without network delay.</td>
-                  <td className="p-3">Until sign out</td>
+                  <td className="p-3 font-mono text-[#FF4D24]">__Host-seekhsetu_sid</td>
+                  <td className="p-3">HttpOnly Cookie</td>
+                  <td className="p-3">Essential server-managed session identifier (inaccessible to JavaScript) for authenticated API requests.</td>
+                  <td className="p-3">Session / Idle &amp; Absolute Expiry</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-mono text-[#FF4D24]">seekhsetu_theme</td>
@@ -97,9 +91,9 @@ export const CookiePolicyView: React.FC = () => {
                   <td className="p-3">Persistent</td>
                 </tr>
                 <tr>
-                  <td className="p-3 font-mono text-[#FF4D24]">seekhsetu_storage_*</td>
+                  <td className="p-3 font-mono text-[#FF4D24]">seekhsetu_store_*</td>
                   <td className="p-3">LocalStorage</td>
-                  <td className="p-3">Local offline cache for completed topics, flashcard mastery, and study notes.</td>
+                  <td className="p-3">Non-sensitive local offline cache for completed topics, flashcard mastery, and study notes.</td>
                   <td className="p-3">Persistent</td>
                 </tr>
               </tbody>

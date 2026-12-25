@@ -1,27 +1,35 @@
 import express from 'express';
+import { z } from 'zod';
 import { CommunicationSession } from '../models/CommunicationSession.js';
 import { authMiddleware } from '../middleware/auth.js';
+import { isValidObjectId, validateRequest } from '../middleware/security.js';
 
 const router = express.Router();
 
-// Record communication practice session (elevator pitch, STAR method, HR answers)
-router.post('/sessions', authMiddleware, async (req, res) => {
+const communicationSessionSchema = z.object({
+  module: z.string().trim().min(1).max(100),
+  title: z.string().trim().min(1).max(200),
+  promptOrQuestion: z.string().trim().max(2000).optional().default(''),
+  userResponse: z.string().trim().min(1).max(15000),
+  feedback: z.string().trim().max(10000).optional().default(''),
+  score: z.number().min(0).max(100).optional().default(0),
+  durationSeconds: z.number().min(0).max(7200).optional().default(0)
+}).strict();
+
+// Record communication practice session
+router.post('/sessions', authMiddleware, validateRequest(communicationSessionSchema), async (req, res) => {
   try {
     const { module, title, promptOrQuestion, userResponse, feedback, score, durationSeconds } = req.body;
 
-    if (!module || !title || !userResponse) {
-      return res.status(400).json({ error: 'Module, title, and response are required.' });
-    }
-
     const session = new CommunicationSession({
-      userId: req.user.id, // Strictly derived from JWT
+      userId: req.user.id,
       module,
       title,
-      promptOrQuestion: promptOrQuestion || '',
+      promptOrQuestion,
       userResponse,
-      feedback: feedback || '',
-      score: score || 0,
-      durationSeconds: durationSeconds || 0
+      feedback,
+      score,
+      durationSeconds
     });
 
     await session.save();
@@ -42,8 +50,8 @@ router.post('/sessions', authMiddleware, async (req, res) => {
       }
     });
   } catch (err) {
-    console.error('Communication session save error:', err);
-    res.status(500).json({ error: err.message });
+    console.error('Communication session save error:', err.message);
+    res.status(500).json({ error: 'Failed to save communication session.' });
   }
 });
 
@@ -54,7 +62,7 @@ router.get('/sessions', authMiddleware, async (req, res) => {
       .sort({ createdAt: -1 })
       .limit(50);
 
-    res.json(sessions.map(s => ({
+    res.json(sessions.map((s) => ({
       id: s._id.toString(),
       userId: s.userId,
       module: s.module,
@@ -66,14 +74,18 @@ router.get('/sessions', authMiddleware, async (req, res) => {
       durationSeconds: s.durationSeconds,
       timestamp: s.createdAt
     })));
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to fetch communication sessions.' });
   }
 });
 
 // Delete a session with ownership verification
 router.delete('/sessions/:id', authMiddleware, async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid session ID.' });
+    }
+
     const session = await CommunicationSession.findById(req.params.id);
     if (!session) {
       return res.status(404).json({ error: 'Session record not found' });
@@ -85,8 +97,8 @@ router.delete('/sessions/:id', authMiddleware, async (req, res) => {
 
     await CommunicationSession.findByIdAndDelete(req.params.id);
     res.json({ message: 'Session deleted successfully' });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to delete communication session.' });
   }
 });
 

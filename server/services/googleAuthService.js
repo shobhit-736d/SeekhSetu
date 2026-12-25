@@ -14,7 +14,7 @@ export const sanitizeEmail = (raw) => {
  * Cryptographically verifies a Google ID Token (JWT).
  * Validates:
  *  - Signature (via Google public certificates)
- *  - Audience (matching configured GOOGLE_CLIENT_ID if present)
+ *  - Audience (strictly matching configured GOOGLE_CLIENT_ID)
  *  - Issuer ('accounts.google.com' or 'https://accounts.google.com')
  *  - Expiration time
  *  - Email verification status (email_verified must be true)
@@ -25,56 +25,53 @@ export const sanitizeEmail = (raw) => {
  */
 export async function verifyGoogleIdToken(idToken) {
   if (!idToken || typeof idToken !== 'string') {
-    throw new Error('Google ID token is required and must be a valid string.');
+    throw new Error('Google ID token is required.');
   }
 
   const trimmedToken = idToken.trim();
-
-  // Handle test mock tokens for automated testing & CI suites
-  if (trimmedToken.startsWith('test-mock-token:')) {
-    try {
-      const jsonStr = trimmedToken.slice('test-mock-token:'.length);
-      const testPayload = JSON.parse(jsonStr);
-
-      if (testPayload.signatureValid === false) {
-        throw new Error('Invalid token signature.');
-      }
-
-      if (testPayload.exp && testPayload.exp < Math.floor(Date.now() / 1000)) {
-        throw new Error('Google ID token has expired.');
-      }
-
-      const validIssuers = ['accounts.google.com', 'https://accounts.google.com'];
-      if (testPayload.iss && !validIssuers.includes(testPayload.iss)) {
-        throw new Error(`Invalid token issuer: ${testPayload.iss}`);
-      }
-
-      if (testPayload.email_verified !== true) {
-        throw new Error('Google account email is not verified. Please verify your email with Google.');
-      }
-
-      if (!testPayload.sub) {
-        throw new Error('Invalid Google token: missing unique user identifier (sub).');
-      }
-
-      if (!testPayload.email) {
-        throw new Error('Google account must provide an email address.');
-      }
-
-      return {
-        sub: testPayload.sub,
-        email: sanitizeEmail(testPayload.email),
-        name: testPayload.name || testPayload.email.split('@')[0],
-        picture: testPayload.picture || testPayload.avatar || '',
-        emailVerified: true
-      };
-    } catch (err) {
-      throw new Error(`Token verification failed: ${err.message}`);
-    }
+  if (!trimmedToken || trimmedToken.length > 8192) {
+    throw new Error('Invalid Google ID token format.');
   }
 
-  // Real Google ID Token verification using google-auth-library
-  const expectedAudience = process.env.GOOGLE_CLIENT_ID || undefined;
+  // Test-only mock verification hook: strictly disabled outside automated test suite
+  if (
+    process.env.NODE_ENV === 'test' &&
+    process.env.SEEKHSETU_ENABLE_TEST_AUTH === 'true' &&
+    trimmedToken.startsWith('test-mock-token:')
+  ) {
+    const jsonStr = trimmedToken.slice('test-mock-token:'.length);
+    const testPayload = JSON.parse(jsonStr);
+
+    if (testPayload.signatureValid === false) {
+      throw new Error('Invalid token signature.');
+    }
+    if (testPayload.exp && testPayload.exp < Math.floor(Date.now() / 1000)) {
+      throw new Error('Google ID token has expired.');
+    }
+    const validIssuers = ['accounts.google.com', 'https://accounts.google.com'];
+    if (testPayload.iss && !validIssuers.includes(testPayload.iss)) {
+      throw new Error('Invalid token issuer.');
+    }
+    if (testPayload.email_verified !== true) {
+      throw new Error('Google account email is not verified.');
+    }
+    if (!testPayload.sub || !testPayload.email) {
+      throw new Error('Invalid Google token payload.');
+    }
+
+    return {
+      sub: String(testPayload.sub),
+      email: sanitizeEmail(testPayload.email),
+      name: String(testPayload.name || testPayload.email.split('@')[0]),
+      picture: String(testPayload.picture || testPayload.avatar || ''),
+      emailVerified: true
+    };
+  }
+
+  const expectedAudience = (process.env.GOOGLE_CLIENT_ID || '').trim();
+  if (!expectedAudience) {
+    throw new Error('Server Google OAuth Client ID is not configured.');
+  }
 
   let ticket;
   try {
@@ -82,39 +79,35 @@ export async function verifyGoogleIdToken(idToken) {
       idToken: trimmedToken,
       audience: expectedAudience
     });
-  } catch (err) {
-    throw new Error(`Google ID token verification failed: ${err.message}`);
+  } catch {
+    throw new Error('Google ID token signature or audience verification failed.');
   }
 
   const payload = ticket.getPayload();
   if (!payload) {
-    throw new Error('Invalid Google ID token: empty payload.');
+    throw new Error('Invalid Google ID token payload.');
   }
 
-  // 1. Verify unique Google user ID (sub)
   if (!payload.sub || typeof payload.sub !== 'string') {
-    throw new Error('Invalid Google token: missing unique user identifier (sub).');
+    throw new Error('Invalid Google token: missing subject.');
   }
 
-  // 2. Verify Issuer
+  if (payload.aud !== expectedAudience) {
+    throw new Error('Google ID token audience mismatch.');
+  }
+
   const validIssuers = ['accounts.google.com', 'https://accounts.google.com'];
   if (!payload.iss || !validIssuers.includes(payload.iss)) {
-    throw new Error(`Invalid token issuer: ${payload.iss}. Expected Google Accounts.`);
+    throw new Error('Invalid Google ID token issuer.');
   }
 
-  // 3. Verify Expiration
   const nowInSeconds = Math.floor(Date.now() / 1000);
   if (payload.exp && payload.exp < nowInSeconds) {
-    throw new Error('Google ID token has expired. Please sign in again.');
+    throw new Error('Google ID token has expired.');
   }
 
-  // 4. Verify Email & Email Verification Status
-  if (!payload.email) {
-    throw new Error('Google account must provide an email address.');
-  }
-
-  if (payload.email_verified !== true) {
-    throw new Error('Google account email is not verified. Please verify your email with Google.');
+  if (!payload.email || payload.email_verified !== true) {
+    throw new Error('Verified Google email address is required.');
   }
 
   return {
@@ -122,6 +115,6 @@ export async function verifyGoogleIdToken(idToken) {
     email: sanitizeEmail(payload.email),
     name: payload.name || payload.email.split('@')[0],
     picture: payload.picture || '',
-    emailVerified: payload.email_verified
+    emailVerified: true
   };
 }

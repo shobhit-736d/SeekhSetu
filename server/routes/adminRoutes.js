@@ -1,9 +1,11 @@
 import express from 'express';
+import { z } from 'zod';
 import { User } from '../models/User.js';
 import { CodingSubmission } from '../models/CodingSubmission.js';
 import { AptitudeAttempt } from '../models/AptitudeAttempt.js';
 import { ResumeDoc } from '../models/ResumeDoc.js';
 import { authMiddleware, adminMiddleware } from '../middleware/auth.js';
+import { isValidObjectId, validateRequest } from '../middleware/security.js';
 
 const router = express.Router();
 
@@ -11,8 +13,12 @@ const router = express.Router();
 router.use(authMiddleware);
 router.use(adminMiddleware);
 
+const roleUpdateSchema = z.object({
+  role: z.enum(['student', 'admin'])
+}).strict();
+
 // GET /api/admin/stats - System-wide aggregates
-router.get('/stats', async (req, res) => {
+router.get('/stats', async (_req, res) => {
   try {
     const [totalUsers, totalSubmissions, totalAttempts, totalResumes] = await Promise.all([
       User.countDocuments(),
@@ -28,17 +34,23 @@ router.get('/stats', async (req, res) => {
       totalResumes,
       serverTime: new Date().toISOString()
     });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to load admin statistics.' });
   }
 });
 
-// GET /api/admin/users - List users with aggregate activity
+// GET /api/admin/users - List users with aggregate activity (paginated)
 router.get('/users', async (req, res) => {
   try {
+    const page = Math.max(1, parseInt(String(req.query.page || '1'), 10) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(String(req.query.limit || '100'), 10) || 100));
+    const skip = (page - 1) * limit;
+
     const users = await User.find()
-      .select('-passwordHash -resetPasswordToken -resetPasswordExpires')
-      .sort({ createdAt: -1 });
+      .select('-passwordHash -resetPasswordToken -resetPasswordExpires -googleId')
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
 
     const userSummaries = await Promise.all(
       users.map(async (u) => {
@@ -66,19 +78,23 @@ router.get('/users', async (req, res) => {
     );
 
     res.json(userSummaries);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to load user list.' });
   }
 });
 
 // PUT /api/admin/users/:id/role - Update user role
-router.put('/users/:id/role', async (req, res) => {
+router.put('/users/:id/role', validateRequest(roleUpdateSchema), async (req, res) => {
   try {
-    const { role } = req.body;
-    if (!['student', 'admin'].includes(role)) {
-      return res.status(400).json({ error: 'Invalid role. Must be either student or admin.' });
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid user ID.' });
     }
 
+    if (req.params.id === req.user.id) {
+      return res.status(400).json({ error: 'Administrators cannot modify their own role.' });
+    }
+
+    const { role } = req.body;
     const user = await User.findById(req.params.id);
     if (!user) {
       return res.status(404).json({ error: 'User not found.' });
@@ -96,8 +112,8 @@ router.put('/users/:id/role', async (req, res) => {
         role: user.role
       }
     });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to update user role.' });
   }
 });
 

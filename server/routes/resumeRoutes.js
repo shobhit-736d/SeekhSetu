@@ -1,74 +1,123 @@
 import express from 'express';
 import multer from 'multer';
+import path from 'path';
+import { z } from 'zod';
 import { ResumeDoc } from '../models/ResumeDoc.js';
 import { BackendAtsService } from '../services/atsService.js';
 import { extractTextFromDocument } from '../services/documentParserService.js';
-import { authMiddleware, optionalAuthMiddleware } from '../middleware/auth.js';
+import { authMiddleware } from '../middleware/auth.js';
+import { isValidObjectId, validateRequest } from '../middleware/security.js';
 
 const router = express.Router();
+
+const ALLOWED_EXTENSIONS = new Set(['.pdf', '.docx', '.txt']);
+const ALLOWED_MIME_TYPES = new Set([
+  'application/pdf',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'text/plain'
+]);
+
 const upload = multer({
-  limits: { fileSize: 10 * 1024 * 1024 } // 10MB limit
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const ext = path.extname(file.originalname || '').toLowerCase();
+    if (!ALLOWED_EXTENSIONS.has(ext) || !ALLOWED_MIME_TYPES.has(file.mimetype)) {
+      return cb(new Error('Only PDF, DOCX, and TXT resume files are permitted.'));
+    }
+    cb(null, true);
+  }
 });
 
-// Upload and analyze resume document (attached to req.user.id if logged in)
-router.post('/upload', optionalAuthMiddleware, upload.single('resume'), async (req, res) => {
+function validateMagicBytes(buffer, ext) {
+  if (!buffer || buffer.length === 0) return false;
+  if (ext === '.pdf') {
+    return buffer.subarray(0, 5).toString('ascii') === '%PDF-';
+  }
+  if (ext === '.docx') {
+    // ZIP container magic bytes: PK\x03\x04
+    return buffer.length >= 4 && buffer[0] === 0x50 && buffer[1] === 0x4b && buffer[2] === 0x03 && buffer[3] === 0x04;
+  }
+  if (ext === '.txt') {
+    // Reject binary null bytes in plain text files
+    return !buffer.includes(0x00);
+  }
+  return false;
+}
+
+const analyzeSchema = z.object({
+  resumeText: z.string().trim().min(10, 'Resume text is required.').max(50000),
+  jobDescription: z.string().trim().max(10000).optional().default('')
+}).strict();
+
+const resumeProfileSchema = z.object({
+  profile: z.record(z.string().max(80), z.any())
+}).strict();
+
+// Upload and analyze resume document (authenticated)
+router.post('/upload', authMiddleware, (req, res, next) => {
+  upload.single('resume')(req, res, (err) => {
+    if (err) {
+      return res.status(400).json({ error: err.message || 'Invalid resume file upload.' });
+    }
+    next();
+  });
+}, async (req, res) => {
   try {
     const file = req.file;
-    const { jobDescription } = req.body;
+    const jobDescription = typeof req.body?.jobDescription === 'string'
+      ? req.body.jobDescription.slice(0, 10000)
+      : '';
 
     if (!file) {
       return res.status(400).json({ error: 'No resume file uploaded.' });
     }
 
-    const rawText = await extractTextFromDocument(file.buffer, file.originalname);
+    const safeFileName = path.basename(file.originalname || 'resume.txt').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 120);
+    const ext = path.extname(safeFileName).toLowerCase();
+
+    if (!validateMagicBytes(file.buffer, ext)) {
+      return res.status(400).json({ error: 'Uploaded file contents do not match its declared format.' });
+    }
+
+    const rawText = await extractTextFromDocument(file.buffer, safeFileName);
     const evaluation = BackendAtsService.evaluateResume(rawText, jobDescription);
 
-    let docId = null;
-    let createdAt = new Date().toISOString();
+    const doc = new ResumeDoc({
+      userId: req.user.id,
+      fileName: safeFileName,
+      fileSize: file.size,
+      rawText,
+      targetJobDescription: jobDescription,
+      atsScore: evaluation.overallScore,
+      breakdown: evaluation
+    });
 
-    if (req.user && req.user.id) {
-      const doc = new ResumeDoc({
-        userId: req.user.id, // Derived strictly from verified JWT
-        fileName: file.originalname,
-        fileSize: file.size,
-        rawText,
-        targetJobDescription: jobDescription || '',
-        atsScore: evaluation.overallScore,
-        breakdown: evaluation
-      });
-
-      await doc.save();
-      docId = doc._id.toString();
-      createdAt = doc.createdAt;
-    }
+    await doc.save();
 
     res.status(200).json({
       message: 'Resume analyzed successfully',
-      docId,
-      fileName: file.originalname,
+      docId: doc._id.toString(),
+      fileName: safeFileName,
       rawText,
       atsScore: evaluation.overallScore,
       evaluation,
-      createdAt
+      createdAt: doc.createdAt
     });
   } catch (err) {
-    console.error('Resume upload error:', err);
-    res.status(500).json({ error: err.message });
+    console.error('Resume upload error:', err.message);
+    res.status(500).json({ error: 'Failed to process uploaded resume.' });
   }
 });
 
-// Analyze raw text directly
-router.post('/analyze', async (req, res) => {
+// Analyze raw text directly (authenticated)
+router.post('/analyze', authMiddleware, validateRequest(analyzeSchema), async (req, res) => {
   try {
     const { resumeText, jobDescription } = req.body;
-    if (!resumeText) {
-      return res.status(400).json({ error: 'Resume text is required.' });
-    }
-
     const evaluation = BackendAtsService.evaluateResume(resumeText, jobDescription);
     res.json(evaluation);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Resume analysis failed.' });
   }
 });
 
@@ -76,10 +125,11 @@ router.post('/analyze', async (req, res) => {
 router.get('/documents', authMiddleware, async (req, res) => {
   try {
     const docs = await ResumeDoc.find({ userId: req.user.id })
-      .select('-rawText') // Exclude heavy raw text for list performance
-      .sort({ createdAt: -1 });
+      .select('-rawText')
+      .sort({ createdAt: -1 })
+      .limit(50);
 
-    res.json(docs.map(d => ({
+    res.json(docs.map((d) => ({
       id: d._id.toString(),
       fileName: d.fileName,
       fileSize: d.fileSize,
@@ -88,22 +138,25 @@ router.get('/documents', authMiddleware, async (req, res) => {
       breakdown: d.breakdown,
       createdAt: d.createdAt
     })));
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve resume documents.' });
   }
 });
 
 // Get a single resume document by ID with ownership verification
 router.get('/documents/:id', authMiddleware, async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid document ID.' });
+    }
+
     const doc = await ResumeDoc.findById(req.params.id);
     if (!doc) {
       return res.status(404).json({ error: 'Resume document not found.' });
     }
 
-    // Ownership check
     if (doc.userId.toString() !== req.user.id.toString()) {
-      return res.status(403).json({ error: 'Access denied: You do not have permission to view or download this resume.' });
+      return res.status(403).json({ error: 'Access denied: You do not have permission to view this resume.' });
     }
 
     res.json({
@@ -117,40 +170,43 @@ router.get('/documents/:id', authMiddleware, async (req, res) => {
       improvedDraft: doc.improvedDraft,
       createdAt: doc.createdAt
     });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve resume document.' });
   }
 });
 
 // Delete a resume document with ownership verification
 router.delete('/documents/:id', authMiddleware, async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid document ID.' });
+    }
+
     const doc = await ResumeDoc.findById(req.params.id);
     if (!doc) {
       return res.status(404).json({ error: 'Resume document not found.' });
     }
 
-    // Ownership check
     if (doc.userId.toString() !== req.user.id.toString()) {
       return res.status(403).json({ error: 'Access denied: You cannot delete another user\'s resume.' });
     }
 
     await ResumeDoc.findByIdAndDelete(req.params.id);
     res.json({ message: 'Resume document deleted successfully' });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to delete resume document.' });
   }
 });
 
 // Save or update active interactive resume profile for user
-router.post('/profile', authMiddleware, async (req, res) => {
+router.post('/profile', authMiddleware, validateRequest(resumeProfileSchema), async (req, res) => {
   try {
     const { profile } = req.body;
-    if (!profile) {
-      return res.status(400).json({ error: 'Resume profile data is required.' });
+    const serialized = JSON.stringify(profile);
+    if (serialized.length > 200_000) {
+      return res.status(400).json({ error: 'Resume profile exceeds maximum allowed size.' });
     }
 
-    // Store in a ResumeDoc with a designated flag or title
     let resumeDoc = await ResumeDoc.findOne({
       userId: req.user.id,
       fileName: 'Active Resume Profile'
@@ -160,21 +216,21 @@ router.post('/profile', authMiddleware, async (req, res) => {
       resumeDoc = new ResumeDoc({
         userId: req.user.id,
         fileName: 'Active Resume Profile',
-        fileSize: JSON.stringify(profile).length,
-        rawText: JSON.stringify(profile),
+        fileSize: serialized.length,
+        rawText: serialized,
         atsScore: 85,
         resumeProfile: profile
       });
     } else {
       resumeDoc.resumeProfile = profile;
-      resumeDoc.fileSize = JSON.stringify(profile).length;
-      resumeDoc.rawText = JSON.stringify(profile);
+      resumeDoc.fileSize = serialized.length;
+      resumeDoc.rawText = serialized;
     }
 
     await resumeDoc.save();
     res.json({ message: 'Resume profile saved successfully', profile: resumeDoc.resumeProfile });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to save resume profile.' });
   }
 });
 
@@ -187,8 +243,8 @@ router.get('/profile', authMiddleware, async (req, res) => {
     });
 
     res.json({ profile: resumeDoc ? resumeDoc.resumeProfile : null });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve resume profile.' });
   }
 });
 

@@ -54,7 +54,6 @@ export const AuthModal: React.FC = () => {
 
   // Read Google Client ID from Vite env
   const googleClientId = (import.meta as any).env?.VITE_GOOGLE_CLIENT_ID || '';
-  const isDev = (import.meta as any).env?.DEV;
 
   // Reset state on close
   const handleClose = () => {
@@ -186,26 +185,9 @@ export const AuthModal: React.FC = () => {
     // 3. If no client ID configured yet
     if (!googleClientId) {
       setError(
-        'Google OAuth Client ID is not configured. Please add VITE_GOOGLE_CLIENT_ID to your .env file or Render environment variables.'
+        'Google OAuth Client ID is not configured. Please add VITE_GOOGLE_CLIENT_ID to your .env file or hosting environment variables.'
       );
     }
-  };
-
-  // Dev test login simulation (for automated tests and rapid local dev when no Google Client ID is configured yet)
-  const handleDevTestLogin = async () => {
-    const mockEmail = authModalTab === 'register' 
-      ? `student_${Date.now()}@example.com` 
-      : 'student@example.com';
-    const mockSub = `test_google_sub_${authModalTab === 'register' ? Date.now() : 'default_12345'}`;
-    const mockToken = `test-mock-token:${JSON.stringify({
-      sub: mockSub,
-      email: mockEmail,
-      name: 'Test Student',
-      email_verified: true,
-      iss: 'accounts.google.com'
-    })}`;
-
-    await handleGoogleTokenSubmit(mockToken);
   };
 
   if (!isAuthModalOpen) return null;
@@ -404,7 +386,7 @@ export const AuthModal: React.FC = () => {
                 />
               </div>
 
-              {/* Informative Missing Client ID Banner & Dev Bypass */}
+              {/* Informative Missing Client ID Banner */}
               {!googleClientId && (
                 <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-blue-800 dark:text-blue-300 space-y-2">
                   <div className="flex items-start gap-2">
@@ -413,17 +395,6 @@ export const AuthModal: React.FC = () => {
                       <strong>Setup Note:</strong> Configure <code className="px-1 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200">VITE_GOOGLE_CLIENT_ID</code> in your <code className="text-aurora-text-primary font-bold">.env</code> to connect live Google Cloud credentials.
                     </span>
                   </div>
-                  {isDev && (
-                    <button
-                      type="button"
-                      onClick={handleDevTestLogin}
-                      disabled={submitting}
-                      className="w-full py-2 px-3 rounded-lg bg-blue-600/15 hover:bg-blue-600/25 border border-blue-500/40 text-blue-800 dark:text-blue-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
-                    >
-                      <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-blue-300" />
-                      <span>{authModalTab === 'register' ? 'Simulate New User Registration (Dev)' : 'Simulate Existing User Login (Dev)'}</span>
-                    </button>
-                  )}
                 </div>
               )}
 
@@ -439,7 +410,7 @@ export const AuthModal: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-2 text-[11px] text-aurora-text-secondary">
                   <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Encrypted 7-day session token — zero passwords stored</span>
+                  <span>HttpOnly server-managed session cookies — zero passwords stored</span>
                 </div>
               </div>
             </div>

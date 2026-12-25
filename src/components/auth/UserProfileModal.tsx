@@ -13,6 +13,7 @@ import {
 } from '../../services/studentProfileService';
 import { codingQuestionsList } from '../../data/codingQuestionsData';
 import { exportUserStorageJSON, clearUserStorage } from '../../services/storageService';
+import { isSafeImageDataUrl, isSafeImageFile, sanitizeExternalUrl } from '../../utils/security';
 import { ErrorBoundary } from '../common/ErrorBoundary';
 import {
   User,
@@ -332,6 +333,10 @@ export const UserProfileModal: React.FC = () => {
   const handleCustomAvatarUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!isSafeImageFile(file)) {
+      showToast('Please upload a PNG, JPG, WEBP, or GIF image.', 'warning');
+      return;
+    }
     if (file.size > 2 * 1024 * 1024) {
       showToast('Image must be under 2MB', 'warning');
       return;
@@ -339,6 +344,10 @@ export const UserProfileModal: React.FC = () => {
     const reader = new FileReader();
     reader.onload = event => {
       const dataUrl = event.target?.result as string;
+      if (!isSafeImageDataUrl(dataUrl)) {
+        showToast('Invalid image content.', 'warning');
+        return;
+      }
       const updated: StudentExtendedProfile = {
         ...profile,
         avatar: dataUrl,
@@ -916,9 +925,9 @@ export const UserProfileModal: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <a
-                    href={profile.linkedinUrl}
+                    href={sanitizeExternalUrl(profile.linkedinUrl)}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="p-3 rounded-xl bg-aurora-bg-surface border border-aurora-border hover:border-blue-500/50 flex items-center justify-between group transition-all"
                   >
                     <div className="flex items-center gap-2.5">
@@ -929,9 +938,9 @@ export const UserProfileModal: React.FC = () => {
                   </a>
 
                   <a
-                    href={profile.githubUrl}
+                    href={sanitizeExternalUrl(profile.githubUrl)}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="p-3 rounded-xl bg-aurora-bg-surface border border-aurora-border hover:border-[#FF4D24]/50 flex items-center justify-between group transition-all"
                   >
                     <div className="flex items-center gap-2.5">
@@ -942,9 +951,9 @@ export const UserProfileModal: React.FC = () => {
                   </a>
 
                   <a
-                    href={profile.portfolioUrl}
+                    href={sanitizeExternalUrl(profile.portfolioUrl)}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="p-3 rounded-xl bg-aurora-bg-surface border border-aurora-border hover:border-emerald-500/50 flex items-center justify-between group transition-all"
                   >
                     <div className="flex items-center gap-2.5">
@@ -1598,6 +1607,7 @@ export const UserProfileModal: React.FC = () => {
                       a.href = url;
                       a.download = `seekhsetu_backup_${new Date().toISOString().slice(0, 10)}.json`;
                       a.click();
+                      URL.revokeObjectURL(url);
                       showToast('Backup JSON downloaded successfully', 'success');
                     }}
                     className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-aurora-bg-surface hover:bg-aurora-bg-surface/80 border border-aurora-border text-xs font-bold text-aurora-text-primary transition-all shadow-sm"

@@ -1,127 +1,133 @@
+import { spawn } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const WORKER_PATH = path.join(__dirname, 'sandboxWorker.mjs');
+
+/**
+ * Safely parses structured testcase input values using JSON only (never eval / new Function).
+ */
+export function parseSafeTestCaseArgs(inputStr) {
+  if (typeof inputStr !== 'string' || !inputStr.trim()) return [];
+  const parts = inputStr.split(/,\s*(?=[a-zA-Z_]\w*\s*=)/);
+  return parts.map((part) => {
+    const eqIdx = part.indexOf('=');
+    const valStr = eqIdx !== -1 ? part.substring(eqIdx + 1).trim() : part.trim();
+    if (valStr === 'true') return true;
+    if (valStr === 'false') return false;
+    if (valStr === 'null') return null;
+    if (/^-?\d+(\.\d+)?$/.test(valStr)) return Number(valStr);
+    try {
+      return JSON.parse(valStr);
+    } catch {
+      if ((valStr.startsWith('"') && valStr.endsWith('"')) || (valStr.startsWith("'") && valStr.endsWith("'"))) {
+        return valStr.slice(1, -1);
+      }
+      return valStr;
+    }
+  });
+}
+
+function runIsolatedJsWorker(code, preparedTestCases, timeoutMs = 1500) {
+  return new Promise((resolve) => {
+    // Strip all environment secrets before spawning worker
+    const args = ['--permission', '--max-old-space-size=64', WORKER_PATH];
+    const child = spawn(process.execPath, args, {
+      env: {},
+      stdio: ['pipe', 'pipe', 'pipe'],
+      shell: false
+    });
+
+    let stdout = '';
+    let settled = false;
+
+    const finish = (result) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(result);
+    };
+
+    const timer = setTimeout(() => {
+      try { child.kill('SIGKILL'); } catch {}
+      finish({
+        status: 'Time Limit Exceeded',
+        error: 'Execution timed out after 1500ms.',
+        testCasesPassed: 0,
+        totalTestCases: preparedTestCases.length,
+        runtimeMs: timeoutMs
+      });
+    }, timeoutMs);
+
+    child.stdout.setEncoding('utf8');
+    child.stdout.on('data', (chunk) => {
+      if (stdout.length < 200_000) stdout += chunk;
+    });
+
+    child.on('error', () => {
+      finish({
+        status: 'Runtime Error',
+        error: 'Sandbox worker failed to initialize.',
+        testCasesPassed: 0,
+        totalTestCases: preparedTestCases.length,
+        runtimeMs: 0
+      });
+    });
+
+    child.on('close', () => {
+      try {
+        const parsed = JSON.parse(stdout);
+        finish(parsed);
+      } catch {
+        finish({
+          status: 'Runtime Error',
+          error: 'Sandbox execution terminated abnormally.',
+          testCasesPassed: 0,
+          totalTestCases: preparedTestCases.length,
+          runtimeMs: 0
+        });
+      }
+    });
+
+    child.stdin.write(JSON.stringify({ code, testCases: preparedTestCases }));
+    child.stdin.end();
+  });
+}
+
 export class BackendCodeExecutionService {
   /**
-   * Real code execution against test cases
+   * Isolated sandbox code execution against test cases (no main-process eval/Function).
    */
-  static async execute(questionId, code, language, isSubmission = false, testCases = []) {
+  static async execute(_questionId, code, language, isSubmission = false, testCases = []) {
     const startTime = performance.now();
 
-    // 1. If JavaScript, execute in isolated sandbox with genuine evaluation
-    if (language === 'javascript') {
-      try {
-        const sandboxFn = new Function(`
-          function ListNode(val, next) {
-            this.val = (val === undefined ? 0 : val);
-            this.next = (next === undefined ? null : next);
-          }
-          function TreeNode(val, left, right) {
-            this.val = (val === undefined ? 0 : val);
-            this.left = (left === undefined ? null : left);
-            this.right = (right === undefined ? null : right);
-          }
-
-          ${code}
-
-          if (typeof twoSum === 'function') return twoSum;
-          if (typeof maxProfit === 'function') return maxProfit;
-          if (typeof maxSubArray === 'function') return maxSubArray;
-          if (typeof isAnagram === 'function') return isAnagram;
-          if (typeof lengthOfLongestSubstring === 'function') return lengthOfLongestSubstring;
-          if (typeof reverseList === 'function') return reverseList;
-          if (typeof isValid === 'function') return isValid;
-          if (typeof invertTree === 'function') return invertTree;
-          if (typeof climbStairs === 'function') return climbStairs;
-          if (typeof search === 'function') return search;
-          if (typeof secondHighestSalary === 'function') return secondHighestSalary;
-          if (typeof secondHighest === 'function') return secondHighest;
-          if (typeof coinChange === 'function') return coinChange;
-          return null;
-        `)();
-
-        if (!sandboxFn) {
-          return {
-            status: 'Compilation Error',
-            error: 'Entry function not found. Ensure function name matches problem signature.',
-            testCasesPassed: 0,
-            totalTestCases: testCases.length || 3,
-            runtimeMs: 0
-          };
-        }
-
-        const parseArg = (str) => {
-          try {
-            const eqIdx = str.indexOf('=');
-            const valStr = eqIdx !== -1 ? str.substring(eqIdx + 1).trim() : str.trim();
-            return new Function(`return (${valStr});`)();
-          } catch {
-            return str;
-          }
-        };
-
-        const details = [];
-        let passedCount = 0;
-
-        for (let i = 0; i < testCases.length; i++) {
-          const tc = testCases[i];
-          let actual = '';
-          let isPass = false;
-
-          try {
-            const parts = tc.input.split(/,\s*(?=[a-zA-Z_]\w*\s*=)/);
-            const args = parts.map(parseArg);
-            const rawResult = sandboxFn(...args);
-            actual = rawResult === undefined ? 'undefined' : JSON.stringify(rawResult);
-
-            const expectedNorm = (tc.expectedOutput || '').replace(/\s+/g, '');
-            const actualNorm = (actual || '').replace(/\s+/g, '');
-            isPass = expectedNorm === actualNorm;
-          } catch (err) {
-            actual = `Runtime Error: ${err.message}`;
-            isPass = false;
-          }
-
-          if (isPass) passedCount++;
-
-          details.push({
-            caseNumber: i + 1,
-            input: tc.input,
-            expected: tc.expectedOutput,
-            actual,
-            passed: isPass
-          });
-        }
-
-        const elapsed = Math.max(1, Math.round(performance.now() - startTime));
-        const allPassed = details.length > 0 && passedCount === details.length;
-
-        let failureError = '';
-        if (!allPassed && details.length > 0) {
-          const firstFail = details.find(d => !d.passed);
-          failureError = `Test Case ${firstFail.caseNumber} Failed: Expected '${firstFail.expected}' but code returned '${firstFail.actual}'.`;
-        }
-
-        return {
-          status: allPassed ? 'Accepted' : 'Wrong Answer',
-          error: failureError || undefined,
-          testCasesPassed: passedCount,
-          totalTestCases: details.length || testCases.length,
-          runtimeMs: elapsed,
-          memoryKb: 41800,
-          details
-        };
-      } catch (err) {
-        return {
-          status: 'Compilation Error',
-          error: `SyntaxError: ${err.message}`,
-          testCasesPassed: 0,
-          totalTestCases: testCases.length || 3,
-          runtimeMs: 0
-        };
-      }
+    if (typeof code !== 'string' || code.length > 50_000) {
+      return {
+        status: 'Compilation Error',
+        error: 'Code payload exceeds maximum allowed size.',
+        testCasesPassed: 0,
+        totalTestCases: Array.isArray(testCases) ? testCases.length : 0,
+        runtimeMs: 0
+      };
     }
 
-    // Multilanguage check
+    if (language === 'javascript') {
+      const prepared = (Array.isArray(testCases) ? testCases : []).slice(0, 20).map((tc) => ({
+        input: String(tc.input || ''),
+        expectedOutput: String(tc.expectedOutput || ''),
+        args: parseSafeTestCaseArgs(String(tc.input || ''))
+      }));
+      return runIsolatedJsWorker(code, prepared);
+    }
+
     const trimmed = code.trim();
-    const isStub = trimmed.includes('// Write your code here') || trimmed.includes('# Write your code here') || trimmed.endsWith('pass') || trimmed.length < 40;
+    const isStub =
+      trimmed.includes('// Write your code here') ||
+      trimmed.includes('# Write your code here') ||
+      trimmed.endsWith('pass') ||
+      trimmed.length < 40;
 
     if (isStub) {
       return {

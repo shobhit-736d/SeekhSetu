@@ -1,35 +1,61 @@
 import express from 'express';
+import { z } from 'zod';
 import { CodingSubmission } from '../models/CodingSubmission.js';
 import { UserProgress } from '../models/UserProgress.js';
 import { BackendCodeExecutionService } from '../services/codeExecutionService.js';
 import { authMiddleware } from '../middleware/auth.js';
+import {
+  codeRunRateLimiter,
+  isValidObjectId,
+  validateRequest
+} from '../middleware/security.js';
 
 const router = express.Router();
 
-// Run Code in isolated environment (playground runner)
-router.post('/run', async (req, res) => {
+const runCodeSchema = z.object({
+  questionId: z.string().trim().min(1).max(100).optional(),
+  code: z.string().min(1, 'Code is required.').max(50000),
+  language: z.enum(['javascript', 'python', 'java', 'cpp', 'sql']),
+  isSubmission: z.boolean().optional().default(false),
+  testCases: z.array(z.object({
+    input: z.string().max(2000),
+    expectedOutput: z.string().max(2000)
+  }).strict()).max(25).optional().default([])
+}).strict();
+
+const submitCodeSchema = z.object({
+  questionId: z.string().trim().min(1).max(100),
+  questionTitle: z.string().trim().min(1).max(200),
+  difficulty: z.enum(['Easy', 'Medium', 'Hard']).optional().default('Medium'),
+  topic: z.string().trim().min(1).max(100).optional().default('General'),
+  language: z.enum(['javascript', 'python', 'java', 'cpp', 'sql']),
+  code: z.string().min(1).max(50000),
+  status: z.enum(['Accepted', 'Wrong Answer', 'Time Limit Exceeded', 'Compilation Error', 'Runtime Error']).optional().default('Accepted'),
+  runtimeMs: z.number().min(0).max(60000).optional().default(0),
+  memoryKb: z.number().min(0).max(2000000).optional().default(0),
+  testCasesPassed: z.number().int().min(0).max(1000).optional().default(0),
+  totalTestCases: z.number().int().min(0).max(1000).optional().default(0)
+}).strict();
+
+// Run Code in isolated worker sandbox (authenticated + rate-limited)
+router.post('/run', authMiddleware, codeRunRateLimiter, validateRequest(runCodeSchema), async (req, res) => {
   try {
     const { questionId, code, language, isSubmission, testCases } = req.body;
-    if (!code || !language) {
-      return res.status(400).json({ error: 'Code and language are required.' });
-    }
-
     const result = await BackendCodeExecutionService.execute(
       questionId,
       code,
       language,
       isSubmission,
-      testCases || []
+      testCases
     );
-
     res.json(result);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Code execution failed.' });
   }
 });
 
 // Save Submission (Requires Authentication, strictly binds to req.user.id)
-router.post('/submit', authMiddleware, async (req, res) => {
+router.post('/submit', authMiddleware, validateRequest(submitCodeSchema), async (req, res) => {
   try {
     const {
       questionId,
@@ -45,28 +71,25 @@ router.post('/submit', authMiddleware, async (req, res) => {
       totalTestCases
     } = req.body;
 
-    if (!questionId || !questionTitle || !code || !language) {
-      return res.status(400).json({ error: 'Missing required submission fields.' });
-    }
+    const boundedPassed = Math.min(testCasesPassed, totalTestCases || testCasesPassed);
 
     const submission = new CodingSubmission({
-      userId: req.user.id, // Derived strictly from verified auth token
+      userId: req.user.id,
       questionId,
       questionTitle,
-      difficulty: difficulty || 'Medium',
-      topic: topic || 'General',
+      difficulty,
+      topic,
       language,
       code,
-      status: status || 'Accepted',
-      runtimeMs: runtimeMs || 0,
-      memoryKb: memoryKb || 0,
-      testCasesPassed: testCasesPassed || 0,
-      totalTestCases: totalTestCases || 0
+      status,
+      runtimeMs,
+      memoryKb,
+      testCasesPassed: boundedPassed,
+      totalTestCases
     });
 
     await submission.save();
 
-    // If accepted, record in user's solved questions list
     if (status === 'Accepted') {
       await UserProgress.findOneAndUpdate(
         { userId: req.user.id },
@@ -95,16 +118,15 @@ router.post('/submit', authMiddleware, async (req, res) => {
       }
     });
   } catch (err) {
-    console.error('Submission save error:', err);
-    res.status(500).json({ error: err.message });
+    console.error('Submission save error:', err.message);
+    res.status(500).json({ error: 'Failed to save submission.' });
   }
 });
 
 // Get user's submissions (STRICT USER ISOLATION)
 router.get('/submissions', authMiddleware, async (req, res) => {
   try {
-    const { questionId } = req.query;
-    // Always enforce userId: req.user.id!
+    const questionId = typeof req.query.questionId === 'string' ? req.query.questionId.trim().slice(0, 100) : '';
     const filter = { userId: req.user.id };
     if (questionId) {
       filter.questionId = questionId;
@@ -114,7 +136,7 @@ router.get('/submissions', authMiddleware, async (req, res) => {
       .sort({ createdAt: -1 })
       .limit(50);
 
-    const formatted = submissions.map(s => ({
+    const formatted = submissions.map((s) => ({
       id: s._id.toString(),
       userId: s.userId,
       questionId: s.questionId,
@@ -132,20 +154,23 @@ router.get('/submissions', authMiddleware, async (req, res) => {
     }));
 
     res.json(formatted);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to load submissions.' });
   }
 });
 
 // Get a single submission by ID with ownership verification
 router.get('/submissions/:id', authMiddleware, async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid submission ID.' });
+    }
+
     const submission = await CodingSubmission.findById(req.params.id);
     if (!submission) {
       return res.status(404).json({ error: 'Submission not found' });
     }
 
-    // Ownership check
     if (submission.userId.toString() !== req.user.id.toString()) {
       return res.status(403).json({ error: 'Access denied: You do not own this submission.' });
     }
@@ -166,28 +191,31 @@ router.get('/submissions/:id', authMiddleware, async (req, res) => {
       totalTestCases: submission.totalTestCases,
       timestamp: submission.createdAt
     });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve submission.' });
   }
 });
 
 // Delete submission with ownership verification
 router.delete('/submissions/:id', authMiddleware, async (req, res) => {
   try {
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid submission ID.' });
+    }
+
     const submission = await CodingSubmission.findById(req.params.id);
     if (!submission) {
       return res.status(404).json({ error: 'Submission not found' });
     }
 
-    // Ownership check
     if (submission.userId.toString() !== req.user.id.toString()) {
       return res.status(403).json({ error: 'Access denied: You cannot delete another user\'s submission.' });
     }
 
     await CodingSubmission.findByIdAndDelete(req.params.id);
     res.json({ message: 'Submission deleted successfully' });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to delete submission.' });
   }
 });
 

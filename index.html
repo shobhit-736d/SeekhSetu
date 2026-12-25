@@ -18,23 +18,8 @@
   <!-- SeekhSetu Brand Favicon -->
   <link rel="icon" type="image/png" href="/brand/favicon_dark.png" />
 
-  <!-- Immediate Theme Initializer (Defaults to Light Mode for new visitors) -->
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('seekhsetu_theme');
-        if (saved === 'dark') {
-          document.documentElement.classList.add('dark');
-          document.documentElement.classList.remove('light');
-        } else {
-          document.documentElement.classList.add('light');
-          document.documentElement.classList.remove('dark');
-        }
-      } catch (e) {
-        document.documentElement.classList.add('light');
-      }
-    })();
-  </script>
+  <!-- Immediate Theme Initializer (External script for strict CSP without unsafe-inline) -->
+  <script src="/theme-init.js"></script>
   <!-- Google Identity Services (Google Sign-In) -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>

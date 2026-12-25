@@ -1,23 +1,25 @@
 import express from 'express';
 import rateLimit from 'express-rate-limit';
+import { z } from 'zod';
 import { ContactMessage } from '../models/ContactMessage.js';
 import { authMiddleware, adminMiddleware, optionalAuthMiddleware } from '../middleware/auth.js';
+import { hashIp } from '../config/security.js';
+import { isValidObjectId, isSafeHttpUrl, validateRequest } from '../middleware/security.js';
 import { sendContactNotificationEmail } from '../services/emailService.js';
 
 const router = express.Router();
 
-// Rate limiter: 10 contact/feedback submissions per 15 minutes per IP
 const contactLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 10,
   standardHeaders: true,
   legacyHeaders: false,
+  skip: () => process.env.NODE_ENV === 'test' && process.env.ENABLE_RATE_LIMIT_IN_TEST !== 'true',
   message: {
     error: 'Too many messages submitted from this IP address. Please wait a few minutes before trying again.'
   }
 });
 
-// Basic sanitize helper to prevent HTML/script injection
 const sanitizeString = (str) => {
   if (typeof str !== 'string') return '';
   return str
@@ -26,7 +28,6 @@ const sanitizeString = (str) => {
     .trim();
 };
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ALLOWED_CATEGORIES = [
   'general',
   'support',
@@ -38,12 +39,29 @@ const ALLOWED_CATEGORIES = [
   'partnership'
 ];
 
-/**
- * POST /api/contact
- * Public endpoint to submit a contact or feedback message
- * Rate limited and sanitized. Supports optional authentication.
- */
-router.post('/', contactLimiter, optionalAuthMiddleware, async (req, res) => {
+const contactPostSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(160),
+  subject: z.string().trim().min(3).max(150),
+  message: z.string().trim().min(10).max(3000),
+  category: z.enum([
+    'general',
+    'support',
+    'feedback',
+    'bug_report',
+    'feature_request',
+    'content_issue',
+    'ui_ux',
+    'partnership'
+  ]).optional().default('general'),
+  pageUrl: z.string().trim().max(500).optional().default('')
+}).strict();
+
+const statusPatchSchema = z.object({
+  status: z.enum(['unread', 'read', 'in_progress', 'resolved', 'archived'])
+}).strict();
+
+router.post('/', contactLimiter, optionalAuthMiddleware, validateRequest(contactPostSchema), async (req, res) => {
   try {
     const { name, email, subject, message, category, pageUrl } = req.body;
 
@@ -51,36 +69,14 @@ router.post('/', contactLimiter, optionalAuthMiddleware, async (req, res) => {
     const cleanEmail = sanitizeString(email).toLowerCase();
     const cleanSubject = sanitizeString(subject);
     const cleanMessage = sanitizeString(message);
-    const cleanPageUrl = sanitizeString(pageUrl).slice(0, 500);
+    const cleanPageUrl = pageUrl && isSafeHttpUrl(pageUrl) ? pageUrl.slice(0, 500) : '';
 
-    // Validation
-    if (!cleanName || cleanName.length < 2 || cleanName.length > 100) {
-      return res.status(400).json({
-        error: 'Please provide a valid name between 2 and 100 characters.'
-      });
-    }
-
-    if (!cleanEmail || !EMAIL_REGEX.test(cleanEmail)) {
-      return res.status(400).json({
-        error: 'Please provide a valid email address.'
-      });
-    }
-
-    if (!cleanSubject || cleanSubject.length < 3 || cleanSubject.length > 150) {
-      return res.status(400).json({
-        error: 'Subject must be between 3 and 150 characters.'
-      });
-    }
-
-    if (!cleanMessage || cleanMessage.length < 10 || cleanMessage.length > 3000) {
-      return res.status(400).json({
-        error: 'Message must be between 10 and 3,000 characters.'
-      });
+    if (cleanName.length < 2 || cleanSubject.length < 3 || cleanMessage.length < 10) {
+      return res.status(400).json({ error: 'Invalid contact message content.' });
     }
 
     const safeCategory = ALLOWED_CATEGORIES.includes(category) ? category : 'general';
 
-    // Store in MongoDB
     const contactDoc = await ContactMessage.create({
       name: cleanName,
       email: cleanEmail,
@@ -90,11 +86,10 @@ router.post('/', contactLimiter, optionalAuthMiddleware, async (req, res) => {
       pageUrl: cleanPageUrl,
       userId: req.user?.id || null,
       status: 'unread',
-      ip: req.ip || req.headers['x-forwarded-for'] || '',
-      userAgent: req.headers['user-agent'] || ''
+      ip: hashIp(req.ip),
+      userAgent: String(req.headers['user-agent'] || '').slice(0, 256)
     });
 
-    // Asynchronously dispatch email notification if configured
     sendContactNotificationEmail({
       name: cleanName,
       email: cleanEmail,
@@ -102,7 +97,7 @@ router.post('/', contactLimiter, optionalAuthMiddleware, async (req, res) => {
       message: cleanMessage,
       category: safeCategory,
       pageUrl: cleanPageUrl
-    }).catch(err => {
+    }).catch((err) => {
       console.warn('Contact email dispatch notice:', err.message);
     });
 
@@ -111,33 +106,28 @@ router.post('/', contactLimiter, optionalAuthMiddleware, async (req, res) => {
       message: 'Thank you! Your message has been received by the SeekhSetu team.',
       id: contactDoc._id
     });
-  } catch (err) {
-    console.error('Contact Submission Error:', err);
+  } catch {
     return res.status(500).json({
       error: 'An unexpected error occurred while saving your message. Please try again.'
     });
   }
 });
 
-/**
- * GET /api/contact
- * Admin endpoint to list all contact/feedback messages
- */
 router.get('/', authMiddleware, adminMiddleware, async (req, res) => {
   try {
-    const { category, status, page = 1, limit = 50 } = req.query;
-    const filter = {};
+    const category = typeof req.query.category === 'string' ? req.query.category : '';
+    const status = typeof req.query.status === 'string' ? req.query.status : '';
+    const pageNum = Math.max(1, parseInt(String(req.query.page || '1'), 10) || 1);
+    const limitNum = Math.min(100, Math.max(1, parseInt(String(req.query.limit || '50'), 10) || 50));
+    const skip = (pageNum - 1) * limitNum;
 
+    const filter = {};
     if (category && ALLOWED_CATEGORIES.includes(category)) {
       filter.category = category;
     }
-    if (status) {
+    if (status && ['unread', 'read', 'in_progress', 'resolved', 'archived'].includes(status)) {
       filter.status = status;
     }
-
-    const pageNum = Math.max(1, parseInt(page, 10));
-    const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10)));
-    const skip = (pageNum - 1) * limitNum;
 
     const [messages, total] = await Promise.all([
       ContactMessage.find(filter)
@@ -155,25 +145,18 @@ router.get('/', authMiddleware, adminMiddleware, async (req, res) => {
       pages: Math.ceil(total / limitNum),
       messages
     });
-  } catch (err) {
-    console.error('Admin List Contact Error:', err);
+  } catch {
     return res.status(500).json({ error: 'Failed to retrieve messages.' });
   }
 });
 
-/**
- * PATCH /api/contact/:id/status
- * Admin endpoint to update message status
- */
-router.patch('/:id/status', authMiddleware, adminMiddleware, async (req, res) => {
+router.patch('/:id/status', authMiddleware, adminMiddleware, validateRequest(statusPatchSchema), async (req, res) => {
   try {
-    const { status } = req.body;
-    const validStatuses = ['unread', 'read', 'in_progress', 'resolved', 'archived'];
-
-    if (!validStatuses.includes(status)) {
-      return res.status(400).json({ error: 'Invalid status value.' });
+    if (!isValidObjectId(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid message ID.' });
     }
 
+    const { status } = req.body;
     const updated = await ContactMessage.findByIdAndUpdate(
       req.params.id,
       { status },
@@ -189,8 +172,7 @@ router.patch('/:id/status', authMiddleware, adminMiddleware, async (req, res) =>
       message: 'Status updated successfully.',
       data: updated
     });
-  } catch (err) {
-    console.error('Update Contact Status Error:', err);
+  } catch {
     return res.status(500).json({ error: 'Failed to update message status.' });
   }
 });

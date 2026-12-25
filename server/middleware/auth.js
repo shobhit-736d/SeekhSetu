@@ -1,25 +1,111 @@
-import jwt from 'jsonwebtoken';
+import { Session } from '../models/Session.js';
+import { User } from '../models/User.js';
+import {
+  HOST_COOKIE_NAME,
+  DEV_COOKIE_NAME,
+  SESSION_IDLE_MINUTES,
+  getCookieName,
+  getSessionCookieOptions,
+  hashToken,
+  deriveCsrfToken
+} from '../config/security.js';
+
+const IDLE_MS = SESSION_IDLE_MINUTES * 60 * 1000;
+const ACTIVITY_TOUCH_INTERVAL_MS = 60 * 1000;
+
+function extractCookieSessionToken(req) {
+  if (!req.cookies) return null;
+  const primary = req.cookies[getCookieName(req)];
+  if (primary && typeof primary === 'string') return primary;
+  const fallback = req.cookies[HOST_COOKIE_NAME] || req.cookies[DEV_COOKIE_NAME];
+  return typeof fallback === 'string' ? fallback : null;
+}
+
+export function clearSessionCookies(req, res) {
+  const opts = getSessionCookieOptions(req);
+  const clearOpts = {
+    httpOnly: true,
+    secure: opts.secure,
+    sameSite: opts.sameSite,
+    path: '/'
+  };
+  res.clearCookie(HOST_COOKIE_NAME, clearOpts);
+  res.clearCookie(DEV_COOKIE_NAME, { ...clearOpts, secure: false, sameSite: 'lax' });
+}
+
+/**
+ * Populates req.session, req.user, and req.csrfToken from the HttpOnly session cookie if valid.
+ * Never reads tokens from URL query parameters or Authorization localStorage fallbacks.
+ */
+export const attachSessionMiddleware = async (req, res, next) => {
+  req.user = null;
+  req.session = null;
+  req.csrfToken = null;
+
+  const rawToken = extractCookieSessionToken(req);
+  if (!rawToken || rawToken.length < 32) {
+    return next();
+  }
+
+  try {
+    const tokenHash = hashToken(rawToken);
+    const session = await Session.findOne({ tokenHash, revokedAt: null });
+    if (!session) {
+      return next();
+    }
+
+    const now = new Date();
+    // Enforce both idle expiration and absolute session expiration
+    if (session.expiresAt <= now || session.absoluteExpiresAt <= now) {
+      session.revokedAt = now;
+      await session.save().catch(() => {});
+      clearSessionCookies(req, res);
+      req.sessionExpired = true;
+      return next();
+    }
+
+    const user = await User.findById(session.userId).select('name email role avatar streakDays preferences');
+    if (!user) {
+      session.revokedAt = now;
+      await session.save().catch(() => {});
+      clearSessionCookies(req, res);
+      return next();
+    }
+
+    // Sliding idle timeout extension (throttled to 1 DB write per minute)
+    if (now.getTime() - new Date(session.lastActivityAt).getTime() >= ACTIVITY_TOUCH_INTERVAL_MS) {
+      const nextIdleExpiry = new Date(Math.min(
+        now.getTime() + IDLE_MS,
+        new Date(session.absoluteExpiresAt).getTime()
+      ));
+      session.lastActivityAt = now;
+      session.expiresAt = nextIdleExpiry;
+      await session.save().catch(() => {});
+    }
+
+    req.session = session;
+    req.csrfToken = deriveCsrfToken(session._id.toString(), session.csrfSecret);
+    req.user = {
+      id: user._id.toString(),
+      email: user.email,
+      name: user.name,
+      role: user.role
+    };
+  } catch (err) {
+    console.error('Session verification error:', err.message);
+  }
+
+  return next();
+};
 
 export const authMiddleware = (req, res, next) => {
-  const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return res.status(401).json({ error: 'Authentication required. Token missing or invalid format.' });
+  if (!req.user || !req.session) {
+    const msg = req.sessionExpired
+      ? 'Session expired. Please sign in again.'
+      : 'Authentication required.';
+    return res.status(401).json({ error: msg });
   }
-
-  const token = authHeader.split(' ')[1];
-  try {
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET || 'seekhsetu_super_secure_jwt_secret_key_2026_prod'
-    );
-    req.user = decoded;
-    next();
-  } catch (err) {
-    if (err.name === 'TokenExpiredError') {
-      return res.status(401).json({ error: 'Session expired. Please log in again.' });
-    }
-    return res.status(403).json({ error: 'Token is invalid or corrupted.' });
-  }
+  return next();
 };
 
 export const adminMiddleware = (req, res, next) => {
@@ -28,25 +114,10 @@ export const adminMiddleware = (req, res, next) => {
       error: 'Access denied: Administrator privileges required.'
     });
   }
-  next();
+  return next();
 };
 
-export const optionalAuthMiddleware = (req, res, next) => {
-  const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    req.user = null;
-    return next();
-  }
-
-  const token = authHeader.split(' ')[1];
-  try {
-    const decoded = jwt.verify(
-      token,
-      process.env.JWT_SECRET || 'seekhsetu_super_secure_jwt_secret_key_2026_prod'
-    );
-    req.user = decoded;
-  } catch {
-    req.user = null;
-  }
-  next();
+export const optionalAuthMiddleware = (_req, _res, next) => {
+  // req.user is already populated safely by attachSessionMiddleware
+  return next();
 };

@@ -1,11 +1,22 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
+import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
+
+import { getAllowedOrigins, getServerSecret } from './config/security.js';
+import { attachSessionMiddleware } from './middleware/auth.js';
+import {
+  csrfProtectionMiddleware,
+  globalApiLimiter,
+  noCacheMiddleware,
+  nosqlAndPrototypeSanitizer,
+  originValidationMiddleware
+} from './middleware/security.js';
 
 // Routes
 import authRoutes from './routes/authRoutes.js';
@@ -23,71 +34,102 @@ import interviewRoutes from './routes/interviewRoutes.js';
 
 dotenv.config();
 
+// Fail fast in production if required secrets are missing or weak
+getServerSecret();
+
 const app = express();
 const PORT = process.env.PORT || 5000;
+const isProduction = process.env.NODE_ENV === 'production';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const clientDistPath = path.resolve(__dirname, '../dist');
 
-// Render / Reverse Proxy trust
+app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
-// Security & Parsing Middleware
+const allowedOrigins = getAllowedOrigins();
+
+// Strict Production & Development HTTP Security Headers
 app.use(helmet({
-  crossOriginResourcePolicy: false
+  crossOriginResourcePolicy: { policy: 'same-site' },
+  crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+  hsts: isProduction
+    ? { maxAge: 31536000, includeSubDomains: true, preload: true }
+    : false,
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+  contentSecurityPolicy: {
+    useDefaults: false,
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: isProduction
+        ? ["'self'", 'https://accounts.google.com/gsi/client', 'https://cdn.jsdelivr.net']
+        : ["'self'", 'https://accounts.google.com/gsi/client', 'https://cdn.jsdelivr.net', "'unsafe-eval'"],
+      styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://accounts.google.com/gsi/style', 'https://cdn.jsdelivr.net'],
+      fontSrc: ["'self'", 'https://fonts.gstatic.com', 'https://cdn.jsdelivr.net', 'data:'],
+      imgSrc: ["'self'", 'data:', 'blob:', 'https://lh3.googleusercontent.com'],
+      connectSrc: isProduction
+        ? ["'self'", ...allowedOrigins, 'https://accounts.google.com/gsi/', 'https://cdn.jsdelivr.net']
+        : ["'self'", ...allowedOrigins, 'ws://localhost:5173', 'ws://127.0.0.1:5173', 'https://accounts.google.com/gsi/', 'https://cdn.jsdelivr.net'],
+      frameSrc: ['https://accounts.google.com/gsi/'],
+      workerSrc: ["'self'", 'blob:'],
+      frameAncestors: ["'none'"],
+      objectSrc: ["'none'"],
+      baseUri: ["'self'"],
+      formAction: ["'self'"]
+    }
+  }
 }));
 
-// CORS Configuration with Render Production & Local Fallback
-const allowedOrigins = [
-  'https://seekhsetu-h7j4.onrender.com',
-  'https://seekhsetu.onrender.com',
-  'http://localhost:5173',
-  'http://localhost:3000',
-  'http://127.0.0.1:5173'
-];
+// Permissions-Policy header
+app.use((_req, res, next) => {
+  res.setHeader(
+    'Permissions-Policy',
+    'camera=(), microphone=(self), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()'
+  );
+  next();
+});
 
-if (process.env.CLIENT_ORIGIN) {
-  process.env.CLIENT_ORIGIN.split(',').forEach(o => {
-    const trimmed = o.trim();
-    if (trimmed && !allowedOrigins.includes(trimmed)) {
-      allowedOrigins.push(trimmed);
-    }
-  });
-}
-
+// Strict CORS Allowlist (no wildcard or permissive fallback)
 app.use(cors({
   origin: (origin, callback) => {
     if (!origin) return callback(null, true);
-    try {
-      const url = new URL(origin);
-      if (allowedOrigins.includes(origin) || url.hostname.endsWith('.onrender.com')) {
-        return callback(null, true);
-      }
-    } catch {
-      // ignore parsing error
+    const normalized = origin.replace(/\/+$/, '');
+    if (allowedOrigins.includes(normalized)) {
+      return callback(null, true);
     }
-    return callback(null, true); // Permissive fallback to prevent CORS blocking while keeping credentials
+    const corsError = new Error('CORS origin not allowed');
+    corsError.status = 403;
+    return callback(corsError, false);
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
+  allowedHeaders: ['Content-Type', 'X-CSRF-Token', 'X-Requested-With']
 }));
 
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(cookieParser());
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
+app.use(nosqlAndPrototypeSanitizer);
 
-// Serve static frontend assets if built dist exists (for Node.js Web Service hosting frontend)
+// Apply API caching headers, rate limits, session resolution, origin checks, and CSRF enforcement
+app.use('/api', noCacheMiddleware);
+app.use('/api', globalApiLimiter);
+app.use('/api', attachSessionMiddleware);
+app.use('/api', originValidationMiddleware);
+app.use('/api', csrfProtectionMiddleware);
+
+// Serve static frontend assets if built dist exists
 if (fs.existsSync(clientDistPath)) {
   app.use(express.static(clientDistPath));
 }
 
-// Health Check
-app.get('/api/health', (req, res) => {
+// Health Check (no sensitive internals exposed)
+app.get('/api/health', (_req, res) => {
   res.json({
     status: 'online',
     service: 'SeekhSetu Placement OS API Server',
-    mongoStatus: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+    database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
     timestamp: new Date().toISOString()
   });
 });
@@ -108,8 +150,7 @@ app.use('/api/careers/assessments', assessmentRoutes);
 app.use('/api/interviews', interviewRoutes);
 app.use('/api/careers/interviews', interviewRoutes);
 
-// Root Route: Serve index.html if dist exists, otherwise API status JSON
-app.get('/', (req, res) => {
+app.get('/', (_req, res) => {
   const indexPath = path.join(clientDistPath, 'index.html');
   if (fs.existsSync(indexPath)) {
     return res.sendFile(indexPath);
@@ -117,20 +158,15 @@ app.get('/', (req, res) => {
   res.json({
     status: 'online',
     service: 'SeekhSetu Placement OS API Server',
-    backendUrl: 'https://seekhsetu.onrender.com',
-    frontendUrl: 'https://seekhsetu-h7j4.onrender.com',
     health: '/api/health',
     timestamp: new Date().toISOString()
   });
 });
 
-// SPA catch-all fallback: Serve index.html for client-side routing on any unmatched non-API routes
 app.get('*', (req, res, next) => {
-  // Never intercept API routes - return clean JSON 404 for unhandled API requests
   if (req.path.startsWith('/api')) {
     return res.status(404).json({
-      error: 'API endpoint not found',
-      path: req.originalUrl
+      error: 'API endpoint not found'
     });
   }
 
@@ -142,51 +178,49 @@ app.get('*', (req, res, next) => {
   next();
 });
 
-// Global Error Handler
-app.use((err, req, res, next) => {
-  console.error('Unhandled Server Error:', err);
-  res.status(err.status || 500).json({
-    error: err.message || 'Internal Server Error'
-  });
+// Global Error Handler (never leaks internal stack traces or raw DB error strings)
+app.use((err, _req, res, _next) => {
+  const status = err?.status && err.status >= 400 && err.status < 500 ? err.status : 500;
+  if (status >= 500) {
+    console.error('Unhandled Server Error:', err?.message || err);
+    return res.status(500).json({ error: 'Internal Server Error' });
+  }
+  return res.status(status).json({ error: err?.message || 'Request rejected' });
 });
 
 // Connect to MongoDB
 const MONGO_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/seekhsetu_db';
 
-mongoose.connect(MONGO_URI, { dbName: 'seekhsetu_db' })
-  .then(() => {
-    console.log(`✅ Connected to MongoDB Atlas (${mongoose.connection.host}) database [${mongoose.connection.name}] successfully!`);
-  })
-  .catch(err => {
-    console.error('❌ MongoDB Atlas connection error:', err.message);
-  });
-
-// Start Server with Auto-Retry & Graceful Shutdown
 if (process.env.NODE_ENV !== 'test') {
+  mongoose.connect(MONGO_URI, { dbName: 'seekhsetu_db' })
+    .then(() => {
+      console.log(`Connected to MongoDB (${mongoose.connection.name}) successfully.`);
+    })
+    .catch((err) => {
+      console.error('MongoDB connection error:', err.message);
+    });
+
   let activeServer = null;
 
   function startServer(port, retries = 5) {
     const server = app.listen(port, () => {
       activeServer = server;
-      console.log(`🚀 SeekhSetu Placement OS API server running on port ${port}`);
-      console.log(`   Health check: http://localhost:${port}/api/health`);
+      console.log(`SeekhSetu Placement OS API server running on port ${port}`);
     });
 
     server.on('error', (err) => {
       if (err.code === 'EADDRINUSE') {
         if (retries > 0) {
-          console.warn(`⚠️ Port ${port} busy (TIME_WAIT/restart). Retrying in 1.2s (${retries} retries left)...`);
           setTimeout(() => {
             try { server.close(); } catch {}
             startServer(port, retries - 1);
           }, 1200);
           return;
         }
-        console.error(`❌ Port ${port} is occupied by another running process.`);
-        console.error(`👉 Run 'npm run free-port' in server/ or change PORT in server/.env.`);
+        console.error(`Port ${port} is occupied.`);
         process.exit(1);
       } else {
-        console.error('❌ Server startup error:', err.message);
+        console.error('Server startup error:', err.message);
         process.exit(1);
       }
     });

@@ -5,13 +5,11 @@ import { studentProfileService } from '../services/studentProfileService';
 
 interface AuthContextType {
   user: UserProfile | null;
-  token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
   isAuthenticating: boolean;
   role: 'student' | 'admin' | null;
 
-  // Modals
   isAuthModalOpen: boolean;
   setIsAuthModalOpen: (open: boolean) => void;
   authModalTab: 'login' | 'register';
@@ -20,58 +18,44 @@ interface AuthContextType {
   setIsAdminModalOpen: (open: boolean) => void;
   isProfileModalOpen: boolean;
   setIsProfileModalOpen: (open: boolean) => void;
+  isSetPasswordModalOpen: boolean;
+  dismissSetPasswordModal: () => void;
 
-  // Actions
+  loginWithEmailPassword: (email: string, password: string) => Promise<AuthResponse>;
   loginWithGoogle: (idToken: string, confirmLink?: boolean) => Promise<AuthResponse>;
-  logout: () => void;
+  setAccountPassword: (password: string, confirmPassword: string) => Promise<AuthResponse>;
+  logout: () => Promise<void>;
   updateProfile: (payload: { name?: string; avatar?: string; theme?: 'dark' | 'light'; dailyGoalMinutes?: number }) => Promise<void>;
-
-  // Legacy stubs kept for interface safety
-  login?: (email: string, password: string) => Promise<void>;
-  register?: (name: string, email: string, password: string, role?: 'student' | 'admin') => Promise<void>;
-  registerRequest?: (name: string, email: string, password: string) => Promise<{ email: string; expiresInMinutes: number; message: string }>;
-  verifyRegister?: (email: string, code: string) => Promise<void>;
-  loginRequest?: (email: string, password: string) => Promise<{ email: string; expiresInMinutes: number; message: string; requiresOtp: boolean }>;
-  verifyLogin?: (email: string, code: string) => Promise<void>;
-  resendCode?: (email: string, type: 'register' | 'login' | 'reset') => Promise<string>;
-  requestPasswordReset?: (email: string) => Promise<string>;
-  resetPassword?: (token: string, newPassword: string) => Promise<void>;
-  changePassword?: (currentPassword: string, newPassword: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<UserProfile | null>(null);
-  const [token, setToken] = useState<string | null>(() => ApiService.getToken());
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthenticating, setIsAuthenticating] = useState(false);
 
-  // Modal UI state
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalTab, setAuthModalTab] = useState<'login' | 'register'>('login');
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [isSetPasswordModalOpen, setIsSetPasswordModalOpen] = useState(false);
 
-  // Initialize and verify existing token
+  // Verify active HttpOnly session cookie with server on startup
   useEffect(() => {
-    const initAuth = async () => {
-      const existingToken = ApiService.getToken();
-      if (!existingToken) {
-        setIsLoading(false);
-        return;
-      }
+    ApiService.purgeLegacyStorageTokens();
 
+    const initAuth = async () => {
       try {
         const profile = await ApiService.getMe();
         studentProfileService.syncFromDatabase(profile);
         setUser(profile);
-        setToken(existingToken);
-      } catch (err) {
-        console.warn('Session verification failed, logging out:', err);
-        ApiService.removeToken();
+        if (profile.hasPassword !== true) {
+          setIsSetPasswordModalOpen(true);
+        }
+      } catch {
+        ApiService.setSessionState(false, null);
         setUser(null);
-        setToken(null);
       } finally {
         setIsLoading(false);
       }
@@ -80,15 +64,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     initAuth();
   }, []);
 
-  // Exclusive Google Sign-In / Register
-  const loginWithGoogle = useCallback(async (idToken: string, confirmLink?: boolean): Promise<AuthResponse> => {
+  const loginWithEmailPassword = useCallback(async (email: string, password: string): Promise<AuthResponse> => {
     setIsAuthenticating(true);
     try {
-      const res = await ApiService.googleAuth({ idToken, confirmLink });
-      if (res.user && res.token) {
+      const res = await ApiService.loginWithPassword({ email, password });
+      if (res.user) {
         studentProfileService.syncFromDatabase(res.user);
         setUser(res.user);
-        setToken(res.token);
         setIsAuthModalOpen(false);
       }
       return res;
@@ -97,12 +79,47 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
-  const logout = useCallback(() => {
-    ApiService.removeToken();
+  const loginWithGoogle = useCallback(async (idToken: string, confirmLink?: boolean): Promise<AuthResponse> => {
+    setIsAuthenticating(true);
+    try {
+      const res = await ApiService.googleAuth({ idToken, confirmLink });
+      if (res.user) {
+        studentProfileService.syncFromDatabase(res.user);
+        setUser(res.user);
+        setIsAuthModalOpen(false);
+        // Open password creation popup if account doesn't have a confirmed password yet
+        // (checks !== true so even an older backend omitting hasPassword still prompts after Google sign-in)
+        if (res.user.hasPassword !== true) {
+          setIsSetPasswordModalOpen(true);
+        }
+      }
+      return res;
+    } finally {
+      setIsAuthenticating(false);
+    }
+  }, []);
+
+  const setAccountPassword = useCallback(async (password: string, confirmPassword: string): Promise<AuthResponse> => {
+    const res = await ApiService.setPassword({ password, confirmPassword });
+    if (res.user) {
+      studentProfileService.syncFromDatabase(res.user);
+      setUser(res.user);
+    }
+    setIsSetPasswordModalOpen(false);
+    return res;
+  }, []);
+
+  const dismissSetPasswordModal = useCallback(() => {
+    setIsSetPasswordModalOpen(false);
+  }, []);
+
+  const logout = useCallback(async () => {
+    await ApiService.logout();
+    studentProfileService.clearProfile();
     setUser(null);
-    setToken(null);
     setIsAdminModalOpen(false);
     setIsProfileModalOpen(false);
+    setIsSetPasswordModalOpen(false);
   }, []);
 
   const updateProfile = useCallback(async (payload: { name?: string; avatar?: string; theme?: 'dark' | 'light'; dailyGoalMinutes?: number }) => {
@@ -113,8 +130,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const value: AuthContextType = {
     user,
-    token,
-    isAuthenticated: !!user && !!token,
+    isAuthenticated: !!user,
     isLoading,
     isAuthenticating,
     role: user?.role || null,
@@ -126,7 +142,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsAdminModalOpen,
     isProfileModalOpen,
     setIsProfileModalOpen,
+    isSetPasswordModalOpen,
+    dismissSetPasswordModal,
+    loginWithEmailPassword,
     loginWithGoogle,
+    setAccountPassword,
     logout,
     updateProfile
   };

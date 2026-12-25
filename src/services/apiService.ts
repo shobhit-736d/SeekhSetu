@@ -10,12 +10,15 @@ import { jobListingsList } from '../data/jobListingsData';
 import { assessmentQuestionsBank, assessmentPresetsList } from '../data/assessmentsData';
 import { interviewQuestionsList, mockInterviewPresets } from '../data/interviewQuestionsData';
 
-const TOKEN_KEY = 'seekhsetu_jwt_token';
+const LEGACY_TOKEN_KEY = 'seekhsetu_jwt_token';
 export const LIVE_BACKEND_URL = 'https://seekhsetu.onrender.com/api';
 
 export class ApiService {
+  // Stored strictly in JS memory (never in localStorage or sessionStorage)
+  private static csrfToken: string | null = null;
+  private static sessionActive = false;
+
   public static getBaseUrl(): string {
-    // When running locally in dev mode, route to local server via Vite /api proxy
     if (typeof window !== 'undefined') {
       const hostname = window.location.hostname;
       if (hostname === 'localhost' || hostname === '127.0.0.1') {
@@ -25,8 +28,7 @@ export class ApiService {
 
     const envUrl = (import.meta as any).env?.VITE_API_BASE_URL;
     if (envUrl && typeof envUrl === 'string' && envUrl.trim()) {
-      const trimmed = envUrl.trim().replace(/\/+$/, '');
-      return trimmed;
+      return envUrl.trim().replace(/\/+$/, '');
     }
 
     return LIVE_BACKEND_URL;
@@ -36,33 +38,61 @@ export class ApiService {
     return this.getBaseUrl();
   }
 
-  public static getToken(): string | null {
-    return localStorage.getItem(TOKEN_KEY);
+  public static purgeLegacyStorageTokens(): void {
+    if (typeof window === 'undefined') return;
+    try {
+      localStorage.removeItem(LEGACY_TOKEN_KEY);
+      sessionStorage.removeItem(LEGACY_TOKEN_KEY);
+    } catch {
+      // ignore
+    }
   }
 
-  public static setToken(token: string): void {
-    localStorage.setItem(TOKEN_KEY, token);
+  public static hasActiveSession(): boolean {
+    return this.sessionActive;
   }
 
-  public static removeToken(): void {
-    localStorage.removeItem(TOKEN_KEY);
+  public static setSessionState(active: boolean, csrfToken?: string | null): void {
+    this.sessionActive = active;
+    if (!active) {
+      this.csrfToken = null;
+    } else if (csrfToken) {
+      this.csrfToken = csrfToken;
+    }
   }
 
-  private static getHeaders(includeContentType = true): HeadersInit {
+  private static async apiFetch(
+    pathOrUrl: string,
+    init: RequestInit = {},
+    includeContentType = true
+  ): Promise<Response> {
+    const method = (init.method || 'GET').toUpperCase();
+    const isStateChanging = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method);
+
     const headers: Record<string, string> = {};
     if (includeContentType) {
       headers['Content-Type'] = 'application/json';
     }
-    const token = this.getToken();
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
+    if (init.headers && !(init.headers instanceof Headers) && !Array.isArray(init.headers)) {
+      Object.assign(headers, init.headers as Record<string, string>);
     }
-    return headers;
+
+    if (isStateChanging && this.csrfToken) {
+      headers['X-CSRF-Token'] = this.csrfToken;
+    }
+
+    const url = pathOrUrl.startsWith('http') ? pathOrUrl : `${this.baseUrl}${pathOrUrl}`;
+    return fetch(url, {
+      ...init,
+      method,
+      headers,
+      credentials: 'include'
+    });
   }
 
   public static async isServerOnline(): Promise<boolean> {
     try {
-      const res = await fetch(`${this.baseUrl}/health`, { method: 'GET' });
+      const res = await this.apiFetch('/health', { method: 'GET' }, false);
       return res.ok;
     } catch {
       return false;
@@ -70,122 +100,97 @@ export class ApiService {
   }
 
   // ==========================================
-  // AUTHENTICATION APIs WITH EMAIL VERIFICATION
+  // AUTHENTICATION APIs (HttpOnly Cookie Sessions)
   // ==========================================
-  public static async registerRequest(payload: { name: string; email: string; password: string }): Promise<{ message: string; email: string; expiresInMinutes: number }> {
-    const res = await fetch(`${this.baseUrl}/auth/register-request`, {
+  public static async loginWithPassword(payload: { email: string; password: string }): Promise<AuthResponse> {
+    const res = await this.apiFetch('/auth/login', {
       method: 'POST',
-      headers: this.getHeaders(),
       body: JSON.stringify(payload)
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to send registration verification code');
+    if (!res.ok) throw new Error(data.error || 'Invalid email or password');
+    if (data.user) {
+      this.setSessionState(true, data.csrfToken || null);
+    }
     return data;
-  }
-
-  public static async verifyRegister(payload: { email: string; code: string }): Promise<AuthResponse> {
-    const res = await fetch(`${this.baseUrl}/auth/verify-register`, {
-      method: 'POST',
-      headers: this.getHeaders(),
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Verification failed');
-    if (data.token) this.setToken(data.token);
-    return data;
-  }
-
-  public static async loginRequest(payload: { email: string; password: string }): Promise<{ requiresOtp: boolean; message: string; email: string; expiresInMinutes: number }> {
-    const res = await fetch(`${this.baseUrl}/auth/login-request`, {
-      method: 'POST',
-      headers: this.getHeaders(),
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Sign-in failed');
-    return data;
-  }
-
-  public static async verifyLogin(payload: { email: string; code: string }): Promise<AuthResponse> {
-    const res = await fetch(`${this.baseUrl}/auth/verify-login`, {
-      method: 'POST',
-      headers: this.getHeaders(),
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Sign-in verification failed');
-    if (data.token) this.setToken(data.token);
-    return data;
-  }
-
-  public static async resendCode(payload: { email: string; type: 'register' | 'login' | 'reset' }): Promise<{ message: string; expiresInMinutes: number }> {
-    const res = await fetch(`${this.baseUrl}/auth/resend-code`, {
-      method: 'POST',
-      headers: this.getHeaders(),
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to resend code');
-    return data;
-  }
-
-  // Legacy direct fallback methods
-  public static async register(payload: { name: string; email: string; password: string; role?: 'student' | 'admin' }): Promise<AuthResponse> {
-    return this.registerRequest({ name: payload.name, email: payload.email, password: payload.password }) as any;
-  }
-
-  public static async login(payload: { email: string; password: string }): Promise<AuthResponse> {
-    return this.loginRequest(payload) as any;
   }
 
   public static async googleAuth(payload: { idToken: string; confirmLink?: boolean }): Promise<AuthResponse> {
-    const res = await fetch(`${this.baseUrl}/auth/google-auth`, {
+    const res = await this.apiFetch('/auth/google-auth', {
       method: 'POST',
-      headers: this.getHeaders(),
       body: JSON.stringify(payload)
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Google authentication failed');
-    if (data.token) this.setToken(data.token);
+    if (data.user) {
+      this.setSessionState(true, data.csrfToken || null);
+    }
     return data;
   }
 
-  public static async requestPasswordReset(email: string): Promise<{ message: string }> {
-    const res = await fetch(`${this.baseUrl}/auth/forgot-password`, {
-      method: 'POST',
-      headers: this.getHeaders(),
-      body: JSON.stringify({ email })
-    });
+  public static async logout(): Promise<void> {
+    try {
+      await this.apiFetch('/auth/logout', { method: 'POST' }, false);
+    } catch {
+      // Clear local session state even if network fails
+    } finally {
+      this.setSessionState(false, null);
+      this.purgeLegacyStorageTokens();
+    }
+  }
+
+  public static async logoutAll(): Promise<void> {
+    try {
+      await this.apiFetch('/auth/logout-all', { method: 'POST' }, false);
+    } finally {
+      this.setSessionState(false, null);
+      this.purgeLegacyStorageTokens();
+    }
+  }
+
+  public static async getMe(): Promise<UserProfile & { csrfToken?: string }> {
+    const res = await this.apiFetch('/auth/me', { method: 'GET' }, false);
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Password reset request failed');
+    if (!res.ok) {
+      this.setSessionState(false, null);
+      throw new Error(data.error || 'Failed to fetch user profile');
+    }
+    this.setSessionState(true, data.csrfToken || null);
     return data;
   }
 
-  public static async resetPassword(payload: { token: string; newPassword: string }): Promise<{ message: string }> {
-    const res = await fetch(`${this.baseUrl}/auth/reset-password`, {
+  public static async setPassword(payload: { password: string; confirmPassword: string }): Promise<AuthResponse> {
+    const res = await this.apiFetch('/auth/set-password', {
       method: 'POST',
-      headers: this.getHeaders(),
       body: JSON.stringify(payload)
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Password reset failed');
+    let data: any = null;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+    if (!res.ok) {
+      if (res.status === 404 && (!data?.error || data.error === 'API endpoint not found')) {
+        throw new Error('Password setup endpoint is unavailable. Please restart/redeploy the backend server.');
+      }
+      throw new Error(data?.error || 'Failed to create password');
+    }
+    if (data?.csrfToken) {
+      this.setSessionState(true, data.csrfToken);
+    }
     return data;
   }
 
-  public static async getMe(): Promise<UserProfile> {
-    const res = await fetch(`${this.baseUrl}/auth/me`, {
-      method: 'GET',
-      headers: this.getHeaders()
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Failed to fetch user profile');
-    return data;
-  }
-
-  public static async updateProfile(payload: { name?: string; avatar?: string; theme?: 'dark' | 'light'; dailyGoalMinutes?: number; studentProfile?: any }): Promise<{ message: string; user: UserProfile }> {
-    const res = await fetch(`${this.baseUrl}/auth/profile`, {
+  public static async updateProfile(payload: {
+    name?: string;
+    avatar?: string;
+    theme?: 'dark' | 'light';
+    dailyGoalMinutes?: number;
+    studentProfile?: any;
+  }): Promise<{ message: string; user: UserProfile }> {
+    const res = await this.apiFetch('/auth/profile', {
       method: 'PUT',
-      headers: this.getHeaders(),
       body: JSON.stringify(payload)
     });
     const data = await res.json();
@@ -193,34 +198,19 @@ export class ApiService {
     return data;
   }
 
-  public static async changePassword(payload: { currentPassword: string; newPassword: string }): Promise<{ message: string }> {
-    const res = await fetch(`${this.baseUrl}/auth/change-password`, {
-      method: 'PUT',
-      headers: this.getHeaders(),
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Password change failed');
-    return data;
-  }
-
   // ==========================================
   // PROGRESS & ROADMAP APIs (ISOLATED)
   // ==========================================
   public static async getProgress(): Promise<any> {
-    const res = await fetch(`${this.baseUrl}/progress`, {
-      method: 'GET',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch('/progress', { method: 'GET' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to fetch user progress');
     return data;
   }
 
   public static async updateProgress(payload: any): Promise<any> {
-    const res = await fetch(`${this.baseUrl}/progress`, {
+    const res = await this.apiFetch('/progress', {
       method: 'PUT',
-      headers: this.getHeaders(),
       body: JSON.stringify(payload)
     });
     const data = await res.json();
@@ -229,10 +219,7 @@ export class ApiService {
   }
 
   public static async resetProgress(): Promise<any> {
-    const res = await fetch(`${this.baseUrl}/progress/reset`, {
-      method: 'POST',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch('/progress/reset', { method: 'POST' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to reset progress');
     return data;
@@ -247,9 +234,8 @@ export class ApiService {
     language: string;
     isSubmission: boolean;
   }) {
-    const res = await fetch(`${this.baseUrl}/coding/run`, {
+    const res = await this.apiFetch('/coding/run', {
       method: 'POST',
-      headers: this.getHeaders(),
       body: JSON.stringify(payload)
     });
     const data = await res.json();
@@ -258,9 +244,8 @@ export class ApiService {
   }
 
   public static async submitCode(payload: any) {
-    const res = await fetch(`${this.baseUrl}/coding/submit`, {
+    const res = await this.apiFetch('/coding/submit', {
       method: 'POST',
-      headers: this.getHeaders(),
       body: JSON.stringify(payload)
     });
     const data = await res.json();
@@ -269,23 +254,17 @@ export class ApiService {
   }
 
   public static async getSubmissions(questionId?: string) {
-    const url = questionId
-      ? `${this.baseUrl}/coding/submissions?questionId=${encodeURIComponent(questionId)}`
-      : `${this.baseUrl}/coding/submissions`;
-    const res = await fetch(url, {
-      method: 'GET',
-      headers: this.getHeaders()
-    });
+    const path = questionId
+      ? `/coding/submissions?questionId=${encodeURIComponent(questionId)}`
+      : '/coding/submissions';
+    const res = await this.apiFetch(path, { method: 'GET' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to fetch submissions');
     return data;
   }
 
   public static async getSubmissionById(id: string) {
-    const res = await fetch(`${this.baseUrl}/coding/submissions/${id}`, {
-      method: 'GET',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch(`/coding/submissions/${encodeURIComponent(id)}`, { method: 'GET' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to fetch submission');
     return data;
@@ -295,9 +274,8 @@ export class ApiService {
   // APTITUDE APIs (ISOLATED)
   // ==========================================
   public static async submitAptitudeAttempt(payload: any) {
-    const res = await fetch(`${this.baseUrl}/aptitude/attempts`, {
+    const res = await this.apiFetch('/aptitude/attempts', {
       method: 'POST',
-      headers: this.getHeaders(),
       body: JSON.stringify(payload)
     });
     const data = await res.json();
@@ -306,10 +284,7 @@ export class ApiService {
   }
 
   public static async getAptitudeAttempts() {
-    const res = await fetch(`${this.baseUrl}/aptitude/attempts`, {
-      method: 'GET',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch('/aptitude/attempts', { method: 'GET' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to fetch aptitude history');
     return data;
@@ -323,54 +298,39 @@ export class ApiService {
     formData.append('resume', file);
     if (jobDescription) formData.append('jobDescription', jobDescription);
 
-    const headers: Record<string, string> = {};
-    const token = this.getToken();
-    if (token) headers['Authorization'] = `Bearer ${token}`;
-
-    const res = await fetch(`${this.baseUrl}/resume/upload`, {
+    const res = await this.apiFetch('/resume/upload', {
       method: 'POST',
-      headers,
       body: formData
-    });
+    }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Resume upload API failed');
     return data;
   }
 
   public static async getResumeDocuments() {
-    const res = await fetch(`${this.baseUrl}/resume/documents`, {
-      method: 'GET',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch('/resume/documents', { method: 'GET' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to fetch resume documents');
     return data;
   }
 
   public static async getResumeDocumentById(id: string) {
-    const res = await fetch(`${this.baseUrl}/resume/documents/${id}`, {
-      method: 'GET',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch(`/resume/documents/${encodeURIComponent(id)}`, { method: 'GET' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to fetch resume');
     return data;
   }
 
   public static async deleteResumeDocument(id: string) {
-    const res = await fetch(`${this.baseUrl}/resume/documents/${id}`, {
-      method: 'DELETE',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch(`/resume/documents/${encodeURIComponent(id)}`, { method: 'DELETE' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to delete resume');
     return data;
   }
 
   public static async saveResumeProfile(profile: any) {
-    const res = await fetch(`${this.baseUrl}/resume/profile`, {
+    const res = await this.apiFetch('/resume/profile', {
       method: 'POST',
-      headers: this.getHeaders(),
       body: JSON.stringify({ profile })
     });
     const data = await res.json();
@@ -379,10 +339,7 @@ export class ApiService {
   }
 
   public static async getResumeProfile() {
-    const res = await fetch(`${this.baseUrl}/resume/profile`, {
-      method: 'GET',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch('/resume/profile', { method: 'GET' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to get resume profile');
     return data;
@@ -392,9 +349,8 @@ export class ApiService {
   // COMMUNICATION APIs (ISOLATED)
   // ==========================================
   public static async saveCommunicationSession(payload: any) {
-    const res = await fetch(`${this.baseUrl}/communication/sessions`, {
+    const res = await this.apiFetch('/communication/sessions', {
       method: 'POST',
-      headers: this.getHeaders(),
       body: JSON.stringify(payload)
     });
     const data = await res.json();
@@ -403,10 +359,7 @@ export class ApiService {
   }
 
   public static async getCommunicationSessions() {
-    const res = await fetch(`${this.baseUrl}/communication/sessions`, {
-      method: 'GET',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch('/communication/sessions', { method: 'GET' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to fetch communication sessions');
     return data;
@@ -416,9 +369,8 @@ export class ApiService {
   // AI ASSISTANT APIs (ISOLATED)
   // ==========================================
   public static async queryAi(payload: { prompt: string; history: any[]; context: any }) {
-    const res = await fetch(`${this.baseUrl}/ai/chat`, {
+    const res = await this.apiFetch('/ai/chat', {
       method: 'POST',
-      headers: this.getHeaders(),
       body: JSON.stringify(payload)
     });
     const data = await res.json();
@@ -427,20 +379,14 @@ export class ApiService {
   }
 
   public static async getAiConversations() {
-    const res = await fetch(`${this.baseUrl}/ai/conversations`, {
-      method: 'GET',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch('/ai/conversations', { method: 'GET' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to fetch AI chat history');
     return data;
   }
 
   public static async clearAiConversations() {
-    const res = await fetch(`${this.baseUrl}/ai/conversations`, {
-      method: 'DELETE',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch('/ai/conversations', { method: 'DELETE' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to clear AI chat history');
     return data;
@@ -450,29 +396,22 @@ export class ApiService {
   // ADMIN APIs (ROLE-PROTECTED)
   // ==========================================
   public static async getAdminUsers(): Promise<AdminUserSummary[]> {
-    const res = await fetch(`${this.baseUrl}/admin/users`, {
-      method: 'GET',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch('/admin/users', { method: 'GET' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to fetch admin users');
     return data;
   }
 
   public static async getAdminStats(): Promise<AdminStats> {
-    const res = await fetch(`${this.baseUrl}/admin/stats`, {
-      method: 'GET',
-      headers: this.getHeaders()
-    });
+    const res = await this.apiFetch('/admin/stats', { method: 'GET' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to fetch admin stats');
     return data;
   }
 
   public static async updateUserRole(userId: string, role: 'student' | 'admin'): Promise<any> {
-    const res = await fetch(`${this.baseUrl}/admin/users/${userId}/role`, {
+    const res = await this.apiFetch(`/admin/users/${encodeURIComponent(userId)}/role`, {
       method: 'PUT',
-      headers: this.getHeaders(),
       body: JSON.stringify({ role })
     });
     const data = await res.json();
@@ -491,9 +430,8 @@ export class ApiService {
     category?: string;
     pageUrl?: string;
   }): Promise<{ success: boolean; message: string; id?: string }> {
-    const res = await fetch(`${this.baseUrl}/contact`, {
+    const res = await this.apiFetch('/contact', {
       method: 'POST',
-      headers: this.getHeaders(true),
       body: JSON.stringify(payload)
     });
     const data = await res.json();
@@ -506,14 +444,14 @@ export class ApiService {
   // ==========================================
   // CAREER ECOSYSTEM & CMS APIs (WITH LOCAL FALLBACK)
   // ==========================================
-
   public static async getCareerTracks(params?: { category?: string; search?: string }): Promise<CareerTrack[]> {
     try {
-      const url = new URL(`${this.baseUrl}/careers/tracks`);
-      if (params?.category && params.category !== 'All') url.searchParams.append('category', params.category);
-      if (params?.search) url.searchParams.append('search', params.search);
+      const qs = new URLSearchParams();
+      if (params?.category && params.category !== 'All') qs.append('category', params.category);
+      if (params?.search) qs.append('search', params.search);
 
-      const res = await fetch(url.toString(), { method: 'GET', headers: this.getHeaders(false) });
+      const queryStr = qs.toString();
+      const res = await this.apiFetch(`/careers/tracks${queryStr ? `?${queryStr}` : ''}`, { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) return data;
@@ -522,7 +460,6 @@ export class ApiService {
       // Fallback gracefully to bundled dataset
     }
 
-    // Client-side fallback filter
     let results = [...careerTracksList];
     if (params?.category && params.category !== 'All') {
       results = results.filter(t => t.category === params.category);
@@ -540,10 +477,7 @@ export class ApiService {
 
   public static async getCareerTrackBySlug(slug: string): Promise<CareerTrack | null> {
     try {
-      const res = await fetch(`${this.baseUrl}/careers/tracks/${encodeURIComponent(slug)}`, {
-        method: 'GET',
-        headers: this.getHeaders(false)
-      });
+      const res = await this.apiFetch(`/careers/tracks/${encodeURIComponent(slug)}`, { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (data && data.slug) return data;
@@ -562,14 +496,15 @@ export class ApiService {
     search?: string;
   }): Promise<LearningResource[]> {
     try {
-      const url = new URL(`${this.baseUrl}/careers/resources`);
-      if (params?.track) url.searchParams.append('track', params.track);
-      if (params?.category) url.searchParams.append('category', params.category);
-      if (params?.pricing) url.searchParams.append('pricing', params.pricing);
-      if (params?.difficulty) url.searchParams.append('difficulty', params.difficulty);
-      if (params?.search) url.searchParams.append('search', params.search);
+      const qs = new URLSearchParams();
+      if (params?.track) qs.append('track', params.track);
+      if (params?.category) qs.append('category', params.category);
+      if (params?.pricing) qs.append('pricing', params.pricing);
+      if (params?.difficulty) qs.append('difficulty', params.difficulty);
+      if (params?.search) qs.append('search', params.search);
 
-      const res = await fetch(url.toString(), { method: 'GET', headers: this.getHeaders(false) });
+      const queryStr = qs.toString();
+      const res = await this.apiFetch(`/careers/resources${queryStr ? `?${queryStr}` : ''}`, { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) return data;
@@ -609,13 +544,14 @@ export class ApiService {
     search?: string;
   }): Promise<GuidedProject[]> {
     try {
-      const url = new URL(`${this.baseUrl}/careers/projects`);
-      if (params?.track) url.searchParams.append('track', params.track);
-      if (params?.difficulty) url.searchParams.append('difficulty', params.difficulty);
-      if (params?.projectType) url.searchParams.append('projectType', params.projectType);
-      if (params?.search) url.searchParams.append('search', params.search);
+      const qs = new URLSearchParams();
+      if (params?.track) qs.append('track', params.track);
+      if (params?.difficulty) qs.append('difficulty', params.difficulty);
+      if (params?.projectType) qs.append('projectType', params.projectType);
+      if (params?.search) qs.append('search', params.search);
 
-      const res = await fetch(url.toString(), { method: 'GET', headers: this.getHeaders(false) });
+      const queryStr = qs.toString();
+      const res = await this.apiFetch(`/careers/projects${queryStr ? `?${queryStr}` : ''}`, { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) return data;
@@ -659,8 +595,7 @@ export class ApiService {
       if (params?.search && params.search.trim()) queryParams.append('search', params.search.trim());
 
       const qs = queryParams.toString();
-      const url = `${this.baseUrl}/careers/certifications${qs ? `?${qs}` : ''}`;
-      const res = await fetch(url, { method: 'GET', headers: this.getHeaders(false) });
+      const res = await this.apiFetch(`/careers/certifications${qs ? `?${qs}` : ''}`, { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) return data;
@@ -706,8 +641,7 @@ export class ApiService {
       if (params?.search && params.search.trim()) queryParams.append('search', params.search.trim());
 
       const qs = queryParams.toString();
-      const url = `${this.baseUrl}/careers/jobs${qs ? `?${qs}` : ''}`;
-      const res = await fetch(url, { method: 'GET', headers: this.getHeaders(false) });
+      const res = await this.apiFetch(`/careers/jobs${qs ? `?${qs}` : ''}`, { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) return data;
@@ -742,9 +676,8 @@ export class ApiService {
   }
 
   public static async enrollCareerTrack(trackSlug: string): Promise<{ enrolledTracks: string[]; activeTrack: string }> {
-    const res = await fetch(`${this.baseUrl}/careers/enroll`, {
+    const res = await this.apiFetch('/careers/enroll', {
       method: 'POST',
-      headers: this.getHeaders(true),
       body: JSON.stringify({ trackSlug })
     });
     const data = await res.json();
@@ -753,9 +686,8 @@ export class ApiService {
   }
 
   public static async switchActiveTrack(trackSlug: string): Promise<{ activeTrack: string; enrolledTracks: string[] }> {
-    const res = await fetch(`${this.baseUrl}/careers/switch-active-track`, {
+    const res = await this.apiFetch('/careers/switch-active-track', {
       method: 'POST',
-      headers: this.getHeaders(true),
       body: JSON.stringify({ trackSlug })
     });
     const data = await res.json();
@@ -774,9 +706,8 @@ export class ApiService {
     deadline?: string;
     directApplyUrl?: string;
   }): Promise<{ applications: UserJobApplication[] }> {
-    const res = await fetch(`${this.baseUrl}/careers/track-application`, {
+    const res = await this.apiFetch('/careers/track-application', {
       method: 'POST',
-      headers: this.getHeaders(true),
       body: JSON.stringify(payload)
     });
     const data = await res.json();
@@ -786,25 +717,19 @@ export class ApiService {
 
   public static async getUserJobApplications(): Promise<UserJobApplication[]> {
     try {
-      const res = await fetch(`${this.baseUrl}/careers/my-applications`, {
-        method: 'GET',
-        headers: this.getHeaders(false)
-      });
+      const res = await this.apiFetch('/careers/my-applications', { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) return data;
       }
     } catch {
-      // Fallback to local storage if offline
+      // Fallback
     }
     return [];
   }
 
   public static async deleteJobApplication(appId: string): Promise<{ message: string; applications: UserJobApplication[] }> {
-    const res = await fetch(`${this.baseUrl}/careers/my-applications/${appId}`, {
-      method: 'DELETE',
-      headers: this.getHeaders(false)
-    });
+    const res = await this.apiFetch(`/careers/my-applications/${encodeURIComponent(appId)}`, { method: 'DELETE' }, false);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Failed to remove job application');
     return data;
@@ -816,9 +741,8 @@ export class ApiService {
     title?: string;
     trackSlug?: string;
   }): Promise<{ isBookmarked: boolean; bookmarks: OpportunityBookmark[] }> {
-    const res = await fetch(`${this.baseUrl}/careers/bookmark`, {
+    const res = await this.apiFetch('/careers/bookmark', {
       method: 'POST',
-      headers: this.getHeaders(true),
       body: JSON.stringify(payload)
     });
     const data = await res.json();
@@ -828,10 +752,7 @@ export class ApiService {
 
   public static async getUserOpportunityBookmarks(): Promise<OpportunityBookmark[]> {
     try {
-      const res = await fetch(`${this.baseUrl}/careers/my-bookmarks`, {
-        method: 'GET',
-        headers: this.getHeaders(false)
-      });
+      const res = await this.apiFetch('/careers/my-bookmarks', { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) return data;
@@ -845,13 +766,9 @@ export class ApiService {
   // ==========================================
   // PRACTICE QUIZZES & ASSESSMENTS (PHASE 4)
   // ==========================================
-
   public static async getAssessmentPresets(): Promise<AssessmentPreset[]> {
     try {
-      const res = await fetch(`${this.baseUrl}/assessments/presets`, {
-        method: 'GET',
-        headers: this.getHeaders(false)
-      });
+      const res = await this.apiFetch('/assessments/presets', { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) return data;
@@ -882,20 +799,15 @@ export class ApiService {
       if (filters?.search) params.set('search', filters.search);
 
       const qs = params.toString();
-      const url = `${this.baseUrl}/assessments/questions${qs ? `?${qs}` : ''}`;
-      const res = await fetch(url, {
-        method: 'GET',
-        headers: this.getHeaders(false)
-      });
+      const res = await this.apiFetch(`/assessments/questions${qs ? `?${qs}` : ''}`, { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) return data;
       }
     } catch {
-      // Fallback to local questions bank
+      // Fallback
     }
 
-    // Local filter fallback
     let list = [...assessmentQuestionsBank];
     if (filters?.track && filters.track !== 'all') {
       list = list.filter(q => q.trackSlug === filters.track);
@@ -916,7 +828,6 @@ export class ApiService {
     }
 
     if (filters?.mode === 'timed-assessment') {
-      // Security strip
       return list.map(q => {
         const copy = { ...q };
         delete (copy as any).correctAnswers;
@@ -937,9 +848,8 @@ export class ApiService {
     answers: UserAnswerSubmission[];
   }): Promise<AssessmentSubmitResponse> {
     try {
-      const res = await fetch(`${this.baseUrl}/assessments/submit`, {
+      const res = await this.apiFetch('/assessments/submit', {
         method: 'POST',
-        headers: this.getHeaders(true),
         body: JSON.stringify(payload)
       });
       if (res.ok) {
@@ -947,10 +857,9 @@ export class ApiService {
         if (data && data.success) return data;
       }
     } catch {
-      // Offline fallback: calculate securely locally
+      // Offline fallback
     }
 
-    // Local secure evaluation fallback
     let score = 0;
     const evaluatedAnswers: any[] = [];
     const topicBreakdown: Record<string, { total: number; correct: number; percent: number }> = {};
@@ -1024,10 +933,7 @@ export class ApiService {
 
   public static async getUserAssessmentHistory(): Promise<AssessmentAttempt[]> {
     try {
-      const res = await fetch(`${this.baseUrl}/assessments/history`, {
-        method: 'GET',
-        headers: this.getHeaders(false)
-      });
+      const res = await this.apiFetch('/assessments/history', { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) return data;
@@ -1041,13 +947,9 @@ export class ApiService {
   // ==========================================
   // TECHNICAL INTERVIEWS & MOCK INTERVIEW APIs (PHASE 5)
   // ==========================================
-
   public static async getInterviewPresets(): Promise<MockInterviewPreset[]> {
     try {
-      const res = await fetch(`${this.baseUrl}/interviews/presets`, {
-        method: 'GET',
-        headers: this.getHeaders(false)
-      });
+      const res = await this.apiFetch('/interviews/presets', { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) return data;
@@ -1079,11 +981,7 @@ export class ApiService {
       if (filters.limit) params.append('limit', String(filters.limit));
       if (filters.skip) params.append('skip', String(filters.skip));
 
-      const res = await fetch(`${this.baseUrl}/interviews/questions?${params.toString()}`, {
-        method: 'GET',
-        headers: this.getHeaders(false)
-      });
-
+      const res = await this.apiFetch(`/interviews/questions?${params.toString()}`, { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) return data;
@@ -1112,10 +1010,7 @@ export class ApiService {
 
   public static async getInterviewQuestionById(id: string): Promise<InterviewQuestion | null> {
     try {
-      const res = await fetch(`${this.baseUrl}/interviews/questions/${encodeURIComponent(id)}`, {
-        method: 'GET',
-        headers: this.getHeaders(false)
-      });
+      const res = await this.apiFetch(`/interviews/questions/${encodeURIComponent(id)}`, { method: 'GET' }, false);
       if (res.ok) {
         return await res.json();
       }
@@ -1137,9 +1032,8 @@ export class ApiService {
     targetRole?: string;
   }): Promise<MockInterviewEvaluation> {
     try {
-      const res = await fetch(`${this.baseUrl}/interviews/mock/evaluate`, {
+      const res = await this.apiFetch('/interviews/mock/evaluate', {
         method: 'POST',
-        headers: this.getHeaders(false),
         body: JSON.stringify(payload)
       });
       if (res.ok) {
@@ -1149,7 +1043,6 @@ export class ApiService {
       // Fallback handled below
     }
 
-    // Client-side fallback evaluation
     const questionEvaluations = payload.answers.map(ans => {
       const q = interviewQuestionsList.find(item => item.id === ans.questionId) || {
         question: ans.questionText,
@@ -1193,9 +1086,8 @@ export class ApiService {
 
   public static async submitMockInterview(payload: any): Promise<{ success: boolean; recordId: string }> {
     try {
-      const res = await fetch(`${this.baseUrl}/interviews/mock/submit`, {
+      const res = await this.apiFetch('/interviews/mock/submit', {
         method: 'POST',
-        headers: this.getHeaders(true),
         body: JSON.stringify(payload)
       });
       if (res.ok) {
@@ -1213,10 +1105,7 @@ export class ApiService {
 
   public static async getUserMockInterviewHistory(): Promise<MockInterviewAttemptRecord[]> {
     try {
-      const res = await fetch(`${this.baseUrl}/interviews/mock/history`, {
-        method: 'GET',
-        headers: this.getHeaders(true)
-      });
+      const res = await this.apiFetch('/interviews/mock/history', { method: 'GET' }, false);
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) return data;
@@ -1227,4 +1116,3 @@ export class ApiService {
     return [];
   }
 }
-

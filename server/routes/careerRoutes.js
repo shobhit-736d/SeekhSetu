@@ -1,4 +1,5 @@
 import express from 'express';
+import { z } from 'zod';
 import { CareerTrack } from '../models/CareerTrack.js';
 import { LearningResource } from '../models/LearningResource.js';
 import { GuidedProject } from '../models/GuidedProject.js';
@@ -6,30 +7,127 @@ import { Certification } from '../models/Certification.js';
 import { JobListing } from '../models/JobListing.js';
 import { User } from '../models/User.js';
 import { authMiddleware, adminMiddleware } from '../middleware/auth.js';
+import { escapeRegex, isSafeHttpUrl, validateRequest } from '../middleware/security.js';
 
 const router = express.Router();
+
+const safeUrlSchema = z.string().trim().max(500).refine((v) => v === '' || isSafeHttpUrl(v), {
+  message: 'URL must use http:// or https://'
+});
+
+const trackSlugBodySchema = z.object({
+  trackSlug: z.string().trim().min(1).max(80).regex(/^[a-z0-9-]+$/i, 'Invalid track slug format.')
+}).strict();
+
+const trackUpsertSchema = z.object({
+  slug: z.string().trim().min(1).max(80).regex(/^[a-z0-9-]+$/i),
+  title: z.string().trim().min(1).max(200),
+  category: z.string().trim().min(1).max(100),
+  shortDescription: z.string().trim().min(1).max(500),
+  overview: z.string().max(4000).optional().default(''),
+  marketDemand: z.string().max(60).optional().default('Very High'),
+  averageSalary: z.record(z.string().max(40), z.string().max(60)).optional().default({}),
+  commonJobRoles: z.array(z.string().max(120)).max(30).optional().default([]),
+  skills: z.object({
+    core: z.array(z.string().max(80)).max(50).optional().default([]),
+    recommended: z.array(z.string().max(80)).max(50).optional().default([]),
+    tools: z.array(z.string().max(80)).max(50).optional().default([])
+  }).strict().optional().default({ core: [], recommended: [], tools: [] }),
+  roadmapStages: z.array(z.any()).max(20).optional().default([]),
+  totalEstimatedHours: z.number().min(1).max(2000).optional().default(120),
+  isPublished: z.boolean().optional().default(true),
+  displayOrder: z.number().int().min(0).max(1000).optional().default(0)
+}).strict();
+
+const resourceCreateSchema = z.object({
+  title: z.string().trim().min(1).max(200),
+  trackSlug: z.string().trim().min(1).max(80),
+  category: z.string().trim().min(1).max(80),
+  pricing: z.string().trim().max(40).optional().default('Free'),
+  difficulty: z.string().trim().max(40).optional().default('Beginner'),
+  description: z.string().trim().max(2000).optional().default(''),
+  url: safeUrlSchema,
+  authorOrProvider: z.string().trim().max(120).optional().default(''),
+  tags: z.array(z.string().max(50)).max(20).optional().default([]),
+  isOfficial: z.boolean().optional().default(false)
+}).strict();
+
+const projectCreateSchema = z.object({
+  title: z.string().trim().min(1).max(200),
+  trackSlug: z.string().trim().min(1).max(80),
+  difficulty: z.string().trim().max(40).optional().default('Intermediate'),
+  projectType: z.string().trim().max(60).optional().default('Full Stack'),
+  summary: z.string().trim().max(2000).optional().default(''),
+  techStack: z.array(z.string().max(60)).max(30).optional().default([]),
+  isFeatured: z.boolean().optional().default(false)
+}).strict();
+
+const certCreateSchema = z.object({
+  name: z.string().trim().min(1).max(200),
+  code: z.string().trim().max(60).optional().default(''),
+  trackSlug: z.string().trim().min(1).max(80),
+  issuer: z.string().trim().min(1).max(120),
+  level: z.string().trim().max(40).optional().default('Associate'),
+  officialUrl: safeUrlSchema.optional().default(''),
+  officialFreeStudyGuideUrl: safeUrlSchema.optional().default(''),
+  skillsAssessed: z.array(z.string().max(80)).max(30).optional().default([]),
+  isHighValueForFreshers: z.boolean().optional().default(false)
+}).strict();
+
+const jobCreateSchema = z.object({
+  title: z.string().trim().min(1).max(200),
+  company: z.string().trim().min(1).max(120),
+  trackSlug: z.string().trim().min(1).max(80),
+  location: z.string().trim().max(120).optional().default('Remote'),
+  jobType: z.string().trim().max(60).optional().default('Full-Time'),
+  workplaceType: z.string().trim().max(60).optional().default('Hybrid'),
+  experienceLevel: z.string().trim().max(60).optional().default('Entry Level'),
+  requiredSkills: z.array(z.string().max(60)).max(30).optional().default([]),
+  directApplyUrl: safeUrlSchema.optional().default(''),
+  isVerified: z.boolean().optional().default(false),
+  isActive: z.boolean().optional().default(true)
+}).strict();
+
+const trackApplicationSchema = z.object({
+  id: z.string().max(80).optional(),
+  jobId: z.string().max(100).optional().default(''),
+  title: z.string().trim().min(1, 'Job title is required.').max(200),
+  company: z.string().trim().min(1, 'Company is required.').max(150),
+  location: z.string().trim().max(120).optional().default('Remote'),
+  workplaceType: z.string().trim().max(60).optional().default('Hybrid'),
+  status: z.enum(['Wishlist', 'Applied', 'Online Assessment', 'Technical Interview', 'HR Round', 'Offered', 'Rejected']).optional().default('Applied'),
+  notes: z.string().max(2000).optional(),
+  deadline: z.string().max(60).nullable().optional(),
+  directApplyUrl: safeUrlSchema.optional().default('')
+}).strict();
+
+const bookmarkSchema = z.object({
+  itemId: z.string().trim().min(1).max(120),
+  itemType: z.enum(['job', 'project', 'resource', 'certification']),
+  title: z.string().trim().max(200).optional().default(''),
+  trackSlug: z.string().trim().max(80).optional().default('')
+}).strict();
 
 // ==========================================
 // 1. CAREER TRACKS (PUBLIC & ADMIN)
 // ==========================================
-
-// GET /api/careers/tracks - List all tracks
 router.get('/tracks', async (req, res) => {
   try {
-    const { category, search } = req.query;
+    const category = typeof req.query.category === 'string' ? req.query.category.trim().slice(0, 80) : '';
+    const search = typeof req.query.search === 'string' ? req.query.search : '';
     const query = { isPublished: true };
 
     if (category && category !== 'All') {
       query.category = category;
     }
 
-    if (search && typeof search === 'string' && search.trim()) {
-      const s = search.trim();
+    const safeSearch = escapeRegex(search);
+    if (safeSearch) {
       query.$or = [
-        { title: { $regex: s, $options: 'i' } },
-        { shortDescription: { $regex: s, $options: 'i' } },
-        { 'skills.core': { $regex: s, $options: 'i' } },
-        { commonJobRoles: { $regex: s, $options: 'i' } }
+        { title: { $regex: safeSearch, $options: 'i' } },
+        { shortDescription: { $regex: safeSearch, $options: 'i' } },
+        { 'skills.core': { $regex: safeSearch, $options: 'i' } },
+        { commonJobRoles: { $regex: safeSearch, $options: 'i' } }
       ];
     }
 
@@ -38,107 +136,79 @@ router.get('/tracks', async (req, res) => {
       .sort({ displayOrder: 1, title: 1 });
 
     res.json(tracks);
-  } catch (err) {
-    console.error('Error fetching career tracks:', err);
-    res.status(500).json({ error: 'Failed to retrieve career tracks: ' + err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve career tracks.' });
   }
 });
 
-// GET /api/careers/tracks/:slug - Full track details with roadmaps
 router.get('/tracks/:slug', async (req, res) => {
   try {
-    const { slug } = req.params;
-    const track = await CareerTrack.findOne({ slug: slug.toLowerCase() });
-
-    if (!track) {
-      return res.status(404).json({ error: `Career track '${slug}' not found.` });
+    const slug = String(req.params.slug || '').trim().toLowerCase().slice(0, 80);
+    if (!/^[a-z0-9-]+$/.test(slug)) {
+      return res.status(400).json({ error: 'Invalid career track slug.' });
     }
-
+    const track = await CareerTrack.findOne({ slug });
+    if (!track) {
+      return res.status(404).json({ error: 'Career track not found.' });
+    }
     res.json(track);
-  } catch (err) {
-    console.error('Error fetching track details:', err);
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve track details.' });
   }
 });
 
-// POST /api/careers/tracks - Create or upsert track (Admin only)
-router.post('/tracks', authMiddleware, adminMiddleware, async (req, res) => {
+router.post('/tracks', authMiddleware, adminMiddleware, validateRequest(trackUpsertSchema), async (req, res) => {
   try {
-    const { slug, title, category, shortDescription, overview, marketDemand, averageSalary, commonJobRoles, skills, roadmapStages, totalEstimatedHours, isPublished, displayOrder } = req.body;
-
-    if (!slug || !title || !category || !shortDescription) {
-      return res.status(400).json({ error: 'slug, title, category, and shortDescription are required.' });
-    }
+    const data = req.body;
+    const normalizedSlug = data.slug.toLowerCase();
 
     const track = await CareerTrack.findOneAndUpdate(
-      { slug: slug.toLowerCase().trim() },
-      {
-        slug: slug.toLowerCase().trim(),
-        title,
-        category,
-        shortDescription,
-        overview: overview || '',
-        marketDemand: marketDemand || 'Very High',
-        averageSalary: averageSalary || {},
-        commonJobRoles: commonJobRoles || [],
-        skills: skills || { core: [], recommended: [], tools: [] },
-        roadmapStages: roadmapStages || [],
-        totalEstimatedHours: totalEstimatedHours || 120,
-        isPublished: isPublished !== undefined ? isPublished : true,
-        displayOrder: displayOrder || 0
-      },
+      { slug: normalizedSlug },
+      { ...data, slug: normalizedSlug },
       { upsert: true, new: true, runValidators: true }
     );
 
     res.status(201).json({ message: 'Career track saved successfully', track });
-  } catch (err) {
-    console.error('Error saving career track:', err);
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to save career track.' });
   }
 });
 
-// DELETE /api/careers/tracks/:slug - Delete track (Admin only)
 router.delete('/tracks/:slug', authMiddleware, adminMiddleware, async (req, res) => {
   try {
-    const deleted = await CareerTrack.findOneAndDelete({ slug: req.params.slug.toLowerCase() });
+    const slug = String(req.params.slug || '').trim().toLowerCase().slice(0, 80);
+    const deleted = await CareerTrack.findOneAndDelete({ slug });
     if (!deleted) {
       return res.status(404).json({ error: 'Career track not found.' });
     }
-    res.json({ message: `Track '${req.params.slug}' deleted successfully.` });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.json({ message: 'Career track deleted successfully.' });
+  } catch {
+    res.status(500).json({ error: 'Failed to delete career track.' });
   }
 });
 
 // ==========================================
-// 2. LEARNING RESOURCES (PUBLIC & ADMIN)
+// 2. LEARNING RESOURCES
 // ==========================================
-
-// GET /api/careers/resources
 router.get('/resources', async (req, res) => {
   try {
-    const { track, category, pricing, difficulty, search } = req.query;
-    const query = {};
+    const track = typeof req.query.track === 'string' ? req.query.track.trim().toLowerCase().slice(0, 80) : '';
+    const category = typeof req.query.category === 'string' ? req.query.category.trim().slice(0, 80) : '';
+    const pricing = typeof req.query.pricing === 'string' ? req.query.pricing.trim().slice(0, 40) : '';
+    const difficulty = typeof req.query.difficulty === 'string' ? req.query.difficulty.trim().slice(0, 40) : '';
+    const safeSearch = escapeRegex(typeof req.query.search === 'string' ? req.query.search : '');
 
-    if (track && track !== 'all') {
-      query.trackSlug = track.toLowerCase();
-    }
-    if (category && category !== 'all') {
-      query.category = category;
-    }
-    if (pricing && pricing !== 'all') {
-      query.pricing = pricing;
-    }
-    if (difficulty && difficulty !== 'all') {
-      query.difficulty = difficulty;
-    }
-    if (search && typeof search === 'string' && search.trim()) {
-      const s = search.trim();
+    const query = {};
+    if (track && track !== 'all') query.trackSlug = track;
+    if (category && category !== 'all') query.category = category;
+    if (pricing && pricing !== 'all') query.pricing = pricing;
+    if (difficulty && difficulty !== 'all') query.difficulty = difficulty;
+    if (safeSearch) {
       query.$or = [
-        { title: { $regex: s, $options: 'i' } },
-        { description: { $regex: s, $options: 'i' } },
-        { tags: { $regex: s, $options: 'i' } },
-        { authorOrProvider: { $regex: s, $options: 'i' } }
+        { title: { $regex: safeSearch, $options: 'i' } },
+        { description: { $regex: safeSearch, $options: 'i' } },
+        { tags: { $regex: safeSearch, $options: 'i' } },
+        { authorOrProvider: { $regex: safeSearch, $options: 'i' } }
       ];
     }
 
@@ -147,183 +217,155 @@ router.get('/resources', async (req, res) => {
       .limit(100);
 
     res.json(resources);
-  } catch (err) {
-    console.error('Error fetching learning resources:', err);
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve learning resources.' });
   }
 });
 
-// POST /api/careers/resources - Create resource (Admin only)
-router.post('/resources', authMiddleware, adminMiddleware, async (req, res) => {
+router.post('/resources', authMiddleware, adminMiddleware, validateRequest(resourceCreateSchema), async (req, res) => {
   try {
     const resource = new LearningResource(req.body);
     await resource.save();
     res.status(201).json({ message: 'Resource added successfully', resource });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to create learning resource.' });
   }
 });
 
 // ==========================================
-// 3. GUIDED PROJECTS (PUBLIC & ADMIN)
+// 3. GUIDED PROJECTS
 // ==========================================
-
-// GET /api/careers/projects
 router.get('/projects', async (req, res) => {
   try {
-    const { track, difficulty, projectType, search } = req.query;
-    const query = {};
+    const track = typeof req.query.track === 'string' ? req.query.track.trim().toLowerCase().slice(0, 80) : '';
+    const difficulty = typeof req.query.difficulty === 'string' ? req.query.difficulty.trim().slice(0, 40) : '';
+    const projectType = typeof req.query.projectType === 'string' ? req.query.projectType.trim().slice(0, 60) : '';
+    const safeSearch = escapeRegex(typeof req.query.search === 'string' ? req.query.search : '');
 
-    if (track && track !== 'all') {
-      query.trackSlug = track.toLowerCase();
-    }
-    if (difficulty && difficulty !== 'all') {
-      query.difficulty = difficulty;
-    }
-    if (projectType && projectType !== 'all') {
-      query.projectType = projectType;
-    }
-    if (search && typeof search === 'string' && search.trim()) {
-      const s = search.trim();
+    const query = {};
+    if (track && track !== 'all') query.trackSlug = track;
+    if (difficulty && difficulty !== 'all') query.difficulty = difficulty;
+    if (projectType && projectType !== 'all') query.projectType = projectType;
+    if (safeSearch) {
       query.$or = [
-        { title: { $regex: s, $options: 'i' } },
-        { summary: { $regex: s, $options: 'i' } },
-        { techStack: { $regex: s, $options: 'i' } }
+        { title: { $regex: safeSearch, $options: 'i' } },
+        { summary: { $regex: safeSearch, $options: 'i' } },
+        { techStack: { $regex: safeSearch, $options: 'i' } }
       ];
     }
 
     const projects = await GuidedProject.find(query)
-      .sort({ isFeatured: -1, createdAt: -1 });
+      .sort({ isFeatured: -1, createdAt: -1 })
+      .limit(100);
 
     res.json(projects);
-  } catch (err) {
-    console.error('Error fetching guided projects:', err);
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve guided projects.' });
   }
 });
 
-// POST /api/careers/projects - Create project (Admin only)
-router.post('/projects', authMiddleware, adminMiddleware, async (req, res) => {
+router.post('/projects', authMiddleware, adminMiddleware, validateRequest(projectCreateSchema), async (req, res) => {
   try {
     const project = new GuidedProject(req.body);
     await project.save();
     res.status(201).json({ message: 'Guided project created successfully', project });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to create guided project.' });
   }
 });
 
 // ==========================================
-// 4. CERTIFICATIONS (PUBLIC & ADMIN)
+// 4. CERTIFICATIONS
 // ==========================================
-
-// GET /api/careers/certifications
 router.get('/certifications', async (req, res) => {
   try {
-    const { track, issuer, level, search } = req.query;
-    const query = {};
+    const track = typeof req.query.track === 'string' ? req.query.track.trim().toLowerCase().slice(0, 80) : '';
+    const issuer = typeof req.query.issuer === 'string' ? req.query.issuer.trim().slice(0, 120) : '';
+    const level = typeof req.query.level === 'string' ? req.query.level.trim().slice(0, 40) : '';
+    const safeSearch = escapeRegex(typeof req.query.search === 'string' ? req.query.search : '');
 
-    if (track && track !== 'all') {
-      query.trackSlug = track.toLowerCase();
-    }
-    if (issuer && issuer !== 'all') {
-      query.issuer = issuer;
-    }
-    if (level && level !== 'all') {
-      query.level = level;
-    }
-    if (search && typeof search === 'string' && search.trim()) {
-      const s = search.trim();
+    const query = {};
+    if (track && track !== 'all') query.trackSlug = track;
+    if (issuer && issuer !== 'all') query.issuer = issuer;
+    if (level && level !== 'all') query.level = level;
+    if (safeSearch) {
       query.$or = [
-        { name: { $regex: s, $options: 'i' } },
-        { code: { $regex: s, $options: 'i' } },
-        { issuer: { $regex: s, $options: 'i' } },
-        { skillsAssessed: { $regex: s, $options: 'i' } }
+        { name: { $regex: safeSearch, $options: 'i' } },
+        { code: { $regex: safeSearch, $options: 'i' } },
+        { issuer: { $regex: safeSearch, $options: 'i' } },
+        { skillsAssessed: { $regex: safeSearch, $options: 'i' } }
       ];
     }
 
-    const certs = await Certification.find(query).sort({ isHighValueForFreshers: -1, issuer: 1 });
+    const certs = await Certification.find(query)
+      .sort({ isHighValueForFreshers: -1, issuer: 1 })
+      .limit(100);
     res.json(certs);
-  } catch (err) {
-    console.error('Error fetching certifications:', err);
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve certifications.' });
   }
 });
 
-// POST /api/careers/certifications - Create certification (Admin only)
-router.post('/certifications', authMiddleware, adminMiddleware, async (req, res) => {
+router.post('/certifications', authMiddleware, adminMiddleware, validateRequest(certCreateSchema), async (req, res) => {
   try {
     const cert = new Certification(req.body);
     await cert.save();
     res.status(201).json({ message: 'Certification added successfully', cert });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to create certification.' });
   }
 });
 
 // ==========================================
-// 5. JOBS & INTERNSHIPS (PUBLIC & ADMIN)
+// 5. JOBS & INTERNSHIPS
 // ==========================================
-
-// GET /api/careers/jobs
 router.get('/jobs', async (req, res) => {
   try {
-    const { track, jobType, workplaceType, experience, search } = req.query;
-    const query = { isActive: true };
+    const track = typeof req.query.track === 'string' ? req.query.track.trim().toLowerCase().slice(0, 80) : '';
+    const jobType = typeof req.query.jobType === 'string' ? req.query.jobType.trim().slice(0, 60) : '';
+    const workplaceType = typeof req.query.workplaceType === 'string' ? req.query.workplaceType.trim().slice(0, 60) : '';
+    const experience = typeof req.query.experience === 'string' ? req.query.experience.trim().slice(0, 60) : '';
+    const safeSearch = escapeRegex(typeof req.query.search === 'string' ? req.query.search : '');
 
-    if (track && track !== 'all') {
-      query.trackSlug = track.toLowerCase();
-    }
-    if (jobType && jobType !== 'all') {
-      query.jobType = jobType;
-    }
-    if (workplaceType && workplaceType !== 'all') {
-      query.workplaceType = workplaceType;
-    }
-    if (experience && experience !== 'all') {
-      query.experienceLevel = experience;
-    }
-    if (search && typeof search === 'string' && search.trim()) {
-      const s = search.trim();
+    const query = { isActive: true };
+    if (track && track !== 'all') query.trackSlug = track;
+    if (jobType && jobType !== 'all') query.jobType = jobType;
+    if (workplaceType && workplaceType !== 'all') query.workplaceType = workplaceType;
+    if (experience && experience !== 'all') query.experienceLevel = experience;
+    if (safeSearch) {
       query.$or = [
-        { title: { $regex: s, $options: 'i' } },
-        { company: { $regex: s, $options: 'i' } },
-        { location: { $regex: s, $options: 'i' } },
-        { requiredSkills: { $regex: s, $options: 'i' } }
+        { title: { $regex: safeSearch, $options: 'i' } },
+        { company: { $regex: safeSearch, $options: 'i' } },
+        { location: { $regex: safeSearch, $options: 'i' } },
+        { requiredSkills: { $regex: safeSearch, $options: 'i' } }
       ];
     }
 
-    const jobs = await JobListing.find(query).sort({ isVerified: -1, createdAt: -1 });
+    const jobs = await JobListing.find(query)
+      .sort({ isVerified: -1, createdAt: -1 })
+      .limit(100);
     res.json(jobs);
-  } catch (err) {
-    console.error('Error fetching job listings:', err);
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve job listings.' });
   }
 });
 
-// POST /api/careers/jobs - Create job listing (Admin only)
-router.post('/jobs', authMiddleware, adminMiddleware, async (req, res) => {
+router.post('/jobs', authMiddleware, adminMiddleware, validateRequest(jobCreateSchema), async (req, res) => {
   try {
     const job = new JobListing(req.body);
     await job.save();
     res.status(201).json({ message: 'Job listing posted successfully', job });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to create job listing.' });
   }
 });
 
 // ==========================================
 // 6. USER TRACK ENROLLMENT & ACTIONS (AUTH REQUIRED)
 // ==========================================
-
-// POST /api/careers/enroll - Enroll in a track
-router.post('/enroll', authMiddleware, async (req, res) => {
+router.post('/enroll', authMiddleware, validateRequest(trackSlugBodySchema), async (req, res) => {
   try {
     const { trackSlug } = req.body;
-    if (!trackSlug) {
-      return res.status(400).json({ error: 'trackSlug is required.' });
-    }
-
     const user = await User.findById(req.user.id);
     if (!user) return res.status(404).json({ error: 'User not found.' });
 
@@ -343,17 +385,14 @@ router.post('/enroll', authMiddleware, async (req, res) => {
       enrolledTracks: user.studentProfile.enrolledTracks,
       activeTrack: user.studentProfile.activeTrack
     });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to enroll in track.' });
   }
 });
 
-// POST /api/careers/switch-active-track
-router.post('/switch-active-track', authMiddleware, async (req, res) => {
+router.post('/switch-active-track', authMiddleware, validateRequest(trackSlugBodySchema), async (req, res) => {
   try {
     const { trackSlug } = req.body;
-    if (!trackSlug) return res.status(400).json({ error: 'trackSlug is required.' });
-
     const user = await User.findById(req.user.id);
     if (!user) return res.status(404).json({ error: 'User not found.' });
 
@@ -373,18 +412,14 @@ router.post('/switch-active-track', authMiddleware, async (req, res) => {
       activeTrack: user.studentProfile.activeTrack,
       enrolledTracks: user.studentProfile.enrolledTracks
     });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to switch active track.' });
   }
 });
 
-// POST /api/careers/track-application - Add or update a job application status
-router.post('/track-application', authMiddleware, async (req, res) => {
+router.post('/track-application', authMiddleware, validateRequest(trackApplicationSchema), async (req, res) => {
   try {
     const { jobId, title, company, location, workplaceType, status, notes, deadline, directApplyUrl } = req.body;
-    if (!title || !company) {
-      return res.status(400).json({ error: 'Job title and company are required.' });
-    }
 
     const user = await User.findById(req.user.id);
     if (!user) return res.status(404).json({ error: 'User not found.' });
@@ -395,20 +430,20 @@ router.post('/track-application', authMiddleware, async (req, res) => {
     }
 
     const existingIdx = user.studentProfile.jobApplications.findIndex(
-      app => (jobId && app.jobId === jobId) || (app.title === title && app.company === company)
+      (app) => (jobId && app.jobId === jobId) || (app.title === title && app.company === company)
     );
 
     const appData = {
       id: existingIdx >= 0 ? user.studentProfile.jobApplications[existingIdx].id : 'app_' + Date.now(),
-      jobId: jobId || '',
+      jobId,
       title,
       company,
-      location: location || 'Remote',
-      workplaceType: workplaceType || 'Hybrid',
-      status: status || 'Applied',
+      location,
+      workplaceType,
+      status,
       notes: notes !== undefined ? notes : (existingIdx >= 0 ? user.studentProfile.jobApplications[existingIdx].notes : ''),
       deadline: deadline || null,
-      directApplyUrl: directApplyUrl || '',
+      directApplyUrl,
       updatedAt: new Date()
     };
 
@@ -427,50 +462,42 @@ router.post('/track-application', authMiddleware, async (req, res) => {
       message: 'Application status saved successfully',
       applications: user.studentProfile.jobApplications
     });
-  } catch (err) {
-    console.error('Error saving application tracker:', err);
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to save job application.' });
   }
 });
 
-// GET /api/careers/my-applications
 router.get('/my-applications', authMiddleware, async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select('studentProfile.jobApplications');
-    const applications = user?.studentProfile?.jobApplications || [];
-    res.json(applications);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.json(user?.studentProfile?.jobApplications || []);
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve applications.' });
   }
 });
 
-// DELETE /api/careers/my-applications/:appId
 router.delete('/my-applications/:appId', authMiddleware, async (req, res) => {
   try {
+    const appId = String(req.params.appId || '').trim().slice(0, 80);
     const user = await User.findById(req.user.id);
     if (!user) return res.status(404).json({ error: 'User not found.' });
 
     if (user.studentProfile?.jobApplications) {
       user.studentProfile.jobApplications = user.studentProfile.jobApplications.filter(
-        a => a.id !== req.params.appId && a._id?.toString() !== req.params.appId
+        (a) => a.id !== appId && a._id?.toString() !== appId
       );
       await user.save();
     }
 
     res.json({ message: 'Application removed', applications: user.studentProfile?.jobApplications || [] });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to remove application.' });
   }
 });
 
-// POST /api/careers/bookmark - Toggle bookmark
-router.post('/bookmark', authMiddleware, async (req, res) => {
+router.post('/bookmark', authMiddleware, validateRequest(bookmarkSchema), async (req, res) => {
   try {
     const { itemId, itemType, title, trackSlug } = req.body;
-    if (!itemId || !itemType) {
-      return res.status(400).json({ error: 'itemId and itemType are required.' });
-    }
-
     const user = await User.findById(req.user.id);
     if (!user) return res.status(404).json({ error: 'User not found.' });
 
@@ -480,7 +507,7 @@ router.post('/bookmark', authMiddleware, async (req, res) => {
     }
 
     const existingIdx = user.studentProfile.bookmarkedOpportunities.findIndex(
-      b => b.itemId === itemId && b.itemType === itemType
+      (b) => b.itemId === itemId && b.itemType === itemType
     );
 
     let isBookmarked = false;
@@ -491,8 +518,8 @@ router.post('/bookmark', authMiddleware, async (req, res) => {
       user.studentProfile.bookmarkedOpportunities.push({
         itemId,
         itemType,
-        title: title || '',
-        trackSlug: trackSlug || '',
+        title,
+        trackSlug,
         bookmarkedAt: new Date()
       });
       isBookmarked = true;
@@ -504,18 +531,17 @@ router.post('/bookmark', authMiddleware, async (req, res) => {
       isBookmarked,
       bookmarks: user.studentProfile.bookmarkedOpportunities
     });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to toggle bookmark.' });
   }
 });
 
-// GET /api/careers/my-bookmarks
 router.get('/my-bookmarks', authMiddleware, async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select('studentProfile.bookmarkedOpportunities');
     res.json(user?.studentProfile?.bookmarkedOpportunities || []);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  } catch {
+    res.status(500).json({ error: 'Failed to retrieve bookmarks.' });
   }
 });
 

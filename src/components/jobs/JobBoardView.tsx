@@ -20,6 +20,7 @@ import { JobOpportunity, ApplicationStatus } from '../../types/career';
 import { careerTracksList } from '../../data/careerTracksData';
 import { ApiService } from '../../services/apiService';
 import { useStudy } from '../../context/StudyContext';
+import { sanitizeExternalUrl } from '../../utils/security';
 
 export const JobBoardView: React.FC = () => {
   const {
@@ -449,7 +450,7 @@ export const JobBoardView: React.FC = () => {
                       </button>
 
                       <a
-                        href={job.directApplyUrl}
+                        href={sanitizeExternalUrl(job.directApplyUrl)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold shadow-sm transition-all hover:scale-[1.02]"
@@ -568,7 +569,7 @@ export const JobBoardView: React.FC = () => {
 
                     {app.directApplyUrl && (
                       <a
-                        href={app.directApplyUrl}
+                        href={sanitizeExternalUrl(app.directApplyUrl)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full text-center inline-flex items-center justify-center gap-1.5 text-xs text-[#FF4D24] hover:underline font-semibold pt-1"

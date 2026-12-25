@@ -5,6 +5,7 @@ export interface UserProfile {
   role: 'student' | 'admin';
   avatar?: string;
   streakDays?: number;
+  hasPassword?: boolean;
   preferences?: {
     theme: 'dark' | 'light';
     dailyGoalMinutes: number;
@@ -15,7 +16,7 @@ export interface UserProfile {
 
 export interface AuthResponse {
   message: string;
-  token?: string;
+  csrfToken?: string;
   user?: UserProfile;
   requiresLinkingConfirmation?: boolean;
   email?: string;

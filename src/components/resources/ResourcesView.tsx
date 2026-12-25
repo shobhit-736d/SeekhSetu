@@ -29,6 +29,7 @@ import { ApiService } from '../../services/apiService';
 import { LearningResource } from '../../types/career';
 import { learningResourcesList, getResourceCategories } from '../../data/learningResourcesData';
 import { careerTracksList } from '../../data/careerTracksData';
+import { sanitizeExternalUrl } from '../../utils/security';
 
 const PAGE_SIZE = 12;
 
@@ -525,7 +526,7 @@ export const ResourcesView: React.FC = () => {
                     </span>
 
                     <a
-                      href={res.url}
+                      href={sanitizeExternalUrl(res.url)}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={e => e.stopPropagation()}
@@ -775,7 +776,7 @@ export const ResourcesView: React.FC = () => {
                     Close
                   </button>
                   <a
-                    href={activeDetailResource.url}
+                    href={sanitizeExternalUrl(activeDetailResource.url)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-5 py-2 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"

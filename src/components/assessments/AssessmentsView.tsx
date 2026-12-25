@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useStudy } from '../../context/StudyContext';
 import { useAuth } from '../../context/AuthContext';
 import { ApiService } from '../../services/apiService';
+import { safeJsonParse } from '../../utils/security';
 import { careerTracksList } from '../../data/careerTracksData';
 import { assessmentPresetsList, assessmentQuestionsBank } from '../../data/assessmentsData';
 import {
@@ -111,8 +112,8 @@ export const AssessmentsView: React.FC = () => {
     try {
       const saved = localStorage.getItem(STORAGE_SESSION_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed.questions && parsed.questions.length > 0 && parsed.timeRemainingSeconds > 0) {
+        const parsed = safeJsonParse<any>(saved, 512 * 1024);
+        if (parsed && Array.isArray(parsed.questions) && parsed.questions.length > 0 && typeof parsed.timeRemainingSeconds === 'number' && parsed.timeRemainingSeconds > 0) {
           // Valid in-progress test found
           setCurrentQuestions(parsed.questions);
           setUserAnswers(parsed.userAnswers || {});
