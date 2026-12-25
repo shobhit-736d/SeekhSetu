@@ -64,15 +64,37 @@ export function getCookieName(req) {
   return isRequestHttps(req) ? HOST_COOKIE_NAME : DEV_COOKIE_NAME;
 }
 
+const OFFICIAL_PRODUCTION_ORIGINS = [
+  'https://seekhsetu-h7j4.onrender.com',
+  'https://seekhsetu.onrender.com'
+];
+
 export function getSessionCookieOptions(req) {
   const secure = isRequestHttps(req);
   // Cross-site Render static frontend -> Render API requires SameSite=None + Secure.
-  // Same-origin deployments (recommended) should keep COOKIE_CROSS_SITE=false for SameSite=Lax.
-  const crossSite = process.env.COOKIE_CROSS_SITE === 'true' || (
+  // Detect cross-site either via explicit env or when request comes from a different
+  // allowlisted HTTPS origin (e.g. seekhsetu-h7j4.onrender.com -> seekhsetu.onrender.com).
+  let crossSite = process.env.COOKIE_CROSS_SITE === 'true' || (
     process.env.NODE_ENV === 'production' &&
     process.env.COOKIE_CROSS_SITE !== 'false' &&
     isCrossSiteOriginConfigured()
   );
+
+  if (!crossSite && secure && process.env.COOKIE_CROSS_SITE !== 'false' && req?.headers?.origin) {
+    try {
+      const originHost = new URL(String(req.headers.origin)).hostname.toLowerCase();
+      const requestHost = String(req.headers?.['x-forwarded-host'] || req.headers?.host || '')
+        .split(',')[0]
+        .trim()
+        .split(':')[0]
+        .toLowerCase();
+      if (originHost && requestHost && originHost !== requestHost && getAllowedOrigins().includes(new URL(String(req.headers.origin)).origin)) {
+        crossSite = true;
+      }
+    } catch {
+      // ignore malformed origin
+    }
+  }
 
   const sameSite = crossSite && secure ? 'none' : 'lax';
 
@@ -109,10 +131,12 @@ export function getAllowedOrigins() {
     }
   });
 
-  // Production default frontend origin if CLIENT_ORIGIN is not explicitly configured
-  if (origins.size === 0 && process.env.NODE_ENV === 'production') {
-    origins.add('https://seekhsetu-h7j4.onrender.com');
-    origins.add('https://seekhsetu.onrender.com');
+  // Always allow the official deployed SeekhSetu HTTPS origins even if NODE_ENV or
+  // CLIENT_ORIGIN was omitted on the hosting dashboard (prevents accidental CORS lockout).
+  if (!rawClientOrigins.trim() || process.env.NODE_ENV !== 'test') {
+    for (const origin of OFFICIAL_PRODUCTION_ORIGINS) {
+      origins.add(origin);
+    }
   }
 
   return Array.from(origins);
