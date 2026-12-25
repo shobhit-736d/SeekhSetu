@@ -349,16 +349,11 @@ export const AuthGate: React.FC = () => {
                 aria-hidden="true"
                 className="absolute -inset-2 rounded-3xl bg-[#FF4D24]/15 blur-xl opacity-70 dark:opacity-50"
               />
-              <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-b from-white to-[#F4F7FC] dark:from-[#1B2547] dark:to-[#0F172F] border border-slate-200/90 dark:border-white/10 shadow-[0_8px_20px_-6px_rgba(255,77,36,0.22),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] flex items-center justify-center">
+              <div className="relative w-16 h-16 rounded-[18px] overflow-hidden border border-slate-200/80 dark:border-white/15 shadow-[0_12px_28px_-8px_rgba(255,77,36,0.35),0_4px_12px_-4px_rgba(11,17,33,0.35)]">
                 <img
-                  src="/brand/icon_emblem_dark_trans.png"
-                  alt="SeekhSetu Logo"
-                  className="w-9 h-9 object-contain hidden dark:block"
-                />
-                <img
-                  src="/brand/icon_emblem_light_trans.png"
-                  alt="SeekhSetu Logo"
-                  className="w-9 h-9 object-contain block dark:hidden"
+                  src="/icons/icon-192.png"
+                  alt="SeekhSetu App Icon"
+                  className="w-full h-full object-cover"
                 />
               </div>
             </div>

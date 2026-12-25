@@ -17,10 +17,12 @@ import {
   Check,
   Flame,
   Clock,
-  Sparkles
+  Sparkles,
+  Smartphone
 } from 'lucide-react';
 import { useStudy } from '../../context/StudyContext';
 import { useAuth } from '../../context/AuthContext';
+import { usePwaInstall } from '../../hooks/usePwaInstall';
 import { exportUserStorageJSON } from '../../services/storageService';
 
 interface HeaderProps {
@@ -52,6 +54,8 @@ export const Header: React.FC<HeaderProps> = ({
     setAuthModalTab,
     setIsAdminModalOpen
   } = useAuth();
+
+  const { canInstall, promptInstall } = usePwaInstall();
 
   const [dataMenuOpen, setDataMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -197,6 +201,25 @@ export const Header: React.FC<HeaderProps> = ({
                 {theme === 'dark' ? 'Dark' : 'Light'}
               </span>
             </button>
+
+            {canInstall && (
+              <button
+                type="button"
+                onClick={async () => {
+                  setUserMenuOpen(false);
+                  const outcome = await promptInstall();
+                  if (outcome === 'accepted') {
+                    showToast('SeekhSetu app installed!', 'success');
+                  } else if (outcome === 'ios-manual') {
+                    showToast('On iPhone/iPad: tap Share, then "Add to Home Screen".', 'info');
+                  }
+                }}
+                className="w-full flex items-center gap-2.5 px-4 py-2 text-left text-[#172033] dark:text-white hover:bg-[#F5F8FC] dark:hover:bg-white/5 transition-colors"
+              >
+                <Smartphone className="w-3.5 h-3.5 text-[#FF4D24]" />
+                <span>Install Mobile App</span>
+              </button>
+            )}
 
             <button
               type="button"

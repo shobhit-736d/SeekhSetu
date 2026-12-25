@@ -33,16 +33,11 @@ export const InitialLoadingScreen: React.FC<InitialLoadingScreenProps> = ({ onCo
       >
         <div className="relative z-10 max-w-xs w-full text-center space-y-5">
           {/* SeekhSetu Brand Emblem */}
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-aurora-bg-elevated border border-aurora-border p-2 shadow-sm flex items-center justify-center">
+          <div className="w-16 h-16 mx-auto rounded-[18px] overflow-hidden border border-slate-200/70 dark:border-white/15 shadow-[0_12px_28px_-8px_rgba(255,77,36,0.35),0_4px_12px_-4px_rgba(11,17,33,0.35)]">
             <img
-              src="/brand/favicon_dark.png"
-              alt="SeekhSetu Logo"
-              className="w-10 h-10 object-contain hidden dark:block"
-            />
-            <img
-              src="/brand/favicon_light.png"
-              alt="SeekhSetu Logo"
-              className="w-10 h-10 object-contain block dark:hidden"
+              src="/icons/icon-192.png"
+              alt="SeekhSetu App Icon"
+              className="w-full h-full object-cover"
             />
           </div>
 
