@@ -10,7 +10,8 @@ import {
   Link2,
   Info,
   Loader2,
-  RefreshCw
+  RefreshCw,
+  ShieldCheck
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useStudy } from '../../context/StudyContext';
@@ -307,47 +308,69 @@ export const AuthGate: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 bg-[#F5F8FC] dark:bg-[#0D1326] text-[#172033] dark:text-[#F8FAFC] relative overflow-hidden transition-colors duration-200">
-      {/* Subtle Ambient Aurora Background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 overflow-hidden"
-      >
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full bg-[#FF4D24]/8 dark:bg-[#FF4D24]/10 blur-3xl" />
-        <div className="absolute -bottom-32 right-1/4 w-[420px] h-[420px] rounded-full bg-indigo-500/8 dark:bg-indigo-500/10 blur-3xl" />
+    <div className="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 bg-[#F4F7FC] dark:bg-[#0B1121] text-[#172033] dark:text-[#F8FAFC] relative overflow-hidden transition-colors duration-200">
+      {/* Lightweight Static Ambient Canvas (Zero JS overhead) */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+        {/* Soft architectural dot grid fading at edges */}
+        <div
+          className="absolute inset-0 opacity-[0.45] dark:opacity-[0.22]"
+          style={{
+            backgroundImage: 'radial-gradient(circle, rgba(100, 116, 139, 0.28) 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+            maskImage: 'radial-gradient(ellipse 68% 62% at 50% 50%, #000 30%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 68% 62% at 50% 50%, #000 30%, transparent 100%)'
+          }}
+        />
+        {/* Subtle Aurora light washes */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(520px circle at 50% -6%, rgba(255, 77, 36, 0.14), transparent 70%), radial-gradient(480px circle at 82% 96%, rgba(79, 70, 229, 0.11), transparent 70%), radial-gradient(440px circle at 16% 84%, rgba(255, 138, 76, 0.08), transparent 70%)'
+          }}
+        />
       </div>
 
-      {/* Single Centered Auth Block */}
+      {/* Single Centered Premium Auth Block */}
       <motion.div
-        initial={{ opacity: 0, y: 12, scale: 0.98 }}
+        initial={{ opacity: 0, y: 14, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.22, ease: 'easeOut' }}
-        className="relative z-10 w-full max-w-[440px] rounded-2xl bg-white dark:bg-[#131B36] border border-[#E5EBF3] dark:border-[#232C4F] shadow-xl shadow-slate-900/5 dark:shadow-black/40 overflow-hidden"
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 w-full max-w-[440px] rounded-[24px] bg-white/95 dark:bg-[#111932]/92 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.08] ring-1 ring-white/80 dark:ring-white/[0.04] shadow-[0_24px_64px_-20px_rgba(16,27,75,0.16),0_4px_16px_-4px_rgba(16,27,75,0.06)] dark:shadow-[0_28px_72px_-20px_rgba(0,0,0,0.72),0_0_0_1px_rgba(255,255,255,0.03)] overflow-hidden"
       >
-        {/* Top Accent Strip */}
-        <div className="h-1 w-full bg-gradient-to-r from-[#FF4D24] via-orange-400 to-[#FF4D24]" />
+        {/* Crisp Hairline Accent Gradient */}
+        <div className="h-[3px] w-full bg-gradient-to-r from-transparent via-[#FF4D24] to-transparent opacity-90" />
 
-        <div className="p-6 sm:p-8 space-y-6">
+        <div className="px-6 pt-8 pb-6 sm:px-9 sm:pt-9 sm:pb-7 space-y-6">
           {/* Brand Header */}
-          <div className="flex flex-col items-center text-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#F5F8FC] dark:bg-[#0D1326] border border-[#E5EBF3] dark:border-[#232C4F] flex items-center justify-center shadow-xs">
-              <img
-                src="/brand/icon_emblem_dark_trans.png"
-                alt="SeekhSetu Logo"
-                className="w-8 h-8 object-contain hidden dark:block"
+          <div className="flex flex-col items-center text-center space-y-3.5">
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-2 rounded-3xl bg-[#FF4D24]/15 blur-xl opacity-70 dark:opacity-50"
               />
-              <img
-                src="/brand/icon_emblem_light_trans.png"
-                alt="SeekhSetu Logo"
-                className="w-8 h-8 object-contain block dark:hidden"
-              />
+              <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-b from-white to-[#F4F7FC] dark:from-[#1B2547] dark:to-[#0F172F] border border-slate-200/90 dark:border-white/10 shadow-[0_8px_20px_-6px_rgba(255,77,36,0.22),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_8px_20px_-6px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.1)] flex items-center justify-center">
+                <img
+                  src="/brand/icon_emblem_dark_trans.png"
+                  alt="SeekhSetu Logo"
+                  className="w-9 h-9 object-contain hidden dark:block"
+                />
+                <img
+                  src="/brand/icon_emblem_light_trans.png"
+                  alt="SeekhSetu Logo"
+                  className="w-9 h-9 object-contain block dark:hidden"
+                />
+              </div>
             </div>
 
-            <div className="space-y-1">
-              <h1 className="text-2xl font-display font-black tracking-tight text-[#101B4B] dark:text-white">
+            <div className="space-y-1.5">
+              <h1 className="text-[26px] leading-none font-display font-black tracking-[-0.03em] text-[#0F1A45] dark:text-white">
                 Seekh<span className="text-[#FF4D24]">Setu</span>
               </h1>
-              <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-400">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF4D24]/90">
+                Learn Today · Lead Tomorrow
+              </p>
+              <p className="text-[13px] text-[#64748B] dark:text-slate-400 pt-1">
                 {linkingState
                   ? 'Confirm linking your Google account'
                   : 'Sign in with your account or register with Google'}
@@ -359,7 +382,7 @@ export const AuthGate: React.FC = () => {
           {error && (
             <div
               role="alert"
-              className="p-3 rounded-xl bg-red-500/10 border border-red-500/25 flex items-start gap-2.5 text-xs text-red-600 dark:text-red-400"
+              className="p-3 rounded-xl bg-red-500/[0.08] border border-red-500/25 flex items-start gap-2.5 text-xs text-red-600 dark:text-red-400"
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span className="leading-relaxed">{error}</span>
@@ -386,7 +409,7 @@ export const AuthGate: React.FC = () => {
                     setError(null);
                   }}
                   disabled={isBusy}
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-[#F5F8FC] dark:bg-[#0D1326] hover:bg-[#E5EBF3] dark:hover:bg-[#1B2547] border border-[#E5EBF3] dark:border-[#232C4F] text-[#172033] dark:text-white text-xs font-semibold transition-colors disabled:opacity-50"
+                  className="flex-1 h-11 px-3 rounded-xl bg-[#F5F8FC] dark:bg-[#0D1326] hover:bg-[#E8EEF6] dark:hover:bg-[#1B2547] border border-slate-200 dark:border-white/10 text-[#172033] dark:text-white text-xs font-semibold transition-colors disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -394,7 +417,7 @@ export const AuthGate: React.FC = () => {
                   type="button"
                   onClick={() => handleGoogleTokenSubmit(linkingState.idToken, true)}
                   disabled={isBusy}
-                  className="flex-1 py-2.5 px-3 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-xs font-semibold shadow-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
+                  className="flex-1 h-11 px-3 rounded-xl bg-gradient-to-b from-[#FF5A33] to-[#EE3F14] hover:from-[#FF6540] hover:to-[#E2380F] text-white text-xs font-semibold shadow-[0_8px_20px_-6px_rgba(255,77,36,0.55),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all active:scale-[0.99] disabled:opacity-50 flex items-center justify-center gap-1.5"
                 >
                   {submittingGoogle ? (
                     <>
@@ -417,12 +440,12 @@ export const AuthGate: React.FC = () => {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="seekhsetu-login-email"
-                    className="block text-xs font-semibold text-[#172033] dark:text-slate-200"
+                    className="block text-xs font-semibold tracking-tight text-[#1E293B] dark:text-slate-200"
                   >
                     Email Address
                   </label>
-                  <div className="relative">
-                    <Mail className="w-4 h-4 text-[#64748B] dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <div className="relative group">
+                    <Mail className="w-4 h-4 text-[#94A3B8] group-focus-within:text-[#FF4D24] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       id="seekhsetu-login-email"
                       name="email"
@@ -433,7 +456,7 @@ export const AuthGate: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F5F8FC] dark:bg-[#0D1326] border border-[#E5EBF3] dark:border-[#232C4F] text-sm text-[#172033] dark:text-white placeholder:text-[#94A3B8] dark:placeholder:text-slate-500 focus:outline-none focus:border-[#FF4D24] focus:ring-2 focus:ring-[#FF4D24]/15 transition-all disabled:opacity-60"
+                      className="w-full h-11 pl-10 pr-3.5 rounded-xl bg-[#F8FAFD] dark:bg-[#0B1225]/90 border border-slate-200/90 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 text-sm text-[#172033] dark:text-white placeholder:text-[#94A3B8] dark:placeholder:text-slate-500 shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] focus:outline-none focus:bg-white dark:focus:bg-[#0B1225] focus:border-[#FF4D24] focus:ring-[3px] focus:ring-[#FF4D24]/15 transition-all disabled:opacity-60"
                     />
                   </div>
                 </div>
@@ -441,12 +464,12 @@ export const AuthGate: React.FC = () => {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="seekhsetu-login-password"
-                    className="block text-xs font-semibold text-[#172033] dark:text-slate-200"
+                    className="block text-xs font-semibold tracking-tight text-[#1E293B] dark:text-slate-200"
                   >
                     Password
                   </label>
-                  <div className="relative">
-                    <Lock className="w-4 h-4 text-[#64748B] dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <div className="relative group">
+                    <Lock className="w-4 h-4 text-[#94A3B8] group-focus-within:text-[#FF4D24] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       id="seekhsetu-login-password"
                       name="password"
@@ -457,12 +480,12 @@ export const AuthGate: React.FC = () => {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter your password"
-                      className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[#F5F8FC] dark:bg-[#0D1326] border border-[#E5EBF3] dark:border-[#232C4F] text-sm text-[#172033] dark:text-white placeholder:text-[#94A3B8] dark:placeholder:text-slate-500 focus:outline-none focus:border-[#FF4D24] focus:ring-2 focus:ring-[#FF4D24]/15 transition-all disabled:opacity-60"
+                      className="w-full h-11 pl-10 pr-10 rounded-xl bg-[#F8FAFD] dark:bg-[#0B1225]/90 border border-slate-200/90 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 text-sm text-[#172033] dark:text-white placeholder:text-[#94A3B8] dark:placeholder:text-slate-500 shadow-[inset_0_1px_2px_rgba(15,23,42,0.03)] focus:outline-none focus:bg-white dark:focus:bg-[#0B1225] focus:border-[#FF4D24] focus:ring-[3px] focus:ring-[#FF4D24]/15 transition-all disabled:opacity-60"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md text-[#64748B] hover:text-[#172033] dark:text-slate-400 dark:hover:text-white transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#94A3B8] hover:text-[#172033] dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -473,7 +496,7 @@ export const AuthGate: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isBusy}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#FF4D24] hover:bg-[#E53E17] text-white text-sm font-semibold shadow-sm shadow-[#FF4D24]/25 flex items-center justify-center gap-2 transition-colors disabled:opacity-60 cursor-pointer"
+                  className="group w-full h-11 px-4 mt-1 rounded-xl bg-gradient-to-b from-[#FF5A33] to-[#EE3F14] hover:from-[#FF6540] hover:to-[#E2380F] text-white text-sm font-semibold shadow-[0_10px_24px_-8px_rgba(255,77,36,0.58),inset_0_1px_0_rgba(255,255,255,0.22)] hover:shadow-[0_14px_28px_-8px_rgba(255,77,36,0.68),inset_0_1px_0_rgba(255,255,255,0.26)] active:scale-[0.99] flex items-center justify-center gap-2 transition-all disabled:opacity-60 disabled:active:scale-100 cursor-pointer"
                 >
                   {submittingEmail ? (
                     <>
@@ -483,19 +506,19 @@ export const AuthGate: React.FC = () => {
                   ) : (
                     <>
                       <span>Sign In</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                     </>
                   )}
                 </button>
               </form>
 
               {/* Divider */}
-              <div className="relative flex items-center gap-3">
-                <div className="h-px flex-1 bg-[#E5EBF3] dark:bg-[#232C4F]" />
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
+              <div className="relative flex items-center gap-3 py-0.5">
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent to-slate-200 dark:to-white/10" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#94A3B8] dark:text-slate-500 whitespace-nowrap">
                   Or register with
                 </span>
-                <div className="h-px flex-1 bg-[#E5EBF3] dark:bg-[#232C4F]" />
+                <div className="h-px flex-1 bg-gradient-to-l from-transparent to-slate-200 dark:to-white/10" />
               </div>
 
               {/* Register by Continuing with Google (Official GIS Button) */}
@@ -520,7 +543,7 @@ export const AuthGate: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => initGoogleSignIn(true)}
-                      className="w-full py-2.5 px-4 rounded-xl bg-[#F5F8FC] dark:bg-[#0D1326] hover:bg-[#EBF0F7] dark:hover:bg-[#192344] border border-[#DCE4EF] dark:border-[#2C375E] text-[#172033] dark:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                      className="w-full h-11 px-4 rounded-xl bg-[#F8FAFD] dark:bg-[#0B1225] hover:bg-[#EDF2F9] dark:hover:bg-[#192344] border border-slate-200 dark:border-white/10 text-[#172033] dark:text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>Retry Google Sign-In</span>
@@ -538,7 +561,7 @@ export const AuthGate: React.FC = () => {
 
                     {/* Loading / Submitting Status Overlay */}
                     {(gisStatus === 'loading' || submittingGoogle) && (
-                      <div className="absolute inset-0 rounded-md bg-[#F5F8FC]/90 dark:bg-[#0D1326]/90 border border-[#DCE4EF] dark:border-[#2C375E] flex items-center justify-center gap-2 text-xs font-semibold text-[#172033] dark:text-white">
+                      <div className="absolute inset-0 rounded-xl bg-[#F8FAFD]/95 dark:bg-[#0B1225]/95 border border-slate-200 dark:border-white/10 flex items-center justify-center gap-2 text-xs font-semibold text-[#172033] dark:text-white">
                         <Loader2 className="w-4 h-4 animate-spin text-[#FF4D24]" />
                         <span>
                           {submittingGoogle ? 'Connecting to Google...' : 'Loading Google Sign-In...'}
@@ -550,6 +573,12 @@ export const AuthGate: React.FC = () => {
               </div>
             </div>
           )}
+        </div>
+
+        {/* Subtle Security Footer Strip */}
+        <div className="px-6 py-3 bg-[#F8FAFD]/80 dark:bg-[#0B1225]/60 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-center gap-1.5 text-[11px] text-[#64748B] dark:text-slate-400">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+          <span>Protected HttpOnly session · TLS encrypted</span>
         </div>
       </motion.div>
     </div>

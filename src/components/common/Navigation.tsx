@@ -376,11 +376,6 @@ export const Navigation: React.FC<NavigationProps> = ({ isMobileDrawer = false, 
                         {item.badge}
                       </span>
                     )}
-
-                    {/* Compact dot badge in collapsed mode */}
-                    {!isExpanded && item.badge && (
-                      <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-[#FF4D24]" />
-                    )}
                   </button>
                 </div>
               );
